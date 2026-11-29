@@ -127,6 +127,8 @@ def tex4ht_safe(s: str) -> str:
     # adjustbox wrappers of TikZ pictures only shrink wide figures in the PDF
     s = s.replace("\\begin{adjustbox}{max width=\\linewidth}\n", "").replace("\n\\end{adjustbox}", "")
     s = brace_scripts(s)
+    # figures included directly (benchmark, Claude study, wide example figures): PNG copies
+    s = re.sub(r"(\\includegraphics(?:\[[^\]]*\])?\{figures/[^}]+?)\.pdf\}", r"\1.png}", s)
     # thin spaces in text (C.\\,elegans) are dropped by tex4ht: use a normal space
     s = re.sub(r"(?<=[A-Za-z]\.)\\,(?=[a-z])", " ", s)
     # operator names as plain sub-/superscripts (tex4ht's \max limits break inside scripts)
