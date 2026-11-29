@@ -37,17 +37,17 @@ IEC application.
 </div>
 <h3 class="sectionHead" id="agreement"><span class="titlemark">6.1   </span> <a id="x8-510006.1"></a>Agreement</h3>
 <!-- l. 8 --><p class="noindent">The simplest question is how often two evaluators answer alike. For rankings the package
-offers Kendall’s <!-- l. 8 --><math display="inline">τ</math>,
-Spearman’s <!-- l. 8 --><math display="inline">ρ</math>,
+offers Kendall’s <!-- l. 8 --><math display="inline"><mi>τ</mi></math>,
+Spearman’s <!-- l. 8 --><math display="inline"><mi>ρ</mi></math>,
 rank-biased overlap, which weights the top of two rankings more than the bottom [<a id="x8-51001"></a><a id="page.105"></a><a href="#X0-webber_2010_rbo">57</a>], and the
-overlap of the top-<!-- l. 8 --><math display="inline">k</math>
+overlap of the top-<!-- l. 8 --><math display="inline"><mi>k</mi></math>
 sets. For categorical labels — chosen or not, A or B — it offers Cohen’s
-<!-- l. 8 --><math display="inline">κ</math> for two raters [<a id="x8-51002"></a><a href="#X0-cohen_1960_kappa">58</a>],
-Fleiss’ <!-- l. 8 --><math display="inline">κ</math> for several [<a id="x8-51003"></a><a href="#X0-fleiss_1971_kappa">59</a>]
-and Krippendorff’s <!-- l. 8 --><math display="inline">α</math>,
+<!-- l. 8 --><math display="inline"><mi>κ</mi></math> for two raters [<a id="x8-51002"></a><a href="#X0-cohen_1960_kappa">58</a>],
+Fleiss’ <!-- l. 8 --><math display="inline"><mi>κ</mi></math> for several [<a id="x8-51003"></a><a href="#X0-fleiss_1971_kappa">59</a>]
+and Krippendorff’s <!-- l. 8 --><math display="inline"><mi>α</mi></math>,
 which tolerates missing labels and any level of measurement [<a id="x8-51004"></a><a href="#X0-krippendorff_2018_content">60</a>]; for ratings the
 intraclass correlation [<a id="x8-51005"></a><a href="#X0-shrout_1979_icc">61</a>]; and for a panel Kendall’s coefficient of concordance
-<!-- l. 8 --><math display="inline">W</math>
+<!-- l. 8 --><math display="inline"><mi>W</mi></math>
 [<a id="x8-51006"></a><a href="#X0-kendall_1939_w">52</a>]. <span class="ec-lmtt-10x-x-109">feedback_agreement </span>compares two answers to the same query in a
 protocol-aware way, and <span class="ec-lmtt-10x-x-109">pairwise_agreement_matrix </span>tabulates all pairs of
 evaluators of a study.
@@ -62,7 +62,7 @@ isolation.
 </p>
 <h3 class="sectionHead" id="diagnostics-of-a-judge"><span class="titlemark">6.2   </span> <a id="x8-520006.2"></a>Diagnostics of a judge</h3>
 <!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="the-swap-test"> <a id="x8-53000"></a><span class="ec-lmbx-10x-x-109">The swap test.</span></span>
-   Each of <!-- l. 14 --><math display="inline">n</math>
+   Each of <!-- l. 14 --><math display="inline"><mi>n</mi></math>
 random pairs is asked twice, as (A, B) and as (B, A), of a judge without
 debiasing. A consistent judge names the same winner in both orders;
 <span class="ec-lmtt-10x-x-109">position_consistency </span>reports the share of consistent pairs and the share of
@@ -73,7 +73,7 @@ decided duels won by the first-shown candidate, which should be one half
 <!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="position-bias-in-a-log"> <a id="x8-54000"></a><span class="ec-lmbx-10x-x-109">Position bias in a log.</span></span>
 <span class="ec-lmtt-10x-x-109">position_bias </span>needs no extra queries: it counts, over a logged session, how
 often each display position was chosen and tests the counts against uniformity with
-a <!-- l. 16 --><math display="inline"><msup><mrow>χ</mrow><mrow>2</mrow></msup></math>
+a <!-- l. 16 --><math display="inline"><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
 test. The galleries must not be ordered by the strategy — most strategies show
 the survivors first — so the diagnostic is applied to random galleries or to
 sessions with shuffled display order (fig. <a href="#position-bias-in-session-logs">6.2</a>).
@@ -82,13 +82,13 @@ sessions with shuffled display order (fig. <a href="#position-bias-in-session-l
 <!-- l. 18 --><p class="noindent"><span class="paragraphHead" id="selfconsistency-and-transitivity"> <a id="x8-55000"></a><span class="ec-lmbx-10x-x-109">Self-consistency and transitivity.</span></span>
 <span class="ec-lmtt-10x-x-109">self_consistency </span>repeats the same queries and measures the
 agreement of the repetitions; <span class="ec-lmtt-10x-x-109">transitivity </span>asks a full round robin of
-<!-- l. 18 --><math display="inline">m</math> candidates and counts
-the cyclic triads <!-- l. 18 --><math display="inline">a ≻b ≻c ≻a</math>.
+<!-- l. 18 --><math display="inline"><mi>m</mi></math> candidates and counts
+the cyclic triads <!-- l. 18 --><math display="inline"><mi>a</mi><mo>≻</mo><mi>b</mi><mo>≻</mo><mi>c</mi><mo>≻</mo><mi>a</mi></math>.
 Kendall and Babington Smith’s coefficient of consistency [<a id="x8-55001"></a><a href="#X0-kendall_1940_triads">51</a>], </p><table class="equation"><tr><td>
 <!-- l. 19 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-55002r1"></mstyle><!-- endlabel -->ζ = 1− <mfrac><mrow>c</mrow>
-<mrow><msub><mrow>c</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></mfrac>,<mspace class="qquad" width="2em"></mspace><msub><mrow>c</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = <mrow class="cases"> <mrow><mo fence="true" form="prefix">{</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left">(<msup><mrow>m</mrow><mrow>3</mrow></msup> −m)∕24 <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left">m<mstyle class="text"><mtext> odd</mtext></mstyle>, </mtd>
-</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left">(<msup><mrow>m</mrow><mrow>3</mrow></msup> −4m)∕24<mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left">m<mstyle class="text"><mtext> even</mtext></mstyle>,</mtd></mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
+<mstyle class="label" id="x8-55002r1"></mstyle><!-- endlabel --><mi>ζ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>c</mi></mrow>
+<mrow><msub><mrow><mi>c</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>c</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>=</mo><mrow class="cases"> <mrow><mo fence="true" form="prefix">{</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mo>(</mo><msup><mrow><mi>m</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mi>m</mi><mo>)</mo><mo>∕</mo><mn>24</mn><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mi>m</mi><mstyle class="text"><mtext> odd</mtext></mstyle><mo>,</mo></mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mo>(</mo><msup><mrow><mi>m</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>m</mi><mo>)</mo><mo>∕</mo><mn>24</mn><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mi>m</mi><mstyle class="text"><mtext> even</mtext></mstyle><mo>,</mo></mtd></mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
 </mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
 <!-- l. 22 --><p class="noindent">equals 1 for a transitive judge and 0 for the most intransitive one. <span class="ec-lmtt-10x-x-109">audit_judge</span>
 runs the three diagnostics in one call and <span class="ec-lmtt-10x-x-109">plot_judge_audit </span>draws them side by
@@ -105,7 +105,7 @@ side (fig. <a href="#an-audit-of-four-judges">6.1</a>).
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1.  </span></span><span class="content"><span class="ec-lmr-10">Diagnostics  of  a  careful,  a  position-biased  and  a  noisy  mock  AI
 judge  and  of  a  simulated  person:  position  consistency  in  the  swap  test,  share
 of duels won by the first-shown candidate (ideal 0.5), coefficient of consistency</span>
-<!-- l. 27 --><math display="inline">ζ</math>
+<!-- l. 27 --><math display="inline"><mi>ζ</mi></math>
 <span class="ec-lmr-10">of a seven-candidate round robin, and self-consistency of repeated answers.</span> </span></figcaption><!-- tex4ht:label?: x8-55009r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/04_validation/plot_01_judge_audit.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_validation/plot_01_judge_audit.html" target="_blank" rel="noopener">Example <code>plot_01_judge_audit.py</code> in the gallery</a></p></figure>
 <figure class="figure">
@@ -113,8 +113,8 @@ of duels won by the first-shown candidate (ideal 0.5), coefficient of consistenc
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2.     </span></span><span class="content"><span class="ec-lmr-10">Choice     rate     by     display     position     in     20     random
 galleries    for    a    careful    and    a    position-biased    judge,    with    the</span>
-<!-- l. 29 --><math display="inline">p</math><span class="ec-lmr-10">-value
-of the </span><!-- l. 29 --><math display="inline"><msup><mrow>χ</mrow><mrow>2</mrow></msup></math>
+<!-- l. 29 --><math display="inline"><mi>p</mi></math><span class="ec-lmr-10">-value
+of the </span><!-- l. 29 --><math display="inline"><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
 <span class="ec-lmr-10">test of uniformity.</span> </span></figcaption><!-- tex4ht:label?: x8-55010r2  -->
 </figure>
 <h3 class="sectionHead" id="psychometric-audits"><span class="titlemark">6.3   </span> <a id="x8-560006.3"></a>Psychometric audits</h3>
@@ -128,20 +128,16 @@ differences, asks the evaluator which candidate has more of the attribute,
 and fits a Weibull function with a lapse rate by maximum likelihood,
 </p><table class="equation"><tr><td>
 <!-- l. 34 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-56002r2"></mstyle><!-- endlabel -->P(<mi mathvariant="normal">Δ</mi>) = <mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle> +(<mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle> −λ)(1 −<mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->( −<msup><mrow>(<mi mathvariant="normal">Δ</mi>∕α)</mrow><mrow>β</mrow></msup>)),
-</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
-<!-- l. 37 --><p class="noindent">where <!-- l. 38 --><math display="inline"><mrow><mi mathvariant="normal">Δ</mi> ≥0</mrow></math> is the attribute
-difference, <!-- l. 38 --><math display="inline">α</math> a scale,
-<!-- l. 38 --><math display="inline">β</math> the steepness and
-<!-- l. 38 --><math display="inline">λ ∈[0,0.1]</math> the lapse rate:
-guessing gives <!-- l. 38 --><math display="inline"><mrow>P(0) = <mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle></mrow></math>,
+<mstyle class="label" id="x8-56002r2"></mstyle><!-- endlabel --><mi>P</mi><mo>(</mo><mi mathvariant="normal">Δ</mi><mo>)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>+</mo><mo>(</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mo>−</mo><mi>λ</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mo>−</mo><msup><mrow><mo>(</mo><mi mathvariant="normal">Δ</mi><mo>∕</mo><mi>α</mi><mo>)</mo></mrow><mrow><mi>β</mi></mrow></msup><mo>)</mo><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 37 --><p class="noindent">where <!-- l. 38 --><math display="inline"><mrow><mi mathvariant="normal">Δ</mi><mo>≥</mo><mn>0</mn></mrow></math> is the attribute
+difference, <!-- l. 38 --><math display="inline"><mi>α</mi></math> a scale,
+<!-- l. 38 --><math display="inline"><mi>β</mi></math> the steepness and
+<!-- l. 38 --><math display="inline"><mi>λ</mi><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>0.1</mn><mo>]</mo></math> the lapse rate:
+guessing gives <!-- l. 38 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math>,
 and even a large difference is missed with probability
-<!-- l. 38 --><math display="inline">λ</math>.
+<!-- l. 38 --><math display="inline"><mi>λ</mi></math>.
 Two numbers summarize the evaluator. The <span class="ec-lmri-10x-x-109">threshold</span>
-<!-- l. 38 --><math display="inline"><msub><mrow><mi mathvariant="normal">Δ</mi></mrow><mrow>75</mrow></msub></math>
+<!-- l. 38 --><math display="inline"><msub><mrow><mi mathvariant="normal">Δ</mi></mrow><mrow><mn>75</mn></mrow></msub></math>
 at which the evaluator is right 75 % of the time is its just-noticeable
 difference: an AI judge with a threshold larger than the differences between
 the candidates of a late gallery cannot steer the search there. The lapse
@@ -187,28 +183,27 @@ people and models alike.
 </p>
 <h3 class="sectionHead" id="may-the-ai-replace-the-annotators"><span class="titlemark">6.5   </span> <a id="x8-580006.5"></a>May the AI replace the annotators?</h3>
 <!-- l. 52 --><p class="noindent">Calderon, Reichart and Dror [<a id="x8-58001"></a><a id="page.117"></a><a href="#X0-calderon_2025_alttest">6</a>] turned the question into a test. With
-<!-- l. 52 --><math display="inline">m ≥3</math>
+<!-- l. 52 --><math display="inline"><mi>m</mi><mo>≥</mo><mn>3</mn></math>
 human annotators who labelled the same items, each annotator
-<!-- l. 52 --><math display="inline">j</math>
+<!-- l. 52 --><math display="inline"><mi>j</mi></math>
 is left out in turn. For every item, the AI’s label and annotator
-<!-- l. 52 --><math display="inline">j</math>’s
+<!-- l. 52 --><math display="inline"><mi>j</mi></math>’s
 label are both scored by their alignment with the remaining
 annotators (for categorical labels the share of matching labels);
-<!-- l. 52 --><math display="inline"><mrow><msubsup><mrow>W</mrow><mrow>ij</mrow><mrow>f</mrow></msubsup> = ⊮[<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>f</mrow></msubsup> ≥<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>j</mrow></msubsup>]</mrow></math> records whether the
-AI did at least as well, <!-- l. 52 --><math display="inline"><mrow><msubsup><mrow>W</mrow><mrow>ij</mrow><mrow>h</mrow></msubsup> = ⊮[<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>j</mrow></msubsup> ≥<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>f</mrow></msubsup>]</mrow></math>
+<!-- l. 52 --><math display="inline"><mrow><msubsup><mrow><mi>W</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mi>f</mi></mrow></msubsup><mo>=</mo><mo>⊮</mo><mo>[</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>f</mi></mrow></msubsup><mo>≥</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>j</mi></mrow></msubsup><mo>]</mo></mrow></math> records whether the
+AI did at least as well, <!-- l. 52 --><math display="inline"><mrow><msubsup><mrow><mi>W</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mi>h</mi></mrow></msubsup><mo>=</mo><mo>⊮</mo><mo>[</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>j</mi></mrow></msubsup><mo>≥</mo><msubsup><mrow><mi>s</mi></mrow><mrow><mi>i</mi></mrow><mrow><mi>f</mi></mrow></msubsup><mo>]</mo></mrow></math>
 whether the annotator did. The null hypothesis that the AI’s advantage
-<!-- l. 52 --><math display="inline"><mrow><msubsup><mrow>ρ</mrow><mrow>j</mrow><mrow>f</mrow></msubsup> −<msubsup><mrow>ρ</mrow><mrow>j</mrow><mrow>h</mrow></msubsup></mrow></math> falls short of a cost–benefit
-margin <!-- l. 52 --><math display="inline"> −𝜀</math> is tested
-with a paired <!-- l. 52 --><math display="inline">t</math>-test or
-Wilcoxon test for each <!-- l. 52 --><math display="inline">j</math>,
+<!-- l. 52 --><math display="inline"><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>j</mi></mrow><mrow><mi>f</mi></mrow></msubsup><mo>−</mo><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>j</mi></mrow><mrow><mi>h</mi></mrow></msubsup></mrow></math> falls short of a cost–benefit
+margin <!-- l. 52 --><math display="inline"><mo>−</mo><mi>𝜀</mi></math> is tested
+with a paired <!-- l. 52 --><math display="inline"><mi>t</mi></math>-test or
+Wilcoxon test for each <!-- l. 52 --><math display="inline"><mi>j</mi></math>,
 and the Benjamini–Yekutieli procedure [<a id="x8-58002"></a><a href="#X0-benjamini_2001_by">62</a>] controls the false discovery rate across annotators.
-The <span class="ec-lmri-10x-x-109">winning rate </span><!-- l. 52 --><math display="inline">ω</math>
+The <span class="ec-lmri-10x-x-109">winning rate </span><!-- l. 52 --><math display="inline"><mi>ω</mi></math>
 is the share of annotators the AI beats; the AI passes if
                                                                      
 
                                                                      
-<!-- l. 52 --><math display="inline"><mrow>ω ≥<mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle></mrow></math>.
+<!-- l. 52 --><math display="inline"><mrow><mi>ω</mi><mo>≥</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math>.
 The margin expresses how much worse than a person the AI may be
 given its lower cost; the authors suggest 0.2 for experts, 0.15 for skilled
 annotators and 0.1 for crowd workers. <span class="ec-lmtt-10x-x-109">alt_test </span>implements the procedure
@@ -218,7 +213,7 @@ annotators and 0.1 for crowd workers. <span class="ec-lmtt-10x-x-109">alt_test <
 </span><span class="label"><a id="x8-58004r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ai = LLMJudge(MockJudgeClient(group, score_on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">genome</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=noise, seed=1), problem, image_size=48)</span> 
 </span><span class="label"><a id="x8-58005r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">res = alt_test(humans, labels(ai), epsilon=0.15)</span> 
 </span><span class="label"><a id="x8-58006r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((noise, res.omega, res.rho, res.passed))</span> 
-</span><span class="label"><a id="x8-58007r46"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AI</span></span><span style="color:#008662"> <span class="ec-lmtt-9">noise {noise}: winning rate</span> <!-- l. 46 --><math display="inline">ω</math> <span class="ec-lmtt-9">= {res.omega:.2f}, advantage</span> <!-- l. 46 --><math display="inline">ρ</math> <span class="ec-lmtt-9">= {res.rho:.2f}, passed = {res.passed}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</span><span class="label"><a id="x8-58007r46"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AI</span></span><span style="color:#008662"> <span class="ec-lmtt-9">noise {noise}: winning rate</span> <!-- l. 46 --><math display="inline"><mi>ω</mi></math> <span class="ec-lmtt-9">= {res.omega:.2f}, advantage</span> <!-- l. 46 --><math display="inline"><mi>ρ</mi></math> <span class="ec-lmtt-9">= {res.rho:.2f}, passed = {res.passed}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <h3 class="sectionHead" id="predictionpowered-inference"><span class="titlemark">6.6   </span> <a id="x8-590006.6"></a>Prediction-powered inference</h3>
 <!-- l. 58 --><p class="noindent">Sometimes the goal is not to replace people but to estimate a population
@@ -226,21 +221,16 @@ quantity — the share of generated designs people prefer to a reference, the me
 rating of a batch — from many cheap AI labels and a few human ones. Using the
 AI labels alone is biased by the AI’s errors; using the human labels alone is
 unbiased but imprecise. Prediction-powered inference [<a id="x8-59001"></a><a id="page.118"></a><a href="#X0-angelopoulos_2023_ppi">7</a>] combines them: with
-<!-- l. 58 --><math display="inline">N</math> unlabelled items
-scored by the AI (<!-- l. 58 --><math display="inline">ŷ</math>)
-and <!-- l. 58 --><math display="inline">n</math>
+<!-- l. 58 --><math display="inline"><mi>N</mi></math> unlabelled items
+scored by the AI (<!-- l. 58 --><math display="inline"><mo>ŷ</mo></math>)
+and <!-- l. 58 --><math display="inline"><mi>n</mi></math>
 items scored by both, </p><table class="equation"><tr><td>
 <!-- l. 59 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-59002r3"></mstyle><!-- endlabel --><msub><mrow><mover accent="true"><mrow>𝜃</mrow><mo accent="true">^</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">PP</mtext></mstyle></mrow></msub> =  <mfrac><mrow>1</mrow>
-<mrow>N</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>i=1</mrow><mrow>N</mrow></munderover><msub><mrow>ŷ</mrow><mrow>
-i</mrow></msub> − <mfrac><mrow>1</mrow>
-<mrow>n</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
-</mrow><mrow>j=1</mrow><mrow>n</mrow></munderover>(<msub><mrow>ŷ</mrow><mrow>
-j</mrow></msub> −<msub><mrow>y</mrow><mrow>j</mrow></msub>),<mspace class="qquad" width="2em"></mspace><msup><mrow><mover accent="true"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">se</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow>2</mrow></msup> = <mfrac><mrow><msubsup><mrow><mover accent="true"><mrow>σ</mrow><mo accent="true">^</mo></mover></mrow><mrow>ŷ</mrow><mrow>2</mrow></msubsup></mrow>
-<mrow>N</mrow></mfrac>   + <mfrac><mrow><msubsup><mrow><mover accent="true"><mrow>σ</mrow><mo accent="true">^</mo></mover></mrow><mrow>ŷ−y</mrow><mrow>2</mrow></msubsup></mrow>
-<mrow>n</mrow></mfrac>    ,
-</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<mstyle class="label" id="x8-59002r3"></mstyle><!-- endlabel --><msub><mrow><mover accent="true"><mrow><mi>𝜃</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">PP</mtext></mstyle></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>N</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msub><mrow><mo>ŷ</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>n</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo>(</mo><msub><mrow><mo>ŷ</mo></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msup><mrow><mover accent="true"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">se</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mfrac><mrow><msubsup><mrow><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mo>ŷ</mo></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><mi>N</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msubsup><mrow><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mo>ŷ</mo><mo>−</mo><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><mi>n</mi></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
 <!-- l. 63 --><p class="noindent">the AI’s mean corrected by its average error on the labelled items, with a valid
 confidence interval that is narrower than the classical one whenever the AI’s
 errors vary less than the labels themselves. <span class="ec-lmtt-10x-x-109">ppi_mean </span>returns both intervals and
@@ -257,10 +247,10 @@ the naive AI-only estimate (fig. <a href="#x8-59004r2">6.3b</a>).
 <!-- l. 71 --><p class="noindent"></p><!-- l. 72 --><p class="noindent"><img alt="(a)" class="exfig" src="figures/04_validation/plot_03_alt_test_ppi_2.png"/> <a id="x8-59004r2"></a>
 </p>
 <div class="caption"><span class="id"><span class="ec-lmbx-9">(b)</span> </span><span class="content"><span class="ec-lmr-9">Prediction-powered inference</span> </span></div></div>
-<div class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">(a) Winning rate </span><!-- l. 75 --><math display="inline">ω</math>
+<div class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">(a) Winning rate </span><!-- l. 75 --><math display="inline"><mi>ω</mi></math>
 <span class="ec-lmr-10">of        four        mock        AI        judges        against        five        simulated
 annotators         labelling         60         duels         of         Chernoff         faces
-(</span><!-- l. 75 --><math display="inline">𝜀 = 0.15</math><span class="ec-lmr-10">;
+(</span><!-- l. 75 --><math display="inline"><mi>𝜀</mi><mo>=</mo><mn>0.15</mn></math><span class="ec-lmr-10">;
 green: passed). (b) Twenty repetitions of estimating the share of 600 generated
 faces a person prefers to a reference face: 95 % intervals from 40 human labels and
 from PPI with the AI’s 600 labels; the AI’s labels alone are biased.</span>
@@ -336,7 +326,7 @@ risk-controlled hybrid.</span>
 <!-- l. 120 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Validating evaluators</span>
 </p>
 <ul class="itemize1">
-<li class="itemize">Agreement statistics compare evaluators; swap tests, <!-- l. 122 --><math display="inline"><msup><mrow>χ</mrow><mrow>2</mrow></msup></math>
+<li class="itemize">Agreement statistics compare evaluators; swap tests, <!-- l. 122 --><math display="inline"><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
      tests on logs, self-consistency and cyclic triads diagnose a judge in
      isolation.
      </li>

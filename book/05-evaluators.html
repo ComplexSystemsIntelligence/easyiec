@@ -58,25 +58,24 @@ every protocol by perceiving noisy utilities. The target is a genome (the
                                                                      
 user wants a phenotype similar to it, eq. (<a href="02-foundations.html#x4-20002r2">2.2</a>)), target values of named
 features, any utility function, or the problem’s own utility. At time
-<!-- l. 12 --><math display="inline">t</math>
+<!-- l. 12 --><math display="inline"><mi>t</mi></math>
 the user perceives the candidate in display position
-<!-- l. 12 --><math display="inline">p</math> of a
-gallery of <!-- l. 12 --><math display="inline">n</math>
+<!-- l. 12 --><math display="inline"><mi>p</mi></math> of a
+gallery of <!-- l. 12 --><math display="inline"><mi>n</mi></math>
 as </p><table class="equation"><tr><td>
 <!-- l. 13 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-40001r1"></mstyle><!-- endlabel --><msub><mrow>ũ</mrow><mrow>p</mrow></msub> = u(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>p</mrow></msub>) + <msub><mrow>σ</mrow><mrow>t</mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow>𝜀</mrow><mrow>p</mrow></msub> + β(1 −  <mfrac><mrow>p</mrow>
-<mrow>n −1</mrow></mfrac>),<mspace class="qquad" width="2em"></mspace><msub><mrow>σ</mrow><mrow>t</mrow></msub> = σ(1 + ϕ<mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow>t</mrow>
-<mrow><msub><mrow>T</mrow><mrow>ϕ</mrow></msub></mrow></mfrac>),
-</mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
-<!-- l. 16 --><p class="noindent">where <!-- l. 17 --><math display="inline"><msub><mrow>𝜀</mrow><mrow>p</mrow></msub></math> is
+<mstyle class="label" id="x7-40001r1"></mstyle><!-- endlabel --><msub><mrow><mo>ũ</mo></mrow><mrow><mi>p</mi></mrow></msub><mo>=</mo><mi>u</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>p</mi></mrow></msub><mo>)</mo><mo>+</mo><msub><mrow><mi>σ</mi></mrow><mrow><mi>t</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>𝜀</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>+</mo><mi>β</mi><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>p</mi></mrow>
+<mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>σ</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mi>σ</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi>ϕ</mi><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><mi>t</mi></mrow>
+<mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>ϕ</mi></mrow></msub></mrow></mfrac><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 16 --><p class="noindent">where <!-- l. 17 --><math display="inline"><msub><mrow><mi>𝜀</mi></mrow><mrow><mi>p</mi></mrow></msub></math> is
 standard normal (Thurstone) or a standardized Gumbel variable (Bradley–Terry–Luce),
-<!-- l. 17 --><math display="inline">β</math>
+<!-- l. 17 --><math display="inline"><mi>β</mi></math>
 is a position bias favouring the first candidates, and
-<!-- l. 17 --><math display="inline">ϕ</math> a fatigue
+<!-- l. 17 --><math display="inline"><mi>ϕ</mi></math> a fatigue
 that increases the noise with the number of queries answered. With probability
-<!-- l. 17 --><math display="inline">λ</math> the
+<!-- l. 17 --><math display="inline"><mi>λ</mi></math> the
 user lapses and answers at random; with limited attention only the first
-<!-- l. 17 --><math display="inline">k</math>
+<!-- l. 17 --><math display="inline"><mi>k</mi></math>
 positions are perceived with the nominal noise, the others with three times as
 much. The perceived utilities are then turned into an answer: the top third for a
 free selection, the order for a ranking, a possibly compressed rating, the larger
@@ -86,7 +85,7 @@ edit the chosen candidate towards its target (Lamarckian edits), and
 comment on what should change, using the problem’s semantic axes
 (section <a href="#verbal-steering">5.5</a>).
 </p><!-- l. 19 --><p class="indent">   The ground truth is what makes simulated users indispensable. With a known
-<!-- l. 19 --><math display="inline">u</math>,
+<!-- l. 19 --><math display="inline"><mi>u</mi></math>,
 every shown candidate has a true utility, every session an anytime curve, and
 every algorithm, protocol or evaluator a measurable effect (chapter <a href="10-benchmarking-with-simulated-users.html#benchmarking-with-simulated-users">10</a>). The
                                                                      
@@ -102,7 +101,7 @@ noise level shapes the choice probabilities.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.  </span></span><span class="content"><span class="ec-lmr-10">Probability  that  a  simulated  user  prefers  A  to  B  against  the
 true  utility  difference,  estimated  from  400  random  pairs  for  four  noise  levels</span>
-<!-- l. 21 --><math display="inline">σ</math>
+<!-- l. 21 --><math display="inline"><mi>σ</mi></math>
 <span class="ec-lmr-10">(Thurstonian model).</span> </span></figcaption><!-- tex4ht:label?: x7-40002r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/03_evaluators/plot_01_simulated_users.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_evaluators/plot_01_simulated_users.html" target="_blank" rel="noopener">Example <code>plot_01_simulated_users.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="ai-judges"><span class="titlemark">5.3   </span> <a id="x7-410005.3"></a>AI judges</h3>
@@ -130,7 +129,7 @@ random permutations, and aggregate the answers — majority votes for selections
 Borda counts for rankings, mean ratings, mean duel outcomes with a tie when
 the views disagree. The disagreement between the views is reported as the
 answer’s <span class="ec-lmri-10x-x-109">uncertainty</span>: one minus the mean Jaccard overlap of selections,
-<!-- l. 29 --><math display="inline">(1 −τ)∕2</math> for
+<!-- l. 29 --><math display="inline"><mo>(</mo><mn>1</mn><mo>−</mo><mi>τ</mi><mo>)</mo><mo>∕</mo><mn>2</mn></math> for
 rankings, the share of duels decided differently. Figure <a href="#what-order-reversal-does-for-a-positionbiased-judge">5.2</a> shows what reversal
 buys: it cannot make a judge see better, but it removes the systematic preference
 for the first option and turns order-dependent verdicts into ties with high
@@ -179,13 +178,13 @@ measurable.
 <h3 class="sectionHead" id="panels"><span class="titlemark">5.4   </span> <a id="x7-460005.4"></a>Panels</h3>
 <!-- l. 41 --><p class="noindent">A <span class="ec-lmtt-10x-x-109">Panel </span>asks several evaluators and merges their answers with the rules of section <a href="04-learning-preferences.html#merging-rankings">4.5</a>;
 its uncertainty is the members’ disagreement, one minus Kendall’s coefficient of
-concordance <!-- l. 41 --><math display="inline">W</math>
+concordance <!-- l. 41 --><math display="inline"><mi>W</mi></math>
 [<a id="x7-46001"></a><a id="page.90"></a><a href="#X0-kendall_1939_w">52</a>] for rankings and one minus the mean Jaccard overlap for selections. A
 <span class="ec-lmtt-10x-x-109">PersonaPanel </span>builds the members from one language model with different personas
 (a colour-blind reader, a print designer, a novice), a cheap way to probe whether a
 design works for different audiences. Panels of simulated users with related tastes
 (<span class="ec-lmtt-10x-x-109">make_crowd</span>) emulate a group: as the spread of the members’ targets grows,
-<!-- l. 41 --><math display="inline">W</math> falls
+<!-- l. 41 --><math display="inline"><mi>W</mi></math> falls
 (fig. <a href="#a-panel-against-a-single-member">5.3</a>), and a GA steered by the panel produces designs the whole group likes
 slightly better than a GA steered by one member alone.
                                                                      
@@ -210,7 +209,7 @@ and the hedges in front of them scale the step in the spirit of Zadeh’s
 interpretation of linguistic hedges as operators on fuzzy sets [<a id="x7-47001"></a><a id="page.94"></a><a href="#X0-zadeh_1972_hedges">53</a>]: <span class="ec-lmri-10x-x-109">very</span>
 and <span class="ec-lmri-10x-x-109">much </span>concentrate (factor 2), <span class="ec-lmri-10x-x-109">slightly </span>and <span class="ec-lmri-10x-x-109">a bit </span>dilate (0.4 and 0.5),
 <span class="ec-lmri-10x-x-109">less </span>and <span class="ec-lmri-10x-x-109">not </span>negate; hedges multiply, so “slightly less contrast” gives
-<!-- l. 47 --><math display="inline"> −0.4</math>.
+<!-- l. 47 --><math display="inline"><mo>−</mo><mn>0.4</mn></math>.
 Hungarian hedges are included. When no axis matches, or always if preferred, a
 language model reads the comment together with the parameter names, units,
 ranges and current values and returns a signed change per parameter. With small
@@ -235,64 +234,60 @@ they are ignored; eight seeds.</span> </span></figcaption><!-- tex4ht:label?: x7
 <!-- l. 55 --><p class="noindent">An AI judge is cheap and tireless but sometimes wrong; a person
 is reliable but tires. The <span class="ec-lmtt-10x-x-109">EscalationEvaluator </span>lets the AI answer
 every query and passes it to the person when the AI’s uncertainty
-<!-- l. 55 --><math display="inline">u</math> exceeds a
-threshold <!-- l. 55 --><math display="inline">τ</math>. Three
-policies set <!-- l. 55 --><math display="inline">τ</math>.
+<!-- l. 55 --><math display="inline"><mi>u</mi></math> exceeds a
+threshold <!-- l. 55 --><math display="inline"><mi>τ</mi></math>. Three
+policies set <!-- l. 55 --><math display="inline"><mi>τ</mi></math>.
 </p>
 <ul class="itemize1">
-<li class="itemize"><span class="ec-lmri-10x-x-109">Threshold</span>: <!-- l. 58 --><math display="inline">τ</math>
+<li class="itemize"><span class="ec-lmri-10x-x-109">Threshold</span>: <!-- l. 58 --><math display="inline"><mi>τ</mi></math>
      is fixed.
      </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">Rate</span>: a Robbins–Monro rule [<a id="x7-48001"></a><a id="page.97"></a><a href="#X0-robbins_1951_sa">54</a>] holds a target share <!-- l. 59 --><math display="inline"><msup><mrow>r</mrow><mrow>∗</mrow></msup></math>
-     of human answers, <!-- l. 59 --><math display="inline"><mrow>τ ←clip<!-- nolimits -->(τ + η(⊮[<mstyle class="text"><mtext>escalated</mtext></mstyle>] −<msup><mrow>r</mrow><mrow>∗</mrow></msup>))</mrow></math>.
+<li class="itemize"><span class="ec-lmri-10x-x-109">Rate</span>: a Robbins–Monro rule [<a id="x7-48001"></a><a id="page.97"></a><a href="#X0-robbins_1951_sa">54</a>] holds a target share <!-- l. 59 --><math display="inline"><msup><mrow><mi>r</mi></mrow><mrow><mo>∗</mo></mrow></msup></math>
+     of human answers, <!-- l. 59 --><math display="inline"><mrow><mi>τ</mi><mo>←</mo><mi>clip</mi><!-- nolimits --><mo>(</mo><mi>τ</mi><mo>+</mo><mi>η</mi><mo>(</mo><mo>⊮</mo><mo>[</mo><mstyle class="text"><mtext>escalated</mtext></mstyle><mo>]</mo><mo>−</mo><msup><mrow><mi>r</mi></mrow><mrow><mo>∗</mo></mrow></msup><mo>)</mo><mo>)</mo></mrow></math>.
      </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">Risk</span>: <!-- l. 60 --><math display="inline">τ</math>
+<li class="itemize"><span class="ec-lmri-10x-x-109">Risk</span>: <!-- l. 60 --><math display="inline"><mi>τ</mi></math>
      is the largest uncertainty level for which an upper confidence bound on
      the disagreement between AI and person, among queries the AI would
-     answer alone, stays below a tolerance <!-- l. 60 --><math display="inline">𝜀</math>.</li></ul>
+     answer alone, stays below a tolerance <!-- l. 60 --><math display="inline"><mi>𝜀</mi></math>.</li></ul>
 <!-- l. 63 --><p class="noindent">The risk policy needs labels: pairs of an AI answer and a
 person’s answer to the same query, with the AI’s uncertainty
-<!-- l. 63 --><math display="inline"><msub><mrow>u</mrow><mrow>j</mrow></msub></math> and their protocol-aware
-disagreement <!-- l. 63 --><math display="inline"><mrow><msub><mrow>d</mrow><mrow>j</mrow></msub> ∈[0,1]</mrow></math>
+<!-- l. 63 --><math display="inline"><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub></math> and their protocol-aware
+disagreement <!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math>
 (the share of duels decided differently, one minus the Jaccard overlap of
 selections, and so on). Escalated queries provide such labels automatically;
 to avoid a biased picture of the confident queries, a random fraction
-<!-- l. 63 --><math display="inline">a</math> of
+<!-- l. 63 --><math display="inline"><mi>a</mi></math> of
 them is audited as well, and each label carries the inverse-probability weight
-<!-- l. 63 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>j</mrow></msub> = 1∕a</mrow></math> for audits and
+<!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>∕</mo><mi>a</mi></mrow></math> for audits and
                                                                      
 
                                                                      
-<!-- l. 63 --><math display="inline"><mrow><msub><mrow>w</mrow><mrow>j</mrow></msub> = 1</mrow></math> for escalations. For a
-candidate threshold <!-- l. 63 --><math display="inline">t</math>
+<!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math> for escalations. For a
+candidate threshold <!-- l. 63 --><math display="inline"><mi>t</mi></math>
 the weighted disagreement of the labels with
-<!-- l. 63 --><math display="inline"><mrow><msub><mrow>u</mrow><mrow>j</mrow></msub> ≤t</mrow></math> and
+<!-- l. 63 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>≤</mo><mi>t</mi></mrow></math> and
 its Hoeffding bound [<a id="x7-48002"></a><a href="#X0-hoeffding_1963_bounds">55</a>] are </p><table class="equation"><tr><td>
 <!-- l. 64 --><math class="equation" display="block"><mrow>
 <mstyle class="label" id="x7-48003r2"></mstyle><!-- endlabel --><mtable class="gathered" displaystyle="true" rowlines="" style=""><mtr>
-<mtd><mover accent="true"><mrow>R</mrow><mo accent="true">^</mo></mover>(t) = <mfrac><mrow><msub><mrow>∑
-  </mrow><mrow><msub><mrow>u</mrow><mrow>j</mrow></msub>≤t</mrow></msub><msub><mrow>w</mrow><mrow>j</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub><msub><mrow>d</mrow><mrow>j</mrow></msub></mrow>
-<mrow><msub><mrow> ∑
-  </mrow><mrow><msub><mrow>u</mrow><mrow>j</mrow></msub>≤t</mrow></msub><msub><mrow>w</mrow><mrow>j</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub></mrow></mfrac>  ,<mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">UCB</mtext></mstyle>(t) = <mover accent="true"><mrow>R</mrow><mo accent="true">^</mo></mover>(t) + <msqrt><mrow><mfrac><mrow> <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo> <!-- nolimits -->(1∕δ)</mrow>
-<mrow>2<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>n</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">eff</mtext></mstyle></mrow></msub>(t)</mrow></mfrac></mrow></msqrt> ,</mtd>
+<mtd><mover accent="true"><mrow><mi>R</mi></mrow><mo accent="true">^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>≤</mo><mi>t</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>d</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>≤</mo><mi>t</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">UCB</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mover accent="true"><mrow><mi>R</mi></mrow><mo accent="true">^</mo></mover><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msqrt><mrow><mfrac><mrow> <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo> <!-- nolimits --><mo>(</mo><mn>1</mn><mo>∕</mo><mi>δ</mi><mo>)</mo></mrow>
+<mrow><mn>2</mn><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">eff</mtext></mstyle></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mfrac></mrow></msqrt><mo>,</mo></mtd>
 </mtr><mtr>
-<mtd><msub><mrow>n</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">eff</mtext></mstyle></mrow></msub>(t)                   =                   <mfrac><mrow><msup><mrow>(<msub><mrow>∑
-  </mrow><mrow><msub><mrow>u</mrow><mrow>j</mrow></msub>≤t</mrow></msub><msub><mrow>w</mrow><mrow>j</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub>)</mrow><mrow>2</mrow></msup></mrow>
-<mrow><msub><mrow> ∑
-  </mrow><mrow><msub><mrow>u</mrow><mrow>j</mrow></msub>≤t</mrow></msub><msubsup><mrow>w</mrow><mrow>j</mrow><mrow>2</mrow></msubsup><msub><mrow>k</mrow><mrow>j</mrow></msub></mrow></mfrac>   ,</mtd>
+<mtd><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">eff</mtext></mstyle></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mrow><mo>(</mo><msub><mrow><mo>∑</mo></mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>≤</mo><mi>t</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><msub><mrow><mo>∑</mo></mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>≤</mo><mi>t</mi></mrow></msub><msubsup><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msubsup><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></mfrac><mo>,</mo></mtd>
 </mtr> </mtable>
 </mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
 <!-- l. 71 --><p class="noindent">with Kish’s effective sample size [<a id="x7-48004"></a><a id="page.98"></a><a href="#X0-kish_1965_sampling">56</a>], and
-<!-- l. 72 --><math display="inline"><mrow>τ = max{t : <mstyle mathvariant="normal"><mtext mathvariant="normal">UCB</mtext></mstyle>(t) ≤𝜀}</mrow></math>;
+<!-- l. 72 --><math display="inline"><mrow><mi>τ</mi><mo>=</mo><mi>max</mi><mo>{</mo><mi>t</mi><mo>:</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">UCB</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>≤</mo><mi>𝜀</mi><mo>}</mo></mrow></math>;
 when no threshold satisfies the bound, every query goes to the person,
 including those on which the AI’s views agree completely. Here
-<!-- l. 72 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>j</mrow></msub> = 1</mrow></math> counts queries (the
-conservative choice) or <!-- l. 72 --><math display="inline"><msub><mrow>k</mrow><mrow>j</mrow></msub></math>
+<!-- l. 72 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math> counts queries (the
+conservative choice) or <!-- l. 72 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
 is the number of elementary decisions of the query — the eight duels of a pairwise
 query — when these are close to independent (<span class="ec-lmtt-10x-x-109">granularity="decision"</span>).
 </p><!-- l. 74 --><p class="indent">   Two lessons from building this rule are worth stating. First, a bound
 on a few dozen labels is loose: certifying a 25 % disagreement with
-<!-- l. 74 --><math display="inline">δ = 0.1</math> and
+<!-- l. 74 --><math display="inline"><mi>δ</mi><mo>=</mo><mn>0.1</mn></math> and
 Hoeffding’s inequality needs on the order of a hundred labels at the query level,
 so a risk-controlled session that starts from nothing escalates almost
 everything for a long time. The package therefore accepts <span class="ec-lmri-10x-x-109">calibration </span>labels
@@ -330,7 +325,7 @@ cases.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.5.  </span></span><span class="content"><span class="ec-lmr-10">Hybrid  evaluation  of  segmentation  tuning  with  eight  duels  per
 query.  Left:  share  of  queries  answered  by  the  person;  right:  disagreement  of
 the AI-only answers with an independent careful answer (dashed: the tolerance</span>
-<!-- l. 94 --><math display="inline">𝜀 = 0.3</math>
+<!-- l. 94 --><math display="inline"><mi>𝜀</mi><mo>=</mo><mn>0.3</mn></math>
 <span class="ec-lmr-10">of the risk policy). AI noise 0.05, 0.1 and 0.2 on the utility scale.</span> </span></figcaption><!-- tex4ht:label?: x7-48023r5  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/03_evaluators/plot_04_escalation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_evaluators/plot_04_escalation.html" target="_blank" rel="noopener">Example <code>plot_04_escalation.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="people"><span class="titlemark">5.7   </span> <a id="x7-490005.7"></a>People</h3>

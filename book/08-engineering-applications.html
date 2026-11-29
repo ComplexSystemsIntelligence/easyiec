@@ -59,25 +59,25 @@ decisions.
 </p>
 <h3 class="sectionHead" id="pid-tuning"><span class="titlemark">8.2   </span> <a id="x10-730008.2"></a>PID tuning</h3>
 <!-- l. 12 --><p class="noindent">The plant is a first-order process with dead time,
-<!-- l. 12 --><math display="inline"><mrow>G(s) = K<msup><mrow>e</mrow><mrow>−𝜃s</mrow></msup>∕(τs + 1)</mrow></math> with
-<!-- l. 12 --><math display="inline">K = 1</math>,
-<!-- l. 12 --><math display="inline">τ = 10</math> s and
-<!-- l. 12 --><math display="inline">𝜃 = 3</math> s,
+<!-- l. 12 --><math display="inline"><mrow><mi>G</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mi>K</mi><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>𝜃</mi><mi>s</mi></mrow></msup><mo>∕</mo><mo>(</mo><mi>τ</mi><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math> with
+<!-- l. 12 --><math display="inline"><mi>K</mi><mo>=</mo><mn>1</mn></math>,
+<!-- l. 12 --><math display="inline"><mi>τ</mi><mo>=</mo><mn>10</mn></math> s and
+<!-- l. 12 --><math display="inline"><mi>𝜃</mi><mo>=</mo><mn>3</mn></math> s,
 controlled by a two-degree-of-freedom PID with proportional gain
-<!-- l. 12 --><math display="inline"><msub><mrow>K</mrow><mrow>c</mrow></msub></math>, integral time
-<!-- l. 12 --><math display="inline"><msub><mrow>T</mrow><mrow>i</mrow></msub></math>, derivative
-time <!-- l. 12 --><math display="inline"><msub><mrow>T</mrow><mrow>d</mrow></msub></math>, setpoint
-weight <!-- l. 12 --><math display="inline">b</math> and
-derivative filter <!-- l. 12 --><math display="inline">N</math>,
+<!-- l. 12 --><math display="inline"><msub><mrow><mi>K</mi></mrow><mrow><mi>c</mi></mrow></msub></math>, integral time
+<!-- l. 12 --><math display="inline"><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub></math>, derivative
+time <!-- l. 12 --><math display="inline"><msub><mrow><mi>T</mi></mrow><mrow><mi>d</mi></mrow></msub></math>, setpoint
+weight <!-- l. 12 --><math display="inline"><mi>b</mi></math> and
+derivative filter <!-- l. 12 --><math display="inline"><mi>N</mi></math>,
 an actuator limit and anti-windup by conditional integration. Each candidate
 shows the response to a setpoint step at 2 s and a load disturbance at 50 s, with
 the controller output below. The objectives are the integral absolute error
 (IAE) of the setpoint response, the overshoot, the settling time, the total
 variation of the controller output and the IAE of the disturbance response.
 The SIMC rules of Skogestad [<a id="x10-73001"></a><a id="page.148"></a><a href="#X0-skogestad_2003_simc">65</a>] give a well-known reference tuning
-(<!-- l. 12 --><math display="inline"><mrow><msub><mrow>K</mrow><mrow>c</mrow></msub> = τ∕(K(<msub><mrow>τ</mrow><mrow>c</mrow></msub> + 𝜃)) = 1.67</mrow></math>,
-<!-- l. 12 --><math display="inline"><mrow><msub><mrow>T</mrow><mrow>i</mrow></msub> = min(τ,4(<msub><mrow>τ</mrow><mrow>c</mrow></msub> + 𝜃)) = 10</mrow></math> s with
-<!-- l. 12 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>c</mrow></msub> = 𝜃</mrow></math>);
+(<!-- l. 12 --><math display="inline"><mrow><msub><mrow><mi>K</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><mi>τ</mi><mo>∕</mo><mo>(</mo><mi>K</mi><mo>(</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>+</mo><mi>𝜃</mi><mo>)</mo><mo>)</mo><mo>=</mo><mn>1.67</mn></mrow></math>,
+<!-- l. 12 --><math display="inline"><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>min</mi><mo>(</mo><mi>τ</mi><mo>,</mo><mn>4</mn><mo>(</mo><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>+</mo><mi>𝜃</mi><mo>)</mo><mo>)</mo><mo>=</mo><mn>10</mn></mrow></math> s with
+<!-- l. 12 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><mi>𝜃</mi></mrow></math>);
 the ground-truth utility rewards an IAE close to that of SIMC, little
 overshoot and moderate control effort. A simulated engineer whose taste is
 the SIMC response reaches it within a dozen galleries with EASY-IEC
@@ -96,13 +96,13 @@ EASY-IEC with a simulated engineer who prefers the SIMC response.</span> </span>
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/05_engineering/plot_01_pid_tuning.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_engineering/plot_01_pid_tuning.html" target="_blank" rel="noopener">Example <code>plot_01_pid_tuning.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="an-exothermic-reactor-at-its-unstable-steady-state"><span class="titlemark">8.3   </span> <a id="x10-740008.3"></a>An exothermic reactor at its unstable steady state</h3>
 <!-- l. 20 --><p class="noindent">The continuous stirred tank reactor with an exothermic first-order reaction
-A<!-- l. 20 --><math display="inline"> →</math>B
+A<!-- l. 20 --><math display="inline"><mo>→</mo></math>B
 and jacket cooling is the classical benchmark of nonlinear process control [<a id="x10-74001"></a><a id="page.151"></a><a href="#X0-henson_1997_npc">66</a>, <a id="x10-74002"></a><a href="#X0-seborg_2016_pdc">67</a>].
 With the standard parameter values the reactor has three steady states;
 the operating point at about 350 K and 0.5 mol/L is the middle one,
 which is open-loop unstable (the eigenvalues of the Jacobian are about
-<!-- l. 20 --><math display="inline"> −0.45</math> and
-<!-- l. 20 --><math display="inline"> + 2.83</math> per
+<!-- l. 20 --><math display="inline"><mo>−</mo><mn>0.45</mn></math> and
+<!-- l. 20 --><math display="inline"><mo>+</mo><mn>2.83</mn></math> per
 minute), so a poor tuning leads to runaway or extinction. The coolant
 temperature, limited to 250–350 K and to a slew rate of 600 K/min, is the
 manipulated variable. The scenario raises the setpoint from 350 to 355 K after

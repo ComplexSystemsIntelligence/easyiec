@@ -42,13 +42,13 @@ by an evaluation in a <span class="ec-lmri-10x-x-109">psychological space</span>
 does not see <!-- l. 8 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></math>
 but its phenotype — an image, a step response, a temperature
 profile, a melody — and judges the phenotype by features
-<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>)</mrow></math> that
+<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo></mrow></math> that
 are partly computable (brightness, overshoot, batch time) and partly not
 (beauty, “looks natural”). The evaluator’s preference is a latent utility
-<!-- l. 8 --><math display="inline"><mrow>u : <mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle> →[0,1]</mrow></math> that
+<!-- l. 8 --><math display="inline"><mrow><mi>u</mi><mo>:</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle><mo>→</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math> that
 nobody can write down, and that the evaluator reveals only through answers to
 queries. Two consequences follow. First, everything the algorithm learns about
-<!-- l. 8 --><math display="inline">u</math>
+<!-- l. 8 --><math display="inline"><mi>u</mi></math>
 comes through answers, so the questions asked matter as much as the algorithm
 that asks them (section <a href="#seven-ways-to-answer">2.3</a>). Second, the mapping from genome to phenotype
 shapes the search: a small change of a gene should produce a visible but not
@@ -66,7 +66,7 @@ nothing new or chaos.
   in
   natural
   units</span> </p> </td>
-</tr><tr id="TBL-3-2-"><td class="td11" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle> ∈<msup><mrow>[0,1]</mrow><mrow>d</mrow></msup></mrow></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">the
+</tr><tr id="TBL-3-2-"><td class="td11" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle><mo>∈</mo><msup><mrow><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow><mrow><mi>d</mi></mrow></msup></mrow></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">the
   genome
   normalized
   to
@@ -77,14 +77,14 @@ nothing new or chaos.
   work
   with</span>
 <!-- l. 25 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></math> </p></td>
-</tr><tr id="TBL-3-3-"><td class="td11" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>)</mrow></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">phenotype
+</tr><tr id="TBL-3-3-"><td class="td11" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo></mrow></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">phenotype
   features
   (image
   features,
   key
   performance
   indicators)</span> </p> </td>
-</tr><tr id="TBL-3-4-"><td class="td11" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow>u(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) ∈[0,1]</mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">latent
+</tr><tr id="TBL-3-4-"><td class="td11" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mi>u</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>∈</mo><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">latent
   utility
   of
   the
@@ -94,13 +94,13 @@ nothing new or chaos.
   for
   simulated
   users</span> </p> </td>
-</tr><tr id="TBL-3-5-"><td class="td11" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒬</mtext></mstyle> = (k,{<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1</mrow></msub>,…,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>n</mrow></msub>})</mrow></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">a
+</tr><tr id="TBL-3-5-"><td class="td11" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒬</mtext></mstyle><mo>=</mo><mo>(</mo><mi>k</mi><mo>,</mo><mo>{</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>n</mi></mrow></msub><mo>}</mo><mo>)</mo></mrow></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">a
   query
   of
   kind</span>
-<!-- l. 25 --><math display="inline">k</math>
+<!-- l. 25 --><math display="inline"><mi>k</mi></math>
 <span class="ec-lmr-10">about</span>
-<!-- l. 25 --><math display="inline">n</math>
+<!-- l. 25 --><math display="inline"><mi>n</mi></math>
 <span class="ec-lmr-10">candidates</span> </p> </td>
 </tr><tr id="TBL-3-6-"><td class="td11" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">the
   evaluator’s
@@ -111,24 +111,24 @@ nothing new or chaos.
   duels,
   comments,
   edits)</span> </p> </td>
-</tr><tr id="TBL-3-7-"><td class="td11" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {(a,b,w)}</mrow></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">weighted
+</tr><tr id="TBL-3-7-"><td class="td11" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>=</mo><mo>{</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>}</mo></mrow></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">weighted
   pairwise
   preferences</span>
-<!-- l. 25 --><math display="inline">a ≻b</math>
+<!-- l. 25 --><math display="inline"><mi>a</mi><mo>≻</mo><mi>b</mi></math>
 <span class="ec-lmr-10">with
   weight</span>
-<!-- l. 25 --><math display="inline">w</math> </p></td>
-</tr><tr id="TBL-3-8-"><td class="td11" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline">σ</math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">perceptual
+<!-- l. 25 --><math display="inline"><mi>w</mi></math> </p></td>
+</tr><tr id="TBL-3-8-"><td class="td11" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mi>σ</mi></math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">perceptual
   noise
   of
   a
   simulated
   user;</span>
-<!-- l. 25 --><math display="inline"><msub><mrow>σ</mrow><mrow>t</mrow></msub></math>
+<!-- l. 25 --><math display="inline"><msub><mrow><mi>σ</mi></mrow><mrow><mi>t</mi></mrow></msub></math>
 <span class="ec-lmr-10">at
   time</span>
-<!-- l. 25 --><math display="inline">t</math> </p></td>
-</tr><tr id="TBL-3-9-"><td class="td11" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline">τ</math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">escalation
+<!-- l. 25 --><math display="inline"><mi>t</mi></math> </p></td>
+</tr><tr id="TBL-3-9-"><td class="td11" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mi>τ</mi></math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">escalation
   threshold
   of
   a
@@ -139,24 +139,24 @@ nothing new or chaos.
 </div>
 <h3 class="sectionHead" id="search-spaces"><span class="titlemark">2.2   </span> <a id="x4-160002.2"></a>Search spaces</h3>
 <!-- l. 30 --><p class="noindent">The search space of most problems is a box
-<!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle> = [<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐥</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle>] ⊂<msup><mrow>ℝ</mrow><mrow>d</mrow></msup></mrow></math> of
+<!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle><mo>=</mo><mo>[</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐥</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle><mo>]</mo><mo>⊂</mo><msup><mrow><mo>ℝ</mo></mrow><mrow><mi>d</mi></mrow></msup></mrow></math> of
 typed, named genes (<span class="ec-lmtt-10x-x-109">easyiec.Box</span>). A gene is real, integer or categorical, and
 may be log-scaled. Strategies never see the natural units: they work in the unit
 cube, and the box maps between the two, </p><table class="equation"><tr><td>
 <!-- l. 31 --><math class="equation" display="block">
-<mstyle class="label" id="x4-16001r1"></mstyle><!-- endlabel --><msub><mrow>z</mrow><mrow>i</mrow></msub> = <mrow class="cases"> <mrow><mo fence="true" form="prefix">{</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="none" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mstyle displaystyle="true"><mfrac><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> −<msub><mrow>l</mrow><mrow>i</mrow></msub>
-</mrow><mrow><msub><mrow>u</mrow><mrow>i</mrow></msub> −<msub><mrow>l</mrow><mrow>i</mrow></msub></mrow></mfrac></mstyle> <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>linear gene,</mtext></mstyle> </mtd>
-</mtr> <mtr class="array-vspace" style="font-size:5.69054pt"></mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mstyle displaystyle="true"><mfrac><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>x</mrow><mrow>i</mrow></msub> −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>l</mrow><mrow>i</mrow></msub>
-</mrow><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>u</mrow><mrow>i</mrow></msub> −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>l</mrow><mrow>i</mrow></msub></mrow></mfrac></mstyle><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>log-scaled gene,</mtext></mstyle></mtd>
+<mstyle class="label" id="x4-16001r1"></mstyle><!-- endlabel --><msub><mrow><mi>z</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mrow class="cases"> <mrow><mo fence="true" form="prefix">{</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="none" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mstyle displaystyle="true"><mfrac><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mi>l</mi></mrow><mrow><mi>i</mi></mrow></msub>
+</mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mrow><mi>l</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></mfrac></mstyle> <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>linear gene,</mtext></mstyle> </mtd>
+</mtr> <mtr class="array-vspace" style="font-size:5.69054pt"></mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mstyle displaystyle="true"><mfrac><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>l</mi></mrow><mrow><mi>i</mi></mrow></msub>
+</mrow><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>l</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></mfrac></mstyle><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>log-scaled gene,</mtext></mstyle></mtd>
 </mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
 </math></td><td class="eq-no">(2.1)</td></tr></table>
-<!-- l. 34 --><p class="noindent">and <!-- l. 35 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+<!-- l. 34 --><p class="noindent">and <!-- l. 35 --><math display="inline"><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 follows from the inverse map, rounded for integer genes and floored for
 categorical ones. Log scaling matters for gains, time constants and rates, whose
 meaningful values span orders of magnitude; a categorical gene with
-<!-- l. 36 --><math display="inline">m</math>
+<!-- l. 36 --><math display="inline"><mi>m</mi></math>
 categories is decoded by flooring a real number in
-<!-- l. 36 --><math display="inline">[0,m)</math>.
+<!-- l. 36 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mi>m</mi><mo>)</mo></math>.
 Working in the unit cube lets every strategy use the same step sizes for
 every problem, and lets distances between genomes be compared across
 problems.
@@ -194,55 +194,53 @@ rationale.
 <!-- l. 44 --><p class="indent"> </p><figure class="float" id="x4-17006r2"><span id="the-seven-feedback-protocols-and-their-conversion"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.2.   </span></span><span class="content"><span class="ec-lmr-10">The   seven   feedback   protocols,   the   pairwise   preferences   they
 imply   and   the   upper   bound   of   the   information   an   answer   can   carry
-(</span><!-- l. 45 --><math display="inline">n</math>
+(</span><!-- l. 45 --><math display="inline"><mi>n</mi></math>
 <span class="ec-lmr-10">candidates).</span> </span></figcaption><!-- tex4ht:label?: x4-17006r2  -->
 <table class="tabular" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/><col id="TBL-6-3"/><col id="TBL-6-4"/></colgroup><tr id="TBL-6-1-"><td class="td11" id="TBL-6-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">protocol    </span></td><td class="td11" id="TBL-6-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">answer                                                                                                                                                                                                                                       </span></td><td class="td11" id="TBL-6-1-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">implied
   preferences</span>
 <!-- l. 59 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></math> </p></td><td class="td11" id="TBL-6-1-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">information bound (bits)                                                                                                                                                                                                   </span></td>
-</tr><tr id="TBL-6-2-"><td class="td11" id="TBL-6-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">select         </span></td><td class="td11" id="TBL-6-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">chosen set </span><!-- l. 59 --><math display="inline">S</math> </td><td class="td11" id="TBL-6-2-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline">a ≻b</math>
+</tr><tr id="TBL-6-2-"><td class="td11" id="TBL-6-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">select         </span></td><td class="td11" id="TBL-6-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">chosen set </span><!-- l. 59 --><math display="inline"><mi>S</mi></math> </td><td class="td11" id="TBL-6-2-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline"><mi>a</mi><mo>≻</mo><mi>b</mi></math>
 <span class="ec-lmr-10">for</span>
-<!-- l. 59 --><math display="inline">a ∈S</math><span class="ec-lmr-10">,</span>
-<!-- l. 59 --><math display="inline">b∉S</math> </p> </td><td class="td11" id="TBL-6-2-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline">n</math> <span class="ec-lmr-10">(free), </span><!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow>n</mrow>
-<mrow>k</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math> </td>
+<!-- l. 59 --><math display="inline"><mi>a</mi><mo>∈</mo><mi>S</mi></math><span class="ec-lmr-10">,</span>
+<!-- l. 59 --><math display="inline"><mi>b</mi><mo>∉</mo><mi>S</mi></math> </p> </td><td class="td11" id="TBL-6-2-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mi>n</mi></math> <span class="ec-lmr-10">(free), </span><!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mi>n</mi></mrow>
+<mrow><mi>k</mi></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math> </td>
 </tr><tr id="TBL-6-3-"><td class="td11" id="TBL-6-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">rank          </span></td><td class="td11" id="TBL-6-3-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">ordering                                                                                                                                                                                                                                     </span></td><td class="td11" id="TBL-6-3-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">every
   ordered
-  pair</span> </p> </td><td class="td11" id="TBL-6-3-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>n!</mrow></math> </td>
-</tr><tr id="TBL-6-4-"><td class="td11" id="TBL-6-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">rate           </span></td><td class="td11" id="TBL-6-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">scores </span><!-- l. 59 --><math display="inline"><msub><mrow>r</mrow><mrow>i</mrow></msub></math> <span class="ec-lmr-10">on </span><!-- l. 59 --><math display="inline">m</math> <span class="ec-lmr-10">levels  </span></td><td class="td11" id="TBL-6-4-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline">a ≻b</math>
+  pair</span> </p> </td><td class="td11" id="TBL-6-3-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>n</mi><mo>!</mo></mrow></math> </td>
+</tr><tr id="TBL-6-4-"><td class="td11" id="TBL-6-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">rate           </span></td><td class="td11" id="TBL-6-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">scores </span><!-- l. 59 --><math display="inline"><msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub></math> <span class="ec-lmr-10">on </span><!-- l. 59 --><math display="inline"><mi>m</mi></math> <span class="ec-lmr-10">levels  </span></td><td class="td11" id="TBL-6-4-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline"><mi>a</mi><mo>≻</mo><mi>b</mi></math>
 <span class="ec-lmr-10">with</span>
-<!-- l. 59 --><math display="inline"><mrow>w = (<msub><mrow>r</mrow><mrow>a</mrow></msub>−<msub><mrow>r</mrow><mrow>b</mrow></msub>)∕(<msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>−<msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>)</mrow></math> </p> </td><td class="td11" id="TBL-6-4-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow>n<msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo> <!-- nolimits --> </mrow><mrow>2 </mrow> </msub> m</mrow></math> </td>
+<!-- l. 59 --><math display="inline"><mrow><mi>w</mi><mo>=</mo><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>−</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo><mo>∕</mo><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>−</mo><msub><mrow><mi>r</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>)</mo></mrow></math> </p> </td><td class="td11" id="TBL-6-4-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><mi>n</mi><msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo> <!-- nolimits --> </mrow><mrow><mn>2</mn></mrow> </msub><mi>m</mi></mrow></math> </td>
 </tr><tr id="TBL-6-5-"><td class="td11" id="TBL-6-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">pairs         </span></td><td class="td11" id="TBL-6-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">winner or tie per duel                                                                                                                                                                                                                   </span></td><td class="td11" id="TBL-6-5-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">winner</span>
-<!-- l. 59 --><math display="inline"> ≻</math>
+<!-- l. 59 --><math display="inline"><mo>≻</mo></math>
 <span class="ec-lmr-10">loser;
   a
   tie
   both
   ways,</span>
-<!-- l. 59 --><math display="inline"><mrow>w = <mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle></mrow></math> </p> </td><td class="td11" id="TBL-6-5-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>3</mrow></math> <span class="ec-lmr-10">per duel                                                                                                            </span></td>
-</tr><tr id="TBL-6-6-"><td class="td11" id="TBL-6-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">best–worst  </span></td><td class="td11" id="TBL-6-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">best </span><!-- l. 59 --><math display="inline">b</math><span class="ec-lmr-10">, worst </span><!-- l. 59 --><math display="inline">w</math> </td><td class="td11" id="TBL-6-6-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline">b ≻</math>
+<!-- l. 59 --><math display="inline"><mrow><mi>w</mi><mo>=</mo><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></mrow></math> </p> </td><td class="td11" id="TBL-6-5-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mn>3</mn></mrow></math> <span class="ec-lmr-10">per duel                                                                                                            </span></td>
+</tr><tr id="TBL-6-6-"><td class="td11" id="TBL-6-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">best–worst  </span></td><td class="td11" id="TBL-6-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">best </span><!-- l. 59 --><math display="inline"><mi>b</mi></math><span class="ec-lmr-10">, worst </span><!-- l. 59 --><math display="inline"><mi>w</mi></math> </td><td class="td11" id="TBL-6-6-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline"><mi>b</mi><mo>≻</mo></math>
 <span class="ec-lmr-10">others</span>
-<!-- l. 59 --><math display="inline"> ≻w</math> </p> </td><td class="td11" id="TBL-6-6-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>n(n −1)</mrow></math> </td>
+<!-- l. 59 --><math display="inline"><mo>≻</mo><mi>w</mi></math> </p> </td><td class="td11" id="TBL-6-6-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math> </td>
 </tr><tr id="TBL-6-7-"><td class="td11" id="TBL-6-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">slider         </span></td><td class="td11" id="TBL-6-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">index of the best sample                                                                                                                                                                                                                </span></td><td class="td11" id="TBL-6-7-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">chosen</span>
-<!-- l. 59 --><math display="inline"> ≻</math>
+<!-- l. 59 --><math display="inline"><mo>≻</mo></math>
 <span class="ec-lmr-10">the
   other
-  samples</span> </p> </td><td class="td11" id="TBL-6-7-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>n</mrow></math> </td>
+  samples</span> </p> </td><td class="td11" id="TBL-6-7-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mi>n</mi></mrow></math> </td>
 </tr><tr id="TBL-6-8-"><td class="td11" id="TBL-6-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">edit           </span></td><td class="td11" id="TBL-6-8-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">a modified genome                                                                                                                                                                                                                       </span></td><td class="td11" id="TBL-6-8-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">edited</span>
-<!-- l. 59 --><math display="inline"> ≻</math>
+<!-- l. 59 --><math display="inline"><mo>≻</mo></math>
 <span class="ec-lmr-10">original</span> </p> </td><td class="td11" id="TBL-6-8-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">—                                                                                                                                                                                                                                 </span></td>
 </tr></table>
 </figure>
 </div>
 <!-- l. 62 --><p class="noindent"><span class="paragraphHead" id="one-currency"> <a id="x4-18000"></a><span class="ec-lmbx-10x-x-109">One currency.</span></span>
    Every answer is converted into weighted pairwise preferences
-<!-- l. 62 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {(a,b,w)}</mrow></math>
+<!-- l. 62 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>=</mo><mo>{</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>}</mo></mrow></math>
 by <span class="ec-lmtt-10x-x-109">Feedback.to_pairs </span>(table <a href="#the-seven-feedback-protocols-and-their-conversion">2.2</a>) and into a utility in
-<!-- l. 62 --><math display="inline">[0,1]</math> for
+<!-- l. 62 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math> for
 every candidate by <span class="ec-lmtt-10x-x-109">Feedback.utilities</span>: 1 and 0 for chosen and unchosen
 candidates, a normalized Borda score for a ranking, the normalized rating, the
 Copeland score (wins plus half the ties over comparisons) for duels, 1,
-<!-- l. 62 --><math display="inline"><mstyle displaystyle="false"><mfrac><mrow>1
-</mrow><mrow>2</mrow></mfrac></mstyle></math> and 0
+<!-- l. 62 --><math display="inline"><mstyle displaystyle="false"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle></math> and 0
 for best, others and worst, and the closeness in slider position for a line
 answer. Strategies that need an order use the utilities; preference models
 (chapter <a href="04-learning-preferences.html#learning-preferences">4</a>) use the pairs. As a result every strategy runs with every
@@ -255,8 +253,8 @@ queries.
 <span class="ec-lmtt-10x-x-109">information_bits </span>bounds the information one answer can carry
 (table <a href="#the-seven-feedback-protocols-and-their-conversion">2.2</a>); <span class="ec-lmtt-10x-x-109">Query.n_decisions </span>counts the elementary judgements a
 careful evaluator makes: one per candidate looked at in a gallery,
-<!-- l. 64 --><math display="inline">n −1</math> plus
-about <!-- l. 64 --><math display="inline">n(n −1)∕4</math>
+<!-- l. 64 --><math display="inline"><mi>n</mi><mo>−</mo><mn>1</mn></math> plus
+about <!-- l. 64 --><math display="inline"><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>∕</mo><mn>4</mn></math>
 comparisons for a ranking, one per duel, two for best–worst, one for a slider.
 Figure <a href="#information-effort-and-implied-pairs-per-protocol">2.1</a> compares the protocols on one gallery of six harmonographs:
 a ranking carries the most information but costs the most decisions;
@@ -296,16 +294,13 @@ saturation, hue, entropy, edge density, two symmetries, coverage and a
 compression-based complexity), <span class="ec-lmtt-10x-x-109">objectives </span>returns key performance
 indicators of engineering problems, and <span class="ec-lmtt-10x-x-109">utility </span>returns a ground-truth
 utility used by simulated users and benchmarks. With a target genome
-<!-- l. 72 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>∗</mrow></msup></math> the
+<!-- l. 72 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow></msup></math> the
 default utility is a Gaussian similarity of standardized features, </p><table class="equation"><tr><td>
 <!-- l. 73 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x4-20002r2"></mstyle><!-- endlabel -->u(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>∣<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>∗</mrow></msup>) = <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->( −  <mfrac><mrow>1</mrow>
-<mrow>2<msup><mrow>w</mrow><mrow>2</mrow></msup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow>1</mrow>
-<mrow>p</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
-  </mrow><mrow>j=1</mrow><mrow>p</mrow></munderover><msup><mrow>(<msub><mrow>f</mrow><mrow>
-j</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) −<msub><mrow>f</mrow><mrow>j</mrow></msub>(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>∗</mrow></msup>))</mrow><mrow>2</mrow></msup>),
-</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
-<!-- l. 76 --><p class="noindent">with width <!-- l. 77 --><math display="inline">w = 0.15</math>;
+<mstyle class="label" id="x4-20002r2"></mstyle><!-- endlabel --><mi>u</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>∣</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow></msup><mo>)</mo><mo>=</mo><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn><msup><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>p</mi></mrow></mfrac><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>p</mi></mrow></munderover><msup><mrow><mo>(</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>−</mo><msub><mrow><mi>f</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow></msup><mo>)</mo><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 76 --><p class="noindent">with width <!-- l. 77 --><math display="inline"><mi>w</mi><mo>=</mo><mn>0.15</mn></math>;
 engineering problems define a target-free utility from their objectives instead
 (chapter <a href="08-engineering-applications.html#engineering-applications">8</a>). Problems may also be <span class="ec-lmri-10x-x-109">editable </span>(handles that a person can drag) and
 may name <span class="ec-lmri-10x-x-109">semantic axes </span>for verbal steering (section <a href="05-evaluators.html#verbal-steering">5.5</a>). The package ships
@@ -357,7 +352,7 @@ JSON.
      </li>
 <li class="itemize">Seven  protocols  —  select,  rank,  rate,  pairs,  best–worst,  slider,
      edit  —  reduce  to  weighted  pairwise  preferences  and  to  utilities  in
-     <!-- l. 92 --><math display="inline">[0,1]</math>.
+     <!-- l. 92 --><math display="inline"><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></math>.
      </li>
 <li class="itemize">Answers  differ  in  information  and  effort;  both  are  measured,  so
      protocols can be compared fairly.

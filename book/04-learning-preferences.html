@@ -37,18 +37,17 @@ learning.
 </div>
 <h3 class="sectionHead" id="from-comparisons-to-a-utility"><span class="titlemark">4.1   </span> <a id="x6-330004.1"></a>From comparisons to a utility</h3>
 <!-- l. 8 --><p class="noindent">All answers reduce to weighted pairwise preferences
-<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {(a,b,w)}</mrow></math>
+<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle><mo>=</mo><mo>{</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>w</mi><mo>)</mo><mo>}</mo></mrow></math>
 (section <a href="02-foundations.html#seven-ways-to-answer">2.3</a>). A preference model postulates a latent utility
-<!-- l. 8 --><math display="inline">f</math> and a
+<!-- l. 8 --><math display="inline"><mi>f</mi></math> and a
 link between utility differences and choice probabilities. Thurstone’s law of
 comparative judgement [<a id="x6-33001"></a><a id="page.65"></a><a href="#X0-thurstone_1927_law">39</a>] assumes Gaussian perceptual noise, which gives the
 probit link; the Bradley–Terry–Luce model [<a id="x6-33002"></a><a href="#X0-bradley_1952_bt">40</a>, <a id="x6-33003"></a><a href="#X0-luce_1959_choice">41</a>] assumes Gumbel noise, which
 gives the logistic link: </p><table class="equation"><tr><td>
 <!-- l. 9 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-33004r1"></mstyle><!-- endlabel --><msub><mrow>ℙ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">T</mtext></mstyle></mrow></msub>(a ≻b) = <mi mathvariant="normal">Φ</mi>(<mfrac><mrow>f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>a</mrow></msub>) −f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>b</mrow></msub>)</mrow>
-<mrow><msqrt><mrow>2</mrow></msqrt><mspace class="thinspace" width="0.17em"></mspace>σ</mrow></mfrac>     ),<mspace class="qquad" width="2em"></mspace><msub><mrow>ℙ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">BTL</mtext></mstyle></mrow></msub>(a ≻b) =            <mfrac><mrow>1</mrow>
-<mrow>1 + <msup><mrow>e</mrow><mrow>−(f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>a</mrow></msub>)−f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>b</mrow></msub>))</mrow></msup></mrow></mfrac>.
-</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<mstyle class="label" id="x6-33004r1"></mstyle><!-- endlabel --><msub><mrow><mo>ℙ</mo></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">T</mtext></mstyle></mrow></msub><mo>(</mo><mi>a</mi><mo>≻</mo><mi>b</mi><mo>)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mo>(</mo><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo></mrow>
+<mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace class="thinspace" width="0.17em"></mspace><mi>σ</mi></mrow></mfrac><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mo>ℙ</mo></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">BTL</mtext></mstyle></mrow></msub><mo>(</mo><mi>a</mi><mo>≻</mo><mi>b</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mo>(</mo><mi>f</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>)</mo><mo>−</mo><mi>f</mi><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo><mo>)</mo></mrow></msup></mrow></mfrac><mo>.</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
 <!-- l. 12 --><p class="noindent">The package fits three models with a common interface, <span class="ec-lmtt-10x-x-109">fit(X, pairs) </span>and
                                                                      
 
@@ -57,13 +56,13 @@ gives the logistic link: </p><table class="equation"><tr><td>
 utility.
 </p>
 <ul class="itemize1">
-<li class="itemize"><span class="ec-lmtt-10x-x-109">LinearBT</span>: <!-- l. 16 --><math display="inline"><mrow>f(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>,
+<li class="itemize"><span class="ec-lmtt-10x-x-109">LinearBT</span>: <!-- l. 16 --><math display="inline"><mrow><mi>f</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>,
      logistic regression on feature differences with a Gaussian prior; the
      Laplace approximation gives a predictive variance. Fast and robust,
      but it cannot represent a peak.
      </li>
-<li class="itemize"><span class="ec-lmtt-10x-x-109">KernelBT</span>: the same model on <!-- l. 17 --><math display="inline">D = 200</math>
-     random Fourier features <!-- l. 17 --><math display="inline"><mrow>φ(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) = <msqrt><mrow>2∕D</mrow></msqrt><mi class="loglike">cos</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(<mstyle mathvariant="bold"><mi mathvariant="bold">Ω</mi></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle> + <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle>)</mrow></math>,
+<li class="itemize"><span class="ec-lmtt-10x-x-109">KernelBT</span>: the same model on <!-- l. 17 --><math display="inline"><mi>D</mi><mo>=</mo><mn>200</mn></math>
+     random Fourier features <!-- l. 17 --><math display="inline"><mrow><mi>φ</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>=</mo><msqrt><mrow><mn>2</mn><mo>∕</mo><mi>D</mi></mrow></msqrt><mi class="loglike">cos</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mstyle mathvariant="bold"><mi mathvariant="bold">Ω</mi></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>+</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><mo>)</mo></mrow></math>,
      which approximate an RBF kernel [<a id="x6-33005"></a><a id="page.66"></a><a href="#X0-rahimi_2007_rff">42</a>]; nonlinear at the cost of a
      linear model.
      </li>
@@ -73,8 +72,8 @@ utility.
      by  Laplace’s  method:  Newton  iterations  find  the  MAP  utilities
      <!-- l. 18 --><math display="inline"><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mo accent="true">^</mo></mover></math>,
      and the predictive distribution at new points is Gaussian with mean
-     <!-- l. 18 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow>∗</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow>−1</mrow></msup><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow></math>
-     and variance <!-- l. 18 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>∗∗</mrow></msub>−<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow>∗</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle> +<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>−1</mrow></msup>)</mrow><mrow>−1</mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow>∗</mrow></msub></mrow></math>,
+     <!-- l. 18 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow></math>
+     and variance <!-- l. 18 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mo>∗</mo><mo>∗</mo></mrow></msub><mo>−</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle><mo>+</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow><mo>∗</mo></mrow></msub></mrow></math>,
      where <!-- l. 18 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></math>
      is  the  negative  Hessian  of  the  log-likelihood  [<a id="x6-33007"></a><a href="#X0-rasmussen_2006_gp">44</a>].  The  length-scale
      is  chosen  from  a  small  grid  by  the  Laplace  approximation  of  the
@@ -96,7 +95,7 @@ is the regime of interactive search.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.   </span></span><span class="content"><span class="ec-lmr-10">Utilities   learned   from   120   noisy   comparisons   of   60   items
 (white  dots)  by  a  simulated  user,  compared  with  the  hidden  utility  (left);</span>
-<!-- l. 25 --><math display="inline">ρ</math>
+<!-- l. 25 --><math display="inline"><mi>ρ</mi></math>
 <span class="ec-lmr-10">is the Spearman correlation with the hidden utility on the grid.</span> </span></figcaption><!-- tex4ht:label?: x6-33014r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/03_evaluators/plot_06_preference_models.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_evaluators/plot_06_preference_models.html" target="_blank" rel="noopener">Example <code>plot_06_preference_models.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="preferential-bayesian-optimization"><span class="titlemark">4.2   </span> <a id="x6-340004.2"></a>Preferential Bayesian optimization</h3>
@@ -116,13 +115,13 @@ evaluator.
    
 </p>
 <h3 class="sectionHead" id="sequential-line-search-and-gallery"><span class="titlemark">4.3   </span> <a id="x6-350004.3"></a>Sequential line search and gallery</h3>
-<!-- l. 33 --><p class="noindent">A duel carries at most <!-- l. 33 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>3</mrow></math>
+<!-- l. 33 --><p class="noindent">A duel carries at most <!-- l. 33 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mn>3</mn></mrow></math>
 bits. Koyama and co-workers asked richer questions of the same model. In
 <span class="ec-lmri-10x-x-109">sequential line search </span>[<a id="x6-35001"></a><a href="#X0-koyama_2017_sls">16</a>] the evaluator moves a slider along the line between the
 incumbent and the acquisition maximizer and points at the best position; the
 answer says that the chosen point is better than all other points on the
 line. In the <span class="ec-lmri-10x-x-109">sequential gallery </span>[<a id="x6-35002"></a><a href="#X0-koyama_2020_gallery">17</a>] the evaluator picks the best cell of a
-<!-- l. 33 --><math display="inline">3 ×3</math> grid
+<!-- l. 33 --><math display="inline"><mn>3</mn><mo>×</mo><mn>3</mn></math> grid
 spanned by two directions through the incumbent; the next plane is built from
 the winner and a new acquisition maximizer. <span class="ec-lmtt-10x-x-109">SequentialLineSearch </span>and
 <span class="ec-lmtt-10x-x-109">SequentialGallery </span>implement both on the GP model. Figure <a href="#learned-utilities-of-pbo-line-search-and-gallery">4.2</a> shows the
@@ -136,7 +135,7 @@ explored least.
 </p>
 <!-- l. 35 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x6-35003r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
 </span><span class="label"><a id="x6-35004r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, strategy</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PBO</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(pairs)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">PreferentialBO(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">line</span></span><span style="color:#008662"> <span class="ec-lmtt-9">search (slider)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SequentialLineSearch(n_samples=7),</span> 
-</span><span class="label"><a id="x6-35005r29"></a></span><span style="color:#000000">                       </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gallery</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(3</span><!-- l. 29 --><math display="inline">×</math><span class="ec-lmtt-9">3 grid)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SequentialGallery(grid=3)}.items():</span> 
+</span><span class="label"><a id="x6-35005r29"></a></span><span style="color:#000000">                       </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gallery</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(3</span><!-- l. 29 --><math display="inline"><mo>×</mo></math><span class="ec-lmtt-9">3 grid)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SequentialGallery(grid=3)}.items():</span> 
 </span><span class="label"><a id="x6-35006r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">user = ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.03, seed=8)</span> 
 </span><span class="label"><a id="x6-35007r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">runs[name] = (strategy, user, ei.run(problem, strategy, user, generations=15, seed=8))</span> 
 </span><span class="label"><a id="x6-35008r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:22</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">best utility {runs[name][2].best_true:.3f} after {runs[name][2].summary()[’queries’]} questions"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
@@ -187,7 +186,7 @@ disagreements (exact for up to eight items, otherwise a local search from the Bo
 order), Bradley–Terry scores fitted by Hunter’s minorization–maximization
 algorithm [<a id="x6-37002"></a><a href="#X0-hunter_2004_mm">49</a>], and Elo ratings [<a id="x6-37003"></a><a href="#X0-elo_1978_rating">50</a>]. Intransitivity is measured by Kendall and
 Babington Smith’s count of cyclic triads and their coefficient of consistency
-<!-- l. 49 --><math display="inline">ζ</math>,
+<!-- l. 49 --><math display="inline"><mi>ζ</mi></math>,
 which equals 1 for a transitive set of comparisons [<a id="x6-37004"></a><a href="#X0-kendall_1940_triads">51</a>]; the same statistic
 diagnoses inconsistent AI judges in section <a href="06-validating-evaluators.html#diagnostics-of-a-judge">6.2</a>.
 </p>
