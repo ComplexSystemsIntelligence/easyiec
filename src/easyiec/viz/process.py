@@ -179,13 +179,24 @@ def _vectors(log, problem, ids, space):
 
 def _project(X, method, seed=0):
     if method == "mds":
-        from sklearn.manifold import MDS
+        try:
+            from sklearn.manifold import MDS
+        except ImportError:  # classical (Torgerson) MDS without scikit-learn
+            D2 = ((X[:, None, :] - X[None, :, :]) ** 2).sum(-1)
+            n = len(X)
+            J = np.eye(n) - np.ones((n, n)) / n
+            w, V = np.linalg.eigh(-0.5 * J @ D2 @ J)
+            idx = np.argsort(w)[::-1][:2]
+            return V[:, idx] * np.sqrt(np.clip(w[idx], 0, None))
         try:
             return MDS(2, random_state=seed, init="classical_mds", n_init=1).fit_transform(X)
         except TypeError:  # scikit-learn < 1.8
             return MDS(2, random_state=seed, normalized_stress="auto").fit_transform(X)
     if method == "tsne":
-        from sklearn.manifold import TSNE
+        try:
+            from sklearn.manifold import TSNE
+        except ImportError as err:
+            raise ImportError("method='tsne' needs scikit-learn: pip install 'easyiec[ml]'") from err
         return TSNE(2, random_state=seed, perplexity=min(30, max(5, len(X) // 4))).fit_transform(X)
     Xc = X - X.mean(0)
     U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
