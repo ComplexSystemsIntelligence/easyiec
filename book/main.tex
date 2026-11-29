@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Interactive Evolutionary Computation in Python},pdfauthor={J\'anos Abonyi},pdfsubject={Human, simulated and AI evaluators. The easyiec toolbox},pdfkeywords={interactive evolutionary computation, human-in-the-loop optimization, preference learning, LLM-as-a-judge, vision-language models, psychometrics, Python}}
+\begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_foundations}
+\input{chapters/03_algorithms}
+\input{chapters/04_preferences}
+\input{chapters/05_evaluators}
+\input{chapters/06_validation}
+\input{chapters/07_visualization}
+\input{chapters/08_engineering}
+\input{chapters/09_creative}
+\input{chapters/10_benchmark}
+\input{chapters/11_claude}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_migration}
+\input{chapters/C_examples}
+\backmatter
+\printbibliography[heading=bibintoc]
+% the back cover goes on a left-hand (even) page
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\end{document}

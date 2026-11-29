@@ -1,0 +1,55 @@
+\chapter{Engineering applications}\label{ch:eng}
+\begin{roadmap}
+Engineering problems were the first home of the EASY-IEC toolbox, and they show the strength of IEC most clearly: several computable objectives whose trade-off is a matter of experience. This chapter presents six of them --- PID tuning, control of an exothermic reactor at its unstable steady state, the temperature profile of a beer fermentation, interpretable fuzzy partitions, robot paths and an image-segmentation pipeline --- with their models, their objectives and the ground-truth utilities that let simulated engineers evaluate them. Their benchmark follows in \cref{ch:bench}, an AI judge on the segmentation problem in \cref{ch:claude}.
+\end{roadmap}
+
+\section{Why IEC in engineering}\label{sec:eng:why}
+
+A controller, a recipe or a pipeline is judged by several objectives at once --- speed against robustness, yield against quality, accuracy against simplicity --- and by criteria that experienced engineers recognize but rarely formalize: a response that \enquote{rings}, a profile that \enquote{stresses the yeast}. Multi-objective optimization can compute the Pareto front, but the engineer still has to choose on it, and a front of a five-objective problem is hard to read. IEC lets the engineer judge what they understand best --- the simulated behaviour --- and lets the algorithm handle the parameters \cite{madar:2005:iec}. Every engineering problem of the package therefore renders the behaviour that engineers look at, reports its key performance indicators through \code{objectives}, and defines a target-free utility from them that serves as the hidden taste of simulated engineers. The utilities are hypotheses about good engineering practice, chosen so that random parameters score low and good tunings close to 1; they make benchmarks possible, not engineering decisions.
+
+\section{PID tuning}\label{sec:eng:pid}
+
+The plant is a first-order process with dead time, $G(s)=Ke^{-\theta s}/(\tau s+1)$ with $K=1$, $\tau=10$\,s and $\theta=3$\,s, controlled by a two-degree-of-freedom PID with proportional gain $K_c$, integral time $T_i$, derivative time $T_d$, setpoint weight $b$ and derivative filter $N$, an actuator limit and anti-windup by conditional integration. Each candidate shows the response to a setpoint step at 2\,s and a load disturbance at 50\,s, with the controller output below. The objectives are the integral absolute error (IAE) of the setpoint response, the overshoot, the settling time, the total variation of the controller output and the IAE of the disturbance response. The SIMC rules of Skogestad \cite{skogestad:2003:simc} give a well-known reference tuning ($K_c=\tau/(K(\tau_c+\theta))=1.67$, $T_i=\min(\tau,4(\tau_c+\theta))=10$\,s with $\tau_c=\theta$); the ground-truth utility rewards an IAE close to that of SIMC, little overshoot and moderate control effort. A simulated engineer whose taste is the SIMC response reaches it within a dozen galleries with EASY-IEC (\cref{fig:eng:pid}).
+
+\pysnippet{examples/05_engineering/plot_01_pid_tuning.py}{pid}
+
+\exfig[\textwidth]{05_engineering/plot_01_pid_tuning_2}[PID tuning: sluggish, SIMC and IEC.]{Setpoint and disturbance responses (top) and controller outputs (bottom) of a sluggish preset, the SIMC tuning and the best tuning found by EASY-IEC with a simulated engineer who prefers the SIMC response.}{eng:pid}
+
+\section{An exothermic reactor at its unstable steady state}\label{sec:eng:cstr}
+
+The continuous stirred tank reactor with an exothermic first-order reaction A$\to$B and jacket cooling is the classical benchmark of nonlinear process control \cite{henson:1997:npc,seborg:2016:pdc}. With the standard parameter values the reactor has three steady states; the operating point at about 350\,K and 0.5\,mol/L is the middle one, which is open-loop unstable (the eigenvalues of the Jacobian are about $-0.45$ and $+2.83$ per minute), so a poor tuning leads to runaway or extinction. The coolant temperature, limited to 250--350\,K and to a slew rate of 600\,K/min, is the manipulated variable. The scenario raises the setpoint from 350 to 355\,K after one minute and the feed temperature by 3\,K after eight minutes; temperatures above 380\,K count as a safety violation and give zero utility. Two controller families are tuned: a PID with setpoint weighting, written in deviation variables, and a dynamic matrix controller \cite{cutler:1980:dmc} with prediction and control horizons, move suppression and a reference filter. As DMC is designed for stable plants, it supervises a fixed proportional temperature loop, the usual arrangement of model predictive control on top of regulatory control; DMC tuning was the MPC example of the original EASY-IEC paper \cite{madar:2005:iec}. Each candidate shows the reactor temperature with its setpoint, the coolant temperature and the concentration (\cref{fig:eng:cstr}).
+
+\pysnippet{examples/05_engineering/plot_02_cstr_control.py}{cstr}
+
+\exfig[0.9\textwidth]{05_engineering/plot_02_cstr_control_1}[The best PID and DMC tunings of the reactor.]{The best PID (left) and DMC (right) tunings found by an interactive CMA-ES with a simulated engineer: reactor temperature and setpoint (top; dotted: the 380\,K safety limit), coolant temperature (middle) and reactant concentration (bottom).}{eng:cstr}
+
+\section{The temperature profile of a beer fermentation}\label{sec:eng:beer}
+
+The temperature profile of a lager fermentation trades batch time against flavour: warm fermentation is fast but produces diacetyl, which tastes of butter, and esters such as ethyl acetate; cold fermentation is clean but slow. The kinetic model of de Andrés-Toro et al.\ \cite{deandres:1998:beer} describes latent, active and dead biomass, sugar, ethanol, diacetyl and ethyl acetate with Arrhenius-type temperature dependence under industrial conditions; the package uses it in the corrected form of Rodman and Gerogiorgis \cite{rodman:2016:beer}. A beer fermentation was the profile-design example of EASY-IEC and of the interactive PSO \cite{madar:2005:iec,madar:2005:ipso}. The profile is a piecewise-linear curve through six knots between 9 and 16\,°C over 150 hours, integrated by a fourth-order Runge--Kutta method. The objectives are the final ethanol, the batch time (when the sugar is consumed), the diacetyl concentration with a taste limit and the ethyl acetate concentration with an acceptable band (illustrative specifications of 0.5 and 0.5--1.5 in the model's concentration units, to be set for a given beer), and the total variation of the profile. Held above about 15\,°C, the death of active cells stalls the fermentation with residual sugar --- a stuck fermentation, which the utility penalizes through the batch time and the ethanol. The problem is \emph{editable}: a brewer can drag the knots of the chosen profile, and the edited profile enters the population as a new individual (\cref{fig:eng:beer}).
+
+\pysnippet{examples/05_engineering/plot_03_beer_fermentation.py}{beer}
+
+\exfig[0.95\textwidth]{05_engineering/plot_03_beer_fermentation_1}[Galleries of beer fermentation profiles.]{Three galleries of an interactive GA designing a fermentation temperature profile with a simulated brewer who also drags knots: temperature profile (top), sugar and ethanol (middle), diacetyl and ethyl acetate (bottom) of each candidate; framed: chosen profiles.}{eng:beer}
+
+\section{Interpretable fuzzy partitions and robot paths}\label{sec:eng:fuzzy}
+
+A fuzzy partition of an input variable is interpretable when its terms are ordered, cover the domain, overlap moderately and sum to about one --- the interpretability criteria of fuzzy modelling \cite{setnes:1998:similarity,gacto:2011:interpretability}. \code{FuzzyPartitionDesign} evolves the peaks and widths of five triangular terms; a canonical repair sorts the peaks with their widths, and the objectives measure coverage, the maximal similarity of neighbouring terms and the deviation from a Ruspini partition. A robot path from the lower-left to the upper-right corner of a field with eight obstacles is given by five via-points; the objectives are length, clearance, collision and curvature, and the utility penalizes collisions strongly. Both problems are editable --- a person may drag a peak or a via-point --- and both show the value of seeing the phenotype: a path that grazes an obstacle is obvious in the picture and invisible in a table of coordinates. The path landscape is rugged, since a small move of a via-point can cut through an obstacle; an offline optimizer with the same utility reaches about 0.8, the interactive GA of the example 0.68 after 25 galleries.
+
+\exfig[0.95\textwidth]{05_engineering/plot_04_fuzzy_and_paths_1}[Galleries of fuzzy partitions.]{Three galleries of an interactive ES designing a five-term fuzzy partition with a simulated expert who prefers a uniform Ruspini partition.}{eng:fuzzy}
+
+\section{An image-segmentation pipeline with a ground truth}\label{sec:eng:seg}
+
+Segmentation pipelines --- smoothing, background subtraction, thresholding, morphological opening and closing, removal of small objects --- have interacting parameters, and their quality is usually judged by looking at the outlines. \code{ImageSegmentation} applies such a seven-parameter pipeline to a synthetic microscopy scene of 20 cells of different contrast on an uneven, noisy background (\cref{fig:eng:seg}). Because the scene is synthetic, the true mask is known, and the Dice coefficient of each candidate is an objective measure of its quality; the ground-truth utility multiplies the Dice coefficient by a penalty on the error in the number of cells. Random pipelines score between 0 and 0.2; good ones above 0.85. The problem is therefore a test bed for evaluators: a person or an AI judge looks at red outlines, and the Dice coefficient tells how good the judgement-driven tuning really is. It is the main problem of the Claude study in \cref{ch:claude}.
+
+\exfig[\textwidth]{05_engineering/plot_05_segmentation_1}[The synthetic segmentation scene.]{The synthetic microscopy scene (left) and three random segmentation pipelines with their Dice coefficients.}{eng:seg}
+
+\exfig[0.66\textwidth]{05_engineering/plot_05_segmentation_2}[Segmentation tuning with three strategies.]{Best ground-truth utility of segmentation tuning by an interactive GA, CMA-ES and random search with a careful simulated observer; five seeds.}{eng:segconv}
+
+\begin{summarybox}{Engineering applications}
+\begin{itemize}
+\item Engineering problems render the behaviour engineers judge, report their KPIs and define a target-free utility for simulated engineers.
+\item PID tuning against SIMC, PID and DMC control of an unstable reactor, and a beer fermentation profile with knot dragging reproduce and extend the examples of EASY-IEC.
+\item Fuzzy partitions and robot paths show the value of seeing the phenotype; both are editable.
+\item The segmentation problem has a true mask, so the Dice coefficient measures how good a judgement-driven tuning is: a test bed for evaluators.
+\end{itemize}
+\end{summarybox}

@@ -1,0 +1,30 @@
+{
+ "easyiec": "1.0",
+ "seeds": 10,
+ "seconds": 2142.6576447486877,
+ "runs": [
+  {
+   "experiments": [
+    "b5",
+    "b6",
+    "b7"
+   ],
+   "seconds": 63.9,
+   "date": "2026-11-29"
+  },
+  {
+   "experiments": [
+    "b5"
+   ],
+   "seconds": 6.9,
+   "date": "2026-11-29"
+  },
+  {
+   "experiments": [
+    "b5"
+   ],
+   "seconds": 7.5,
+   "date": "2026-11-29"
+  }
+ ]
+}

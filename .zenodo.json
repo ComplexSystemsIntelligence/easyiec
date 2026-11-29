@@ -1,0 +1,47 @@
+{
+  "title": "easyiec: interactive evolutionary computation with human, simulated and AI evaluators in Python",
+  "upload_type": "software",
+  "description": "<p><b>easyiec</b> is the Python successor of the EASY-IEC MATLAB toolbox for interactive evolutionary computation (IEC), in which a person, a simulated user or an AI judge takes the place of the fitness function. Fifteen interactive strategies (the self-adaptive EASY-IEC evolution strategy, interactive GA, CMA-ES, particle swarm, pairwise differential evolution, MAP-Elites, reference-point NSGA-II, preferential Bayesian optimization, sequential line search and sequential gallery, surrogate assistance and others) work through one ask&ndash;tell interface and seven feedback protocols, all reduced to weighted pairwise preferences. Evaluators include simulated users with a known ground truth, vision&ndash;language judges with presentation-order debiasing for Claude, OpenAI-compatible, Gemini and local models, persona panels, verbal steering with fuzzy linguistic hedges, and hybrid evaluation that escalates uncertain queries to a person under a calibrated risk bound. Validation tools cover agreement statistics, psychometric audits of AI judges, the swap test, transitivity, the alternative annotator test and prediction-powered inference. Twenty-five problems range from PID and CSTR control and beer fermentation to image segmentation, fractals, generative art, design, music and text.</p><p>The archive contains the source code, the tests, the gallery examples, the Sphinx documentation, a reproducible validation study of Claude models as IEC evaluators with its measured data, and the LaTeX source of the companion book <em>Interactive Evolutionary Computation in Python: Human, Simulated and AI Evaluators. The easyiec Toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/easyiec. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.",
+  "creators": [
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    }
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "interactive evolutionary computation",
+    "human-in-the-loop optimization",
+    "LLM-as-a-judge",
+    "vision-language models",
+    "preference learning",
+    "evolution strategies",
+    "hybrid evaluation",
+    "evolutionary art",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/easyiec",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://github.com/ComplexSystemsIntelligence/easyiec",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.1016/j.compchemeng.2004.12.009",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/5.949485",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+\chapter{Interactive algorithms}\label{ch:algo}
+\begin{roadmap}
+This chapter presents the evolutionary strategies of the package as variations of one ask--tell loop: what each strategy shows, which answers it can use, and how it turns them into the next gallery. It starts with the interactive genetic algorithm and the Blind Watchmaker, continues with the EASY-IEC evolution strategy and the continuous optimizers CMA-ES, PSO and differential evolution, and ends with strategies that seek diversity (MAP-Elites, novelty) or trade-offs (reference-point NSGA-II). Model-based strategies follow in \cref{ch:pref}; their comparison with simulated users in \cref{ch:bench}.
+\end{roadmap}
+
+\section{One loop, many strategies}\label{sec:algo:loop}
+
+Every strategy implements two methods. \code{ask} returns a query: a gallery for selection, ranking or rating, a set of duels, or the samples of a slider. \code{tell} receives the answer and updates the strategy's state: a population, a search distribution, a swarm, an archive or a statistical model. A strategy declares the protocols it understands; the select protocol is the default, as in EASY-IEC. Strategies work in the unit cube (\cref{sec:found:box}) and see the problem only through its search space, so the same strategy evolves Julia sets, PID controllers and colour palettes. Two further hooks are shared: \code{steer} receives a direction in the unit cube from verbal steering (\cref{sec:eval:steering}) and biases the next offspring towards it, the bias decaying geometrically; and edits by the evaluator arrive as new individuals that the strategy treats like chosen ones (Lamarckian inheritance).
+
+\section{The interactive genetic algorithm and the Blind Watchmaker}\label{sec:algo:ga}
+
+The interactive genetic algorithm (IGA) is the workhorse of IEC \cite{takagi:2001:iec}. The evaluator chooses (or ranks, rates, compares) the candidates; parents are drawn with probability proportional to their utility in $[0,1]$ plus a small floor, recombined by BLX-$\alpha$ \cite{eshelman:1993:blx}, simulated binary \cite{deb:1995:sbx}, arithmetic or uniform crossover, and mutated by a Gaussian step in the unit cube whose size is annealed from generation to generation. Chosen and explicitly kept candidates, and the best one in any case, survive unchanged, as in Picbreeder \cite{secretan:2011:picbreeder}, so that a good design is never lost because of an unlucky offspring. A fraction of random immigrants can be added to keep the gallery varied.
+
+Dawkins' \emph{Blind Watchmaker} \cite{dawkins:1986:watchmaker} shows one parent surrounded by its mutants; the evaluator picks one, which becomes the next parent (\code{Watchmaker}). The package adapts the mutation step with a one-fifth-rule analogue: the step shrinks when the parent itself is chosen again --- no mutant was better --- and grows when a mutant wins. The scheme is intuitive and fast but greedy: the gallery soon consists of near-copies (\cref{fig:algo:watchmaker}). NoveltyIEC counters this: it breeds a pool four times larger than the gallery and shows the candidates that are both close to the parents and far, in feature space, from everything shown so far --- the novelty measure of Lehman and Stanley \cite{lehman:2011:novelty}, used here as a filter rather than as the objective.
+
+\exfig[0.92\textwidth]{02_algorithms/plot_07_watchmaker_novelty_2}[Gallery diversity of the Watchmaker, GA and NoveltyIEC.]{Left: mean normalized distance between the shown genomes per query for the Blind Watchmaker, the interactive GA and NoveltyIEC, breeding biomorphs for the same simulated user. Right: best ground-truth utility. The novelty filter keeps the galleries varied without slowing the progress.}{algo:watchmaker}
+
+\section{The EASY-IEC evolution strategy}\label{sec:algo:easyiec}
+
+EASY-IEC \cite{madar:2005:iec} is an evolution strategy in which the evaluator's clicks define the selection. Each individual carries a genome $\vz$ and its own vector of step sizes $\vs$ (\code{devi} in the MATLAB toolbox), initialized to $1/(2\sqrt d)$ around an initial chromosome. A candidate clicked once becomes a parent; clicked twice it is also copied unchanged into the next gallery. The rest of the gallery consists of offspring: two parents are recombined intermediately (the mean of the genomes, the geometric mean of the step sizes), and the offspring is mutated by log-normal self-adaptation \cite{beyer:2002:es},
+\begin{equation}
+\begin{gathered}
+\sigma_i'=\sigma_i\exp\bigl(\tau'\N(0,1)+\tau\N_i(0,1)\bigr),\qquad z_i'=z_i+\sigma_i'\N_i(0,1),\\
+\tau=\frac{1}{\sqrt{2\sqrt d}},\qquad \tau'=\frac{1}{\sqrt{2d}}.
+\end{gathered}
+\label{eq:algo:selfadapt}
+\end{equation}
+The step sizes are inherited with the genome, so they are selected together with it: when the evaluator keeps choosing similar candidates, offspring with small steps survive and the search contracts automatically; when the evaluator jumps to a distant candidate, large steps come back. \code{InteractiveES} generalizes the scheme to $(\mu/\rho,\lambda)$ and $(\mu/\rho+\lambda)$ selection with intermediate or discrete recombination; Breukelaar, Emmerich and Bäck studied this family with simulated users \cite{breukelaar:2006:ies}.
+
+\begin{algobox}{EASY-IEC (Madár, Abonyi and Szeifert, 2005)}{algo:easyiec}
+\begin{algorithm}[H]
+\KwIn{gallery size $\lambda$, initial chromosome $\vz_0$ (default: centre of the cube)}
+initialize $\lambda$ individuals $\vz_k=\vz_0+\sigma_0\N(\mathbf 0,\mI)$, $\vs_k=\sigma_0\mathbf 1$, $\sigma_0=1/(2\sqrt d)$\;
+\Repeat{the evaluator stops or the budget is exhausted}{
+  show the gallery; receive parents $P$ (clicked once) and kept $K$ (clicked twice)\;
+  next gallery $\leftarrow K$\;
+  \While{the gallery has fewer than $\lambda$ members}{
+    draw two parents from $P$, recombine $\vz$ (mean) and $\vs$ (geometric mean)\;
+    mutate by \cref{eq:algo:selfadapt}; add the offspring\;
+  }
+}
+\end{algorithm}
+\end{algobox}
+
+\pysnippet{examples/02_algorithms/plot_01_easyiec_es.py}{bench}
+
+\exfig[0.7\textwidth]{02_algorithms/plot_01_easyiec_es_1}[EASY-IEC, ES and GA on an ellipsoid landscape.]{Mean best ground-truth utility (bands: bootstrap 95\,\% intervals over ten seeds) of EASY-IEC, a $(\mu+\lambda)$-ES and the interactive GA on a six-dimensional ellipsoid landscape with a simulated user.}{algo:easyiec}
+
+\section{CMA-ES, particle swarms and pairwise differential evolution}\label{sec:algo:continuous}
+
+\paragraph{CMA-ES.} The covariance matrix adaptation evolution strategy \cite{hansen:2016:cma} samples a gallery from $\N(\vm,\sigma^2\mC)$ and updates the mean, the step size and the covariance from the \emph{ranks} of the candidates only. This makes it a natural interactive optimizer: a ranking, or even a selection, is all it needs. \code{InteractiveCMAES} implements the standard update equations of the tutorial with weighted recombination of the better half, cumulative step-size adaptation and rank-one and rank-$\mu$ covariance updates; the order of the candidates comes from \code{Feedback.order}, so it runs with every protocol. After a few generations the covariance has learned the correlations between genes that the evaluator's choices reveal (\cref{fig:algo:states}).
+
+\paragraph{Interactive PSO.} Madár, Abonyi and Szeifert \cite{madar:2005:ipso} replaced the fitness of particle swarm optimization \cite{kennedy:1995:pso} by the evaluator: the particle chosen in a generation becomes the global best, chosen particles update their personal bests, and the velocities follow the constriction form
+\begin{equation}
+\vvel_k\leftarrow w\,\vvel_k+c_1\mathbf r_1\odot(\mathbf p_k-\vz_k)+c_2\mathbf r_2\odot(\mathbf g-\vz_k),\qquad \vz_k\leftarrow\vz_k+\vvel_k,
+\label{eq:algo:pso}
+\end{equation}
+with $w=0.7298$ and $c_1=c_2=1.49618$ \cite{clerc:2002:pso}, velocity clipping and reflection at the cube's faces.
+
+\paragraph{Pairwise differential evolution.} Differential evolution \cite{storn:1997:de} builds a trial vector for every member of the population from the scaled difference of two others ($F=0.6$, binomial crossover with $CR=0.9$) and keeps whichever of trial and target is better. The selection step is a single question --- \emph{is the trial better than its parent?} --- so \code{InteractiveDE} asks it as a duel. A query contains several duels side by side, which suits AI judges and the escalation of \cref{sec:eval:hybrid}, where a duel is the natural unit of disagreement.
+
+\exfig[0.9\textwidth]{02_algorithms/plot_02_cmaes_pso_de_2}[Inside CMA-ES and the interactive PSO.]{The state of two strategies after 20 generations on a five-dimensional ellipsoid: the principal axis lengths $\sigma\sqrt{\lambda_i}$ of the CMA-ES search distribution (left) and the swarm of the interactive PSO in the first two genes, with velocities and the global best (right).}{algo:states}
+
+\section{Diversity: interactive MAP-Elites}\label{sec:algo:mapelites}
+
+Designers often want a repertoire of good, different solutions rather than one winner. MAP-Elites \cite{mouret:2015:mapelites} divides a two-dimensional behaviour space into cells and keeps the best individual found in each. \code{InteractiveMAPElites} uses two phenotype features as behaviour descriptors (for images, by default, the entropy and the colourfulness) and asks the evaluator only where a decision is needed: a newcomer that falls into an empty cell is stored without a question; a newcomer that falls into an occupied cell is shown in a duel with the incumbent elite, and the winner keeps the cell. A gallery of elites is shown now and then for parent selection. The effort thus concentrates on contested niches, and the archive offers a map of the possible rather than a single answer (\cref{fig:algo:mapelites}).
+
+\exfig[0.95\textwidth]{02_algorithms/plot_04_map_elites_2}[A repertoire of Julia sets from interactive MAP-Elites.]{The elites of an interactive MAP-Elites archive of Julia sets after 25 queries, labelled by their cell (entropy bin, colourfulness bin). Each elite is the best image the simulated user has seen in its niche.}{algo:mapelites}
+
+\section{Trade-offs: reference-point NSGA-II}\label{sec:algo:nsga}
+
+Engineering problems often have several computable objectives --- integral error, overshoot, control effort, settling time --- whose trade-off only the engineer can settle. \code{InteractiveNSGA2} combines Pareto-based evolution with interaction. Between two queries, a silent population of 40 individuals evolves for five generations under non-dominated sorting and crowding \cite{deb:2002:nsga2}; then a gallery of representatives of the first front is shown, and the chosen candidates act as reference points: their normalized objective vectors bias the crowding distance of the next silent phase towards the chosen region of the front \cite{deb:2006:rnsga2}. The evaluator never sees a Pareto front, only step responses, yet the population concentrates on the part of the front that matches the evaluator's taste (\cref{fig:algo:nsga}).
+
+\pysnippet{examples/02_algorithms/plot_05_nsga2_reference.py}{nsga}
+
+\exfig[0.6\textwidth]{02_algorithms/plot_05_nsga2_reference_1}[Reference-point NSGA-II for PID tuning.]{The silent population of reference-point NSGA-II after ten interactions in the plane of integral absolute error and control effort (total variation of the controller output). Blue: its non-dominated front; circles: the candidates the simulated engineer chose last.}{algo:nsga}
+
+\begin{summarybox}{Interactive algorithms}
+\begin{itemize}
+\item All strategies share the ask--tell loop, the unit cube, steering and Lamarckian edits; each declares the protocols it understands.
+\item The interactive GA and the Watchmaker are simple and greedy; NoveltyIEC keeps galleries varied.
+\item EASY-IEC is a self-adaptive evolution strategy: step sizes are selected with the genomes, so the search contracts and expands with the evaluator's choices.
+\item CMA-ES needs only ranks; the interactive PSO turns choices into personal and global bests; DE asks one duel per trial vector.
+\item Interactive MAP-Elites asks only about contested niches; reference-point NSGA-II lets choices steer a silent Pareto search.
+\end{itemize}
+\end{summarybox}

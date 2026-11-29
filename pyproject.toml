@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "easyiec"
+version = "1.0"
+description = "Interactive evolutionary computation with human, simulated and AI evaluators: interactive GA/ES/CMA-ES/PSO/DE, quality-diversity, preferential Bayesian optimization, LLM/VLM judges, panels, risk-controlled human escalation, and tools to validate, benchmark and visualize interactive optimization — the successor of the EASY-IEC MATLAB toolbox."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "János Abonyi", email = "janos@abonyilab.com" },
+]
+keywords = ["interactive evolutionary computation", "IEC", "human-in-the-loop optimization", "evolution strategies",
+            "CMA-ES", "particle swarm", "preferential Bayesian optimization", "LLM-as-a-judge", "vision language models",
+            "evolutionary art", "process engineering", "user fatigue", "simulated users", "inter-rater agreement"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Visualization",
+  "Topic :: Artistic Software",
+  "Framework :: Jupyter",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "matplotlib>=3.7",
+  "pandas>=2.0",
+  "networkx>=3.0",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+notebook = ["ipywidgets>=8.0"]
+ml = ["scikit-learn>=1.3", "scikit-image>=0.21"]
+docs = [
+  "sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc", "myst-parser", "sphinx-copybutton",
+  "sphinx-design", "scikit-learn>=1.3", "scikit-image>=0.21", "ipywidgets>=8.0",
+]
+test = ["pytest>=7", "pytest-cov", "ipywidgets>=8.0"]
+book = ["beautifulsoup4>=4.12", "lxml", "scikit-learn>=1.3", "scikit-image>=0.21", "ipywidgets>=8.0"]
+all = ["easyiec[notebook,ml]"]
+dev = ["easyiec[docs,test,notebook,ml]", "ruff", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/ComplexSystemsIntelligence/easyiec"
+Documentation = "https://complexsystemsintelligence.github.io/easyiec"
+Repository = "https://github.com/ComplexSystemsIntelligence/easyiec"
+Issues = "https://github.com/ComplexSystemsIntelligence/easyiec/issues"
+Changelog = "https://github.com/ComplexSystemsIntelligence/easyiec/blob/main/CHANGELOG.md"
+"Book (PDF)" = "https://complexsystemsintelligence.github.io/easyiec/easyiec-book.pdf"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/easyiec"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/easyiec", "tests", "examples", "README.md", "LICENSE", "CITATION.cff", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/easyiec"]
+addopts = "-q --doctest-modules --ignore=examples --ignore=docs --ignore=book --ignore=tools"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::RuntimeWarning"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "NPY"]
+ignore = ["E741", "B028", "B905", "E731", "N818"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/**" = ["E402", "E501", "B018"]
+"book/**" = ["E501"]

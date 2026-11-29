@@ -1,0 +1,84 @@
+\chapter{Introduction}\label{ch:intro}
+\begin{roadmap}
+This chapter explains what interactive evolutionary computation is good for, why its old bottleneck --- the tired human evaluator --- is changing with vision--language models, and why that change calls for a science of evaluators rather than a simple replacement. It introduces the \code{easyiec} package and a first session with it. The notation and the building blocks follow in \cref{ch:found}.
+\end{roadmap}
+
+\section{Optimizing what is judged}\label{sec:intro:judged}
+
+An optimization problem needs a search space, a way to generate candidates and a way to tell good candidates from bad ones. In most of engineering the third ingredient is a computable objective. In many problems, however, quality is a matter of judgement. The response of a control loop is \enquote{good} when it is fast, well damped, gentle on the actuator and robust, and the weight of each property depends on the plant and on the engineer \cite{madar:2005:iec}. A fermentation profile is good when the beer is ready soon, strong and free of off-flavours, and the trade-off is the brewer's \cite{deandres:1998:beer}. An image grading, a colour palette, a logo, a melody or a slogan is good when people like it. In all of these cases one can write a weighted sum of criteria, but the weights are unknown, the criteria incomplete, and the optimum of the formula is often a caricature of what was wanted.
+
+Interactive evolutionary computation replaces the objective by an evaluator \cite{takagi:2001:iec}. An evolutionary algorithm proposes a gallery of candidates; the evaluator looks at them and answers --- chooses the good ones, ranks them, compares two, points at the best on a slider; the algorithm learns from the answer and proposes the next gallery. Dawkins' biomorphs \cite{dawkins:1986:watchmaker}, Sims' evolved images \cite{sims:1991:graphics} and Picbreeder \cite{secretan:2011:picbreeder} showed how far the idea carries in art and design; Takagi's review \cite{takagi:2001:iec} counted applications from hearing-aid fitting to geophysics; the EASY-IEC toolbox brought it to controller tuning and fermentation design \cite{madar:2005:iec}. \Cref{fig:intro:loop} shows the loop as it is implemented in this book.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=6mm and 8mm, every node/.style={font=\small}]
+  \node[block, text width=27mm] (strat) {strategy\\ \footnotesize GA, ES, CMA-ES, PSO,\\ DE, MAP-Elites, PBO};
+  \node[data, right=12mm of strat, text width=26mm] (query) {query $\Qs$\\ \footnotesize gallery, pairs, slider};
+  \node[block, right=12mm of query, text width=30mm] (eval) {evaluator\\ \footnotesize person, simulated user,\\ AI judge, panel, hybrid};
+  \node[data, below=11mm of query, text width=26mm] (fb) {answer $\Fb$\\ \footnotesize choices, ranks, duels,\\ comments, edits};
+  \node[result, below=11mm of strat, text width=27mm] (pairs) {weighted pairwise\\ preferences $\Pairs$};
+  \node[result, below=11mm of eval, text width=30mm] (log) {session log\\ \footnotesize curves, burden, audits,\\ reports};
+  \draw[arrow] (strat) -- node[above, note]{ask} (query);
+  \draw[arrow] (query) -- node[above, note]{show} (eval);
+  \draw[arrow] (eval) |- node[pos=0.25, right, note]{answer} (fb);
+  \draw[arrow] (fb) -- node[above, note]{convert} (pairs);
+  \draw[arrow] (pairs) -- node[left, note]{tell} (strat);
+  \draw[arrow, dashed] (fb) -- (log);
+  \node[note, above=1mm of eval] {\Cref{ch:eval,ch:valid}};
+  \node[note, above=1mm of strat] {\Cref{ch:algo,ch:pref}};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The interactive evolutionary loop of \code{easyiec}.]{The interactive evolutionary loop of \code{easyiec}. A strategy asks a query, the evaluator answers in one of seven protocols, the answer is converted into weighted pairwise preferences from which every strategy can learn, and the session log records everything for analysis and validation.}
+\label{fig:intro:loop}
+\end{figure}
+
+\section{The tired evaluator and the AI judge}\label{sec:intro:fatigue}
+
+The weak point of IEC has always been the evaluator. A person can make a few hundred careful judgements before attention drops; answers become noisy, the gallery is skimmed rather than examined, and the first images get chosen more often than the last \cite{takagi:2001:iec}. Three lines of research have fought this limitation. Better algorithms need fewer answers: evolution strategies with self-adaptation \cite{breukelaar:2006:ies}, preferential Bayesian optimization \cite{brochu:2007:pref,gonzalez:2017:pbo}, and protocols that ask more informative questions, such as a slider or a two-dimensional gallery \cite{koyama:2017:sls,koyama:2020:gallery}. Surrogate models of the evaluator pre-screen the candidates so that people see only the promising ones \cite{llora:2005:fatigue}. And simulated users with a known taste let algorithms be compared without volunteers \cite{breukelaar:2006:ies}.
+
+Since 2023 a fourth possibility exists. Large language models judge texts \cite{zheng:2023:judge}, and vision--language models judge images; quality-diversity search guided by AI feedback has produced diverse, high-quality creative texts \cite{bradley:2024:qdaif}, evolution guided purely by LLM judges has been demonstrated on open-ended tasks \cite{zhao:2025:oracle}, and vision--language models have been used to select virtual creatures by subjective terms such as \enquote{adorably} \cite{miyazaki:2026:animats}. An AI judge does not tire and costs little. It is, however, a measuring instrument of unknown quality. It may prefer the first option shown \cite{zheng:2023:judge,shi:2024:position}; it may be inconsistent between repetitions or intransitive across a round robin; its threshold for noticing a difference may be coarse; and its taste may simply not be the taste of the person it replaces. Whether it may replace people is an empirical question with a statistical answer \cite{calderon:2025:alttest}.
+
+\section{What this book adds}\label{sec:intro:adds}
+
+The book and its package take the evaluator seriously, in four ways.
+
+\begin{itemize}
+\item \emph{One loop for every evaluator.} People, simulated users, metrics, AI judges, panels and hybrids answer the same queries through the same interface, so an experiment designed with a simulated user runs unchanged with Claude or with a person in a notebook gallery (\cref{ch:found,ch:eval}).
+\item \emph{One currency for every answer.} Seven protocols --- select, rank, rate, pairs, best--worst, slider and direct edits --- are converted into weighted pairwise preferences, so that every strategy and every preference model can learn from every kind of answer (\cref{ch:found,ch:pref}).
+\item \emph{A science of evaluators.} Agreement statistics, swap and transitivity tests, psychometric audits that measure an evaluator's just-noticeable difference and lapse rate \cite{wichmann:2001:psychometric}, the alternative annotator test and prediction-powered inference turn the question \enquote{can the AI judge?} into measurements (\cref{ch:valid}).
+\item \emph{Hybrid evaluation with risk control.} An escalation evaluator lets the AI answer and asks a person when the AI is unsure; a calibrated risk-control rule chooses how unsure is too unsure so that the disagreement of the AI-only answers stays within a stated tolerance (\cref{ch:eval}).
+\end{itemize}
+
+\noindent Around these, the package implements the strategies of the IEC and preference-learning literature in a common ask--tell form (\cref{ch:algo,ch:pref}), visualizations of interactive search (\cref{ch:viz}), applications from engineering (\cref{ch:eng}) and the visual and creative domains (\cref{ch:creative}), a factorial benchmark with simulated users (\cref{ch:bench}) and a validation study with Claude (\cref{ch:claude}).
+
+\section{The toolbox}\label{sec:intro:toolbox}
+
+\code{easyiec} is a pure Python package built on NumPy, SciPy, pandas and Matplotlib \cite{harris:2020:numpy,virtanen:2020:scipy,hunter:2007:matplotlib}. The language-model clients use the HTTP APIs of the providers through the standard library. The modules follow the loop of \cref{fig:intro:loop}:
+
+\begin{itemize}
+\item \code{easyiec.core}: search spaces, individuals, queries and answers, the problem interface, sessions with budgets and complete logs;
+\item \code{easyiec.strategies}: fifteen interactive strategies; \code{easyiec.preference}: preference models and rank aggregation;
+\item \code{easyiec.evaluators}: simulated users, metric evaluators, AI judges and their clients, panels, verbal steering, hybrid escalation, people;
+\item \code{easyiec.problems}: twenty-five problems; \code{easyiec.validation}: agreement, audits, inference, run measures, statistics and experiment drivers;
+\item \code{easyiec.viz} and \code{easyiec.ui}: plots, animations, HTML reports, notebook and desktop galleries; \code{easyiec.compat}: the workflow of the MATLAB toolbox.
+\end{itemize}
+
+\section{A first session}\label{sec:intro:session}
+
+A Julia set has ten genes: the complex constant in polar form, zoom, centre, four colour genes and the shade of the interior. In the first example of the gallery a simulated user who secretly prefers one particular Julia set evaluates nine images per generation with an interactive genetic algorithm:
+
+\pysnippet{examples/01_basics/plot_01_first_session.py}{first}
+
+\noindent Because the simulated user's taste is known, every shown image has a ground-truth utility in $[0,1]$, and the session can be judged by how close it came. \Cref{fig:intro:history} shows four of the twelve galleries with the chosen images framed, and \cref{fig:intro:anytime} the best utility found against the number of images shown --- the classical measure of evaluator effort in IEC. With a person in front of a notebook the same loop is one line, \code{ei.ui.JupyterGallery(JuliaSet(), InteractiveGA())}; with Claude as the evaluator it is the judge of \cref{sec:eval:llm}.
+
+\exfig[0.92\textwidth]{01_basics/plot_01_first_session_1}[Four galleries of an interactive GA on Julia sets.]{Four galleries (queries 0, 3, 7 and 11) of an interactive GA on Julia sets with a simulated user. Framed: the images the user chose. The population drifts towards the user's hidden target within a few generations.}{intro:history}
+
+\exfig[0.66\textwidth]{01_basics/plot_01_first_session_3}[Best ground-truth utility against images shown.]{Best ground-truth utility of the shown images against the number of images shown (line), with the utilities of all shown (grey) and chosen (vermilion) images.}{intro:anytime}
+
+\begin{summarybox}{Interactive evolutionary computation}
+\begin{itemize}
+\item IEC optimizes what is judged: an algorithm proposes, an evaluator chooses, the choices replace the fitness function.
+\item The evaluator is the bottleneck: people tire after a few hundred judgements; AI judges do not tire but have biases and thresholds of their own.
+\item \code{easyiec} runs one loop for every evaluator and converts every answer into weighted pairwise preferences; its validation tools decide whether an AI judge may replace people.
+\end{itemize}
+\end{summarybox}

@@ -1,0 +1,96 @@
+\chapter{Foundations}\label{ch:found}
+\begin{roadmap}
+This chapter fixes the notation and the building blocks used in the rest of the book: the two spaces of IEC, the search space and its normalization, the seven feedback protocols and their conversion into pairwise preferences, the information and effort an answer carries, the problem interface and the session that binds a problem, a strategy and an evaluator. Readers who want to run the examples first can skim it and come back to the definitions when needed.
+\end{roadmap}
+
+\section{Two spaces}\label{sec:found:spaces}
+
+Takagi \cite{takagi:2001:iec} described IEC as a search in a parameter space guided by an evaluation in a \emph{psychological space}. A candidate is a genome $\vx$ in a search space $\Xs$; the evaluator does not see $\vx$ but its phenotype --- an image, a step response, a temperature profile, a melody --- and judges the phenotype by features $\vf(\vx)$ that are partly computable (brightness, overshoot, batch time) and partly not (beauty, \enquote{looks natural}). The evaluator's preference is a latent utility $u:\Xs\to[0,1]$ that nobody can write down, and that the evaluator reveals only through answers to queries. Two consequences follow. First, everything the algorithm learns about $u$ comes through answers, so the questions asked matter as much as the algorithm that asks them (\cref{sec:found:protocols}). Second, the mapping from genome to phenotype shapes the search: a small change of a gene should produce a visible but not overwhelming change of the phenotype, otherwise the evaluator sees either nothing new or chaos.
+
+\begin{table}[htbp]\centering
+\caption{Notation.}\label{tab:found:notation}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+$\Xs$, $\vx$ & search space and a genome in natural units \\
+$\vz\in[0,1]^d$ & the genome normalized to the unit cube; strategies work with $\vz$ \\
+$\vf(\vx)$ & phenotype features (image features, key performance indicators) \\
+$u(\vx)\in[0,1]$ & latent utility of the evaluator; known only for simulated users \\
+$\Qs=(k,\{\vx_1,\dots,\vx_n\})$ & a query of kind $k$ about $n$ candidates \\
+$\Fb$ & the evaluator's answer (choices, ranking, ratings, duels, comments, edits) \\
+$\Pairs=\{(a,b,w)\}$ & weighted pairwise preferences $a\pref b$ with weight $w$ \\
+$\sigma$ & perceptual noise of a simulated user; $\sigma_t$ at time $t$ \\
+$\tau$ & escalation threshold of a hybrid evaluator \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Search spaces}\label{sec:found:box}
+
+The search space of most problems is a box $\Xs=[\mathbf l,\mathbf u]\subset\R^d$ of typed, named genes (\code{easyiec.Box}). A gene is real, integer or categorical, and may be log-scaled. Strategies never see the natural units: they work in the unit cube, and the box maps between the two,
+\begin{equation}
+z_i=\begin{cases}\dfrac{x_i-l_i}{u_i-l_i} & \text{linear gene,}\\[2mm] \dfrac{\ln x_i-\ln l_i}{\ln u_i-\ln l_i} & \text{log-scaled gene,}\end{cases}
+\label{eq:found:normalize}
+\end{equation}
+and $x_i$ follows from the inverse map, rounded for integer genes and floored for categorical ones.
+Log scaling matters for gains, time constants and rates, whose meaningful values span orders of magnitude; a categorical gene with $m$ categories is decoded by flooring a real number in $[0,m)$. Working in the unit cube lets every strategy use the same step sizes for every problem, and lets distances between genomes be compared across problems.
+
+\pysnippet{examples/01_basics/plot_03_problem_zoo.py}{box}
+
+\section{Seven ways to answer}\label{sec:found:protocols}
+
+The literature asks the evaluator very different questions, and the package supports seven of them (\cref{tab:found:protocols}). The \emph{select} protocol of EASY-IEC asks for the candidates worth keeping, with a free or a fixed number of choices; EASY-IEC also distinguishes candidates that become parents from candidates that are copied unchanged (\emph{keep}) \cite{madar:2005:iec}. A \emph{ranking} orders the gallery; a \emph{rating} scores each candidate on a scale. Preferential Bayesian optimization asks for \emph{pairwise} comparisons \cite{brochu:2007:pref,gonzalez:2017:pbo}. \emph{Best--worst} scaling asks for the best and the worst of a set, an efficient design popular in sensory and marketing science \cite{louviere:2015:bws}. Sequential line search asks for the best point on a \emph{slider} through the current best \cite{koyama:2017:sls}. Finally, a person may \emph{edit} a candidate directly, for example drag a knot of a temperature profile; the edited candidate enters the population as a new individual, a Lamarckian step that EASY-IEC introduced for profile design \cite{madar:2005:iec}. Every answer may carry a comment in natural language, a stated confidence and, for AI judges, a rationale.
+
+\begin{table}[htbp]\centering
+\caption[The seven feedback protocols and their conversion.]{The seven feedback protocols, the pairwise preferences they imply and the upper bound of the information an answer can carry ($n$ candidates).}\label{tab:found:protocols}
+\small
+\begin{tabularx}{\linewidth}{llXl}
+\toprule
+protocol & answer & implied preferences $\Pairs$ & information bound (bits) \\
+\midrule
+select & chosen set $S$ & $a\pref b$ for $a\in S$, $b\notin S$ & $n$ (free), $\log_2\binom nk$ \\
+rank & ordering & every ordered pair & $\log_2 n!$ \\
+rate & scores $r_i$ on $m$ levels & $a\pref b$ with $w=(r_a-r_b)/(r_{\max}-r_{\min})$ & $n\log_2 m$ \\
+pairs & winner or tie per duel & winner $\pref$ loser; a tie both ways, $w=\tfrac12$ & $\log_2 3$ per duel \\
+best--worst & best $b$, worst $w$ & $b\pref$ others $\pref w$ & $\log_2 n(n-1)$ \\
+slider & index of the best sample & chosen $\pref$ the other samples & $\log_2 n$ \\
+edit & a modified genome & edited $\pref$ original & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{One currency.} Every answer is converted into weighted pairwise preferences $\Pairs=\{(a,b,w)\}$ by \code{Feedback.to\_pairs} (\cref{tab:found:protocols}) and into a utility in $[0,1]$ for every candidate by \code{Feedback.utilities}: 1 and 0 for chosen and unchosen candidates, a normalized Borda score for a ranking, the normalized rating, the Copeland score (wins plus half the ties over comparisons) for duels, 1, $\tfrac12$ and 0 for best, others and worst, and the closeness in slider position for a line answer. Strategies that need an order use the utilities; preference models (\cref{ch:pref}) use the pairs. As a result every strategy runs with every protocol it can make sense of, and a session can switch protocols between queries.
+
+\paragraph{Information and effort.} Protocols differ in what an answer is worth and in what it costs. \code{information\_bits} bounds the information one answer can carry (\cref{tab:found:protocols}); \code{Query.n\_decisions} counts the elementary judgements a careful evaluator makes: one per candidate looked at in a gallery, $n-1$ plus about $n(n-1)/4$ comparisons for a ranking, one per duel, two for best--worst, one for a slider. \Cref{fig:found:protocols} compares the protocols on one gallery of six harmonographs: a ranking carries the most information but costs the most decisions; best--worst scaling costs two decisions and still implies nine pairwise preferences.
+
+\pysnippet{examples/01_basics/plot_02_protocols.py}{protocols}
+
+\exfig[0.86\textwidth]{01_basics/plot_02_protocols_2}[Information, effort and implied pairs per protocol.]{What one answer is worth: the information bound, the number of elementary decisions and the number of implied pairwise preferences of six protocols for one gallery of six harmonographs.}{found:protocols}
+
+\section{Problems}\label{sec:found:problems}
+
+A problem (\code{easyiec.Problem}) connects the search space with the evaluator. It has a search space, a phenotype --- \code{render} draws on a Matplotlib axis, \code{to\_image} returns an RGB array for galleries and vision--language models, \code{describe} returns a text for language models --- and optional descriptors: \code{features} returns phenotype features (twelve image features by default: brightness, contrast, colourfulness after Hasler and Süsstrunk \cite{hasler:2003:colorfulness}, saturation, hue, entropy, edge density, two symmetries, coverage and a compression-based complexity), \code{objectives} returns key performance indicators of engineering problems, and \code{utility} returns a ground-truth utility used by simulated users and benchmarks. With a target genome $\vx^\ast$ the default utility is a Gaussian similarity of standardized features,
+\begin{equation}
+u(\vx\mid\vx^\ast)=\exp\Bigl(-\frac{1}{2w^2}\,\frac1p\sum_{j=1}^p\bigl(f_j(\vx)-f_j(\vx^\ast)\bigr)^2\Bigr),
+\label{eq:found:utility}
+\end{equation}
+with width $w=0.15$; engineering problems define a target-free utility from their objectives instead (\cref{ch:eng}). Problems may also be \emph{editable} (handles that a person can drag) and may name \emph{semantic axes} for verbal steering (\cref{sec:eval:steering}). The package ships twenty-five problems (\cref{fig:found:zoo}).
+
+\exfig[0.95\textwidth]{01_basics/plot_03_problem_zoo_1}[The problem zoo.]{The twenty-five problems of the package, each drawn from its default or a random genome: synthetic landscapes and curve matching, PID and CSTR control, beer fermentation, fuzzy partitions, robot paths, photo enhancement and segmentation, fractals, CPPN images, harmonographs, biomorphs, L-systems, cellular automata, superformula logos, palettes, chart styles, Chernoff faces, network drawings, melodies and slogans.}{found:zoo}
+
+\section{Sessions, budgets and logs}\label{sec:found:session}
+
+A \code{Session} binds a problem, a strategy and an evaluator. Strategies follow the ask--tell pattern: \code{ask} returns a query, \code{tell} receives the answer. The session registers every individual a strategy creates, converts edits into new individuals, passes comments to verbal steering, records the cost of each answer (elementary decisions, human answers, tokens, US dollars, seconds) and stops when a budget is exhausted: a number of generations, queries, shown items, human answers, dollars or seconds, or a target utility. If an oracle is available --- a simulated user's true utility or any function passed as \code{oracle} --- the session stores the true utility of every individual, which makes anytime curves and every benchmark of the book possible.
+
+The log (\code{SessionLog}) is the raw material of all analyses. It keeps every individual ever created, shown or not, with its parents and origin, every query and answer with cumulative counters, and free events such as escalations and steering moves; it can be turned into data frames and saved to and restored from JSON.
+
+\pysnippet{examples/01_basics/plot_04_session_log.py}{log}
+
+\begin{summarybox}{Foundations}
+\begin{itemize}
+\item Strategies work in the unit cube; the box maps to natural units with log, integer and categorical genes.
+\item Seven protocols --- select, rank, rate, pairs, best--worst, slider, edit --- reduce to weighted pairwise preferences and to utilities in $[0,1]$.
+\item Answers differ in information and effort; both are measured, so protocols can be compared fairly.
+\item A session binds problem, strategy and evaluator, enforces budgets, and logs everything, including ground-truth utilities when an oracle exists.
+\end{itemize}
+\end{summarybox}

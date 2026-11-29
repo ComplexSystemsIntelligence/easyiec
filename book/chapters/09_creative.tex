@@ -1,0 +1,55 @@
+\chapter{Visual and creative applications}\label{ch:creative}
+\begin{roadmap}
+Art and design are where interactive evolution began, and where judgement is the whole point. This chapter presents the visual and creative problems of the package --- fractals, generative art, artificial life, graphic and information design, photo grading, music and text --- with the representations that make them evolvable and the features that let simulated viewers and AI judges evaluate them. Each section ends with a short session.
+\end{roadmap}
+
+\section{Representations for judged images}\label{sec:creative:repr}
+
+A problem for interactive evolution needs a genome whose small changes produce visible, coherent changes of the phenotype, and a phenotype that is worth looking at for most genomes. The creative problems of the package follow a few design rules learned from the literature and from building them. Genes act on perceptually meaningful quantities --- hue, zoom, symmetry, branching angle --- rather than on raw pixels; integer frequencies with a small detuning keep harmonograph curves closed instead of producing scribbles; drawings are fitted into the frame so that a mutation does not push the figure out of sight; and colour is separated from shape, so that a viewer can fix one and explore the other. Every problem renders into an RGB image of any size, which is what galleries, animations, image features and vision--language models need.
+
+\section{Fractals}\label{sec:creative:fractals}
+
+Four fractal families are included (\cref{fig:creative:fractals}). \code{JuliaSet} renders the filled Julia set of $z\mapsto z^2+c$ with smooth (fractional escape-time) colouring; the constant $c$ is parametrized in polar form around the boundary of the Mandelbrot set, where the interesting sets live, and presets reproduce the dendrite, the rabbit and a spiral. \code{StrangeAttractor} iterates the Clifford and de Jong maps and renders the orbit density with a logarithmic tone map. \code{IFSFractal} evolves iterated function systems of four affine maps \cite{barnsley:1988:fractals}, with Barnsley's fern as a preset, and \code{FractalFlame} adds nonlinear variations and colour coordinates in the manner of Draves' flame algorithm \cite{draves:2003:flame}, the algorithm behind the evolved screen-saver \emph{Electric Sheep}. A simulated viewer whose taste is given as target values of image features --- bright, colourful, fairly complex --- breeds attractors towards that mood within a dozen galleries; the cover of this book shows such a session with fractal flames.
+
+\exfig[0.95\textwidth]{06_visual/plot_01_fractals_1}[Random fractals of four families.]{Random genomes of the four fractal families: Julia sets, strange attractors, iterated function systems and fractal flames.}{creative:fractals}
+
+\pysnippet{examples/06_visual/plot_01_fractals.py}{attractor}
+
+\section{Generative art}\label{sec:creative:art}
+
+Compositional pattern-producing networks paint by evaluating a small network of periodic, symmetric and saturating functions at every pixel \cite{stanley:2007:cppn}; they are the representation of Picbreeder \cite{secretan:2011:picbreeder}. \code{CPPNArt} uses a fixed topology --- inputs $x$, $y$, the radius, a bias and an optional angular input for $k$-fold symmetry, two hidden layers of six nodes with evolvable activation functions (sine, Gaussian, tanh, step and others) and an HSV colour output --- so the genome of 99 real numbers suits every real-coded strategy, whereas Picbreeder evolved the topology itself. \code{Harmonograph} draws the trace of two damped pendulums per axis with integer frequency ratios and a small detuning; \code{SuperShape} draws layered logos with the superformula of Gielis \cite{gielis:2003:superformula}; \code{CellularAutomaton} grows textures from elementary and totalistic rules \cite{wolfram:1983:ca}. Quality-diversity search suits these problems: an interactive MAP-Elites archive over symmetry and colourfulness offers a repertoire instead of a single image (\cref{fig:creative:cppn}).
+
+\exfig[0.95\textwidth]{06_visual/plot_02_generative_art_2}[A repertoire of CPPN images.]{The elites of an interactive MAP-Elites archive of CPPN images after 20 queries with a simulated viewer, one per niche of symmetry and colourfulness.}{creative:cppn}
+
+\section{Artificial life}\label{sec:creative:alife}
+
+Dawkins' biomorphs \cite{dawkins:1986:watchmaker} are recursive trees whose genes set the branch lengths and angles; \code{Biomorph} keeps the bilateral symmetry of the original by starting the recursion upwards, and the Watchmaker strategy of \cref{sec:algo:ga} reproduces Dawkins' program. \code{LSystemPlant} rewrites strings into plant architectures \cite{prusinkiewicz:1990:plants}; the genes choose one of six classic bracketed grammars and set the left and right branching angles, the number of rewriting steps, the shortening of segments, the tilt, thickness, leaves and colours, and semantic axes (\enquote{bushier}, \enquote{more upright}, \enquote{greener}) allow verbal steering. A simulated gardener who comments on the plants (\enquote{much more upright}, \enquote{thicker}) breeds them in ten galleries (\cref{fig:creative:plants}).
+
+\exfig[0.9\textwidth]{06_visual/plot_03_artificial_life_1}[Breeding L-system plants with comments.]{Three galleries of L-system plants bred by an interactive GA with a simulated gardener who comments on the chosen plant; framed: chosen plants.}{creative:plants}
+
+\section{Design}\label{sec:creative:design}
+
+Design problems mix judged qualities with computable constraints (\cref{fig:creative:design}). \code{ColorPalette} evolves five colours --- background, header, text and data series, accent --- and previews them on a dashboard card; its default utility rewards the WCAG contrast ratio between text and background (at least 4.5:1) and between data series and background, and a spread of hues. \code{ChartStyle} evolves the visual encoding of a small chart with fixed data --- colours, line widths, grid, fonts and chart type. \code{ChernoffFace} maps thirteen numbers to facial features \cite{chernoff:1973:faces}, a classic of statistical graphics whose expressions people read instantly; it is also a psychometric stimulus: the curvature of the mouth controls how happy a face looks, which the audits of \cref{ch:claude} exploit. \code{GraphLayout} draws Zachary's karate club network \cite{zachary:1977:karate} by blending four base layouts (spring, Kamada--Kawai, spectral, circular), separating the two factions and setting sizes and colours, with edge crossings, edge-length uniformity and node overlap as objectives.
+
+\exfig[0.95\textwidth]{06_visual/plot_04_design_1}[Random designs.]{Random genomes of the four design problems: colour palettes on a mock-up chart, chart styles, Chernoff faces and drawings of Zachary's karate club network.}{creative:design}
+
+\section{Photo grading}\label{sec:creative:photo}
+
+Image enhancement is one of the oldest IEC applications in image processing \cite{takagi:2001:iec}. \code{ImageEnhancement} processes a photograph (by default a cup of coffee from the scikit-image collection, or a synthetic scene) with eleven genes: exposure, contrast, saturation, colour temperature and tint, gamma, highlights, shadows, vignette, sharpening and hue shift. Its semantic axes are the words photographers use --- brighter, warmer, more contrast, lift the shadows --- so verbal steering works out of the box (\cref{sec:eval:steering}). The sequential gallery of Koyama, Sato and Goto \cite{koyama:2020:gallery}, designed for exactly this task, reaches the hidden ideal grade of a simulated photographer after ten grid choices (\cref{fig:creative:photo}).
+
+\pysnippet{examples/06_visual/plot_05_photo_enhancement.py}{gallery}
+
+\exfig[0.85\textwidth]{06_visual/plot_05_photo_enhancement_2}[Photo grading with the sequential gallery.]{The neutral grade, the hidden ideal of a simulated photographer, and the grade found after ten choices from $3\times3$ galleries.}{creative:photo}
+
+\section{Music and text}\label{sec:creative:music}
+
+The evaluator of a melody listens. \code{Melody} evolves sixteen-step melodies in a chosen scale and tempo, shown as piano rolls in galleries and rendered as WAV audio for a notebook player; GenJam, which evolved jazz solos interactively, is the classic of this genre \cite{biles:1994:genjam}. The evaluator of a slogan reads. \code{TextDesign} evolves slogans for a topic: without a language model, variation recombines template phrases; with one, the model proposes variations of the chosen slogans --- a language model as the \emph{variation operator}, as in evolution through large models \cite{lehman:2023:elm} --- while a person, a simulated reader or another model judges. Text problems are evaluated by text-only judges through \code{Problem.describe}.
+
+\begin{summarybox}{Visual and creative applications}
+\begin{itemize}
+\item Creative problems act on perceptual quantities, keep drawings in frame and separate colour from shape, so that small mutations make visible, coherent changes.
+\item Fractals, CPPNs, harmonographs, superformula logos and cellular automata cover the classics of evolutionary art; biomorphs and L-systems those of artificial life.
+\item Palettes, chart styles, Chernoff faces and network drawings combine judged qualities with computable constraints; photo grading uses photographers' words for steering.
+\item Melodies and slogans extend the loop to listening and reading; a language model can serve as the variation operator.
+\end{itemize}
+\end{summarybox}

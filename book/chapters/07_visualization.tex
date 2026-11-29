@@ -1,0 +1,47 @@
+\chapter{Visualizing interactive search}\label{ch:viz}
+\begin{roadmap}
+An interactive session is short, noisy and shaped by a person, so its course is worth seeing: what was shown, what was chosen, where the population went, how fast it improved and at what cost. This chapter presents the views of \code{easyiec.viz} grouped by the question they answer --- what the evaluator saw, how the population moved, how fast and at what effort the search progressed, and what the strategy and the evaluator did --- and the reports and animations that summarize a session.
+\end{roadmap}
+
+\section{What the evaluator saw}\label{sec:viz:galleries}
+
+\code{plot\_gallery} draws a list of candidates with optional labels and frames for chosen and kept ones; \code{plot\_history} stacks selected galleries of a session into a film strip (\cref{fig:intro:history}), and \code{animate\_session} writes all galleries into an animated GIF. These are the views to show a person who did not attend the session, and the first to check when a curve looks odd: a gallery full of near-copies explains a stalled search better than any statistic.
+
+\section{How the population moved}\label{sec:viz:population}
+
+\paragraph{Genealogy and lineage.} Every individual records its parents and its origin --- initial, crossover, mutation, recombination, edit, immigrant --- so a session is a directed acyclic graph. \code{plot\_genealogy} places the shown individuals by generation and draws the parent links; chosen individuals are filled and the line of descent of the best individual is drawn thick (\cref{fig:viz:genealogy}). \code{plot\_lineage} shows the phenotypes along that line, from the initial population to the final best.
+
+\exfig[0.8\textwidth]{01_basics/plot_04_session_log_1}[The genealogy of an EASY-IEC session.]{The genealogy of an EASY-IEC session on superformula logos: shown individuals by generation, parent links, chosen individuals circled, and the line of descent of the best individual.}{viz:genealogy}
+
+\paragraph{Maps.} \code{plot\_embedding} projects the shown genomes --- or their phenotype features --- into the plane by principal component analysis, classical multidimensional scaling \cite{borg:2005:mds} or t-SNE \cite{vandermaaten:2008:tsne}, coloured by generation or by true utility, with the chosen individuals circled and the best lineage drawn as a path. The map shows whether the search converged, wandered or jumped between regions.
+
+\paragraph{Gene trajectories and diversity.} \code{plot\_gene\_trajectories} plots the normalized genes of the chosen individuals over the queries (\cref{fig:viz:genes}): genes that settle early are those the evaluator cares about; genes that keep wandering are irrelevant to the evaluator --- or decided last. \code{plot\_diversity} plots the mean normalized distance between the shown candidates per query; a fast drop warns of premature convergence (\cref{fig:algo:watchmaker}).
+
+\exfig[0.75\textwidth]{02_algorithms/plot_01_easyiec_es_2}[Gene trajectories of the chosen individuals.]{Normalized genes of the chosen individuals over the queries of an EASY-IEC session on a six-dimensional landscape; lines: means per query.}{viz:genes}
+
+\section{How fast, and at what effort}\label{sec:viz:progress}
+
+The \emph{anytime curve} (\code{plot\_anytime}) plots the best true utility of the shown candidates against an effort measure, with the utilities of all shown and chosen candidates as dots (\cref{fig:intro:anytime}); \code{plot\_convergence} averages the curves of many runs on a common effort grid, with bootstrap confidence bands. The choice of the effort axis matters. Items shown is the classical IEC measure; queries count interruptions; elementary decisions count judgements and make galleries, duels and sliders comparable (\cref{fig:valid:burden}); human answers and dollars count what a hybrid evaluator spends. \code{plot\_utility\_by\_step} shows the distribution of the true utilities in each gallery, with the chosen ones marked: it reveals whether the evaluator chose the best candidates, and whether a surrogate filled the gallery with good ones (\cref{fig:viz:screening}).
+
+\exfig[0.7\textwidth]{02_algorithms/plot_06_surrogate_2}[True utilities per gallery under surrogate screening.]{Ground-truth utility of the shown candidates per query (boxes) and of the chosen ones (dots) in a session of a surrogate-screened GA: after a few queries the galleries consist of better-than-average offspring.}{viz:screening}
+
+\exfig[0.95\textwidth]{04_validation/plot_06_reports_2}[The burden of four protocols.]{The same budget of 150 shown items spent by a GA with selections, CMA-ES with rankings, preferential BO with duels and the sequential gallery: questions asked, elementary decisions and the information bound of the answers.}{valid:burden}
+
+\section{What the strategy and the evaluator did}\label{sec:viz:state}
+
+\code{plot\_strategy\_state} draws the internal state of a strategy: the principal axes of the CMA-ES search distribution, the swarm of the PSO with its velocities, the step sizes of an evolution strategy, the archive of MAP-Elites (\cref{fig:algo:states}). \code{plot\_preference\_landscape} draws a two-dimensional slice of a learned utility with the observed points (\cref{fig:pref:bo}); \code{plot\_pareto} the objective space of a multi-objective problem (\cref{fig:algo:nsga}). The evaluator has its own views, used throughout \cref{ch:eval,ch:valid}: agreement heatmaps, psychometric curves, position-bias bars, judge-audit dashboards, escalation timelines with the threshold and the human share, calibration diagrams, panel vote shares and critical-difference diagrams.
+
+\section{Reports}\label{sec:viz:report}
+
+\code{session\_report} writes a self-contained HTML file: the settings of the session, a summary table (queries, items, decisions, human answers, cost, best true utility), the film strip, the anytime curve, the genealogy, the map, the gene trajectories and, for AI and hybrid evaluators, the escalation timeline and the position-bias diagnostic. A report is the natural attachment of an experiment log or of a design decision made with IEC.
+
+\pysnippet{examples/04_validation/plot_06_reports.py}{report}
+
+\begin{summarybox}{Visualizing interactive search}
+\begin{itemize}
+\item Galleries, film strips and animations show what the evaluator saw.
+\item Genealogies, lineages, maps, gene trajectories and diversity curves show how the population moved.
+\item Anytime and convergence curves against items, queries, decisions, human answers or dollars show progress at a stated effort.
+\item Strategy states, preference landscapes, Pareto plots and evaluator diagnostics show what happened inside; HTML reports collect it all.
+\end{itemize}
+\end{summarybox}

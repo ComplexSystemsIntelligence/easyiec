@@ -1,0 +1,129 @@
+\chapter{Validating evaluators}\label{ch:valid}
+\begin{roadmap}
+An evaluator is a measuring instrument, and an instrument is calibrated before it is trusted. This chapter collects the measurements that decide whether an evaluator --- above all an AI judge --- can stand in for people: agreement statistics, diagnostics of position bias, consistency and transitivity, psychometric audits of discrimination, calibration of stated confidence, the alternative annotator test, prediction-powered inference and the judge-substitution study that combines them. It ends with a protocol for introducing an AI judge into an IEC application.
+\end{roadmap}
+
+\section{Agreement}\label{sec:valid:agreement}
+
+The simplest question is how often two evaluators answer alike. For rankings the package offers Kendall's $\tau$, Spearman's $\rho$, rank-biased overlap, which weights the top of two rankings more than the bottom \cite{webber:2010:rbo}, and the overlap of the top-$k$ sets. For categorical labels --- chosen or not, A or B --- it offers Cohen's $\kappa$ for two raters \cite{cohen:1960:kappa}, Fleiss' $\kappa$ for several \cite{fleiss:1971:kappa} and Krippendorff's $\alpha$, which tolerates missing labels and any level of measurement \cite{krippendorff:2018:content}; for ratings the intraclass correlation \cite{shrout:1979:icc}; and for a panel Kendall's coefficient of concordance $W$ \cite{kendall:1939:w}. \code{feedback\_agreement} compares two answers to the same query in a protocol-aware way, and \code{pairwise\_agreement\_matrix} tabulates all pairs of evaluators of a study.
+
+Agreement is necessary but not sufficient. Two evaluators can agree because both follow a superficial cue, and an evaluator can disagree with a person who is himself inconsistent. The following diagnostics look at an evaluator in isolation.
+
+\section{Diagnostics of a judge}\label{sec:valid:judges}
+
+\paragraph{The swap test.} Each of $n$ random pairs is asked twice, as (A, B) and as (B, A), of a judge without debiasing. A consistent judge names the same winner in both orders; \code{position\_consistency} reports the share of consistent pairs and the share of decided duels won by the first-shown candidate, which should be one half \cite{shi:2024:position}.
+
+\paragraph{Position bias in a log.} \code{position\_bias} needs no extra queries: it counts, over a logged session, how often each display position was chosen and tests the counts against uniformity with a $\chi^2$ test. The galleries must not be ordered by the strategy --- most strategies show the survivors first --- so the diagnostic is applied to random galleries or to sessions with shuffled display order (\cref{fig:valid:position}).
+
+\paragraph{Self-consistency and transitivity.} \code{self\_consistency} repeats the same queries and measures the agreement of the repetitions; \code{transitivity} asks a full round robin of $m$ candidates and counts the cyclic triads $a\pref b\pref c\pref a$. Kendall and Babington Smith's coefficient of consistency \cite{kendall:1940:triads},
+\begin{equation}
+\zeta=1-\frac{c}{c_{\max}},\qquad c_{\max}=\begin{cases}(m^3-m)/24 & m\text{ odd},\\ (m^3-4m)/24 & m\text{ even},\end{cases}
+\label{eq:valid:zeta}
+\end{equation}
+equals 1 for a transitive judge and 0 for the most intransitive one. \code{audit\_judge} runs the three diagnostics in one call and \code{plot\_judge\_audit} draws them side by side (\cref{fig:valid:audit}).
+
+\pysnippet{examples/04_validation/plot_01_judge_audit.py}{audit}
+
+\exfig[\textwidth]{04_validation/plot_01_judge_audit_1}[An audit of four judges.]{Diagnostics of a careful, a position-biased and a noisy mock AI judge and of a simulated person: position consistency in the swap test, share of duels won by the first-shown candidate (ideal 0.5), coefficient of consistency $\zeta$ of a seven-candidate round robin, and self-consistency of repeated answers.}{valid:audit}
+
+\exfig[0.8\textwidth]{04_validation/plot_01_judge_audit_2}[Position bias in session logs.]{Choice rate by display position in 20 random galleries for a careful and a position-biased judge, with the $p$-value of the $\chi^2$ test of uniformity.}{valid:position}
+
+\section{Psychometric audits}\label{sec:valid:psychometric}
+
+Psychophysics characterizes a sensory system by its \emph{psychometric function}, the probability of a correct answer in a two-alternative forced choice as a function of the stimulus difference \cite{wichmann:2001:psychometric}. The idea transfers to evaluators. \code{psychometric\_audit} draws pairs of candidates so that a controlled attribute --- the brightness of an image, the smile of a face, the Dice coefficient of a segmentation --- differs by graded amounts, with most levels at small differences, asks the evaluator which candidate has more of the attribute, and fits a Weibull function with a lapse rate by maximum likelihood,
+\begin{equation}
+P(\Delta)=\tfrac12+\bigl(\tfrac12-\lambda\bigr)\Bigl(1-\exp\bigl(-(\Delta/\alpha)^{\beta}\bigr)\Bigr),
+\label{eq:valid:weibull}
+\end{equation}
+where $\Delta\ge0$ is the attribute difference, $\alpha$ a scale, $\beta$ the steepness and $\lambda\in[0,0.1]$ the lapse rate: guessing gives $P(0)=\tfrac12$, and even a large difference is missed with probability $\lambda$. Two numbers summarize the evaluator. The \emph{threshold} $\Delta_{75}$ at which the evaluator is right 75\,\% of the time is its just-noticeable difference: an AI judge with a threshold larger than the differences between the candidates of a late gallery cannot steer the search there. The lapse rate measures careless errors that no difference cures. When the 75\,\% level is not reached within the tested range, the threshold is reported as infinite.
+
+The audit separates two questions that a single accuracy figure mixes: \emph{can} the judge see the attribute, and \emph{does} it use it when asked about something more vague. Asking \enquote{choose the brighter image} measures the first; comparing the judge's answers to \enquote{choose the more beautiful image} with the attribute measures the second.
+
+\pysnippet{examples/04_validation/plot_02_psychometric.py}{psychometric}
+
+\exfig[0.66\textwidth]{04_validation/plot_02_psychometric_1}[Psychometric functions of three judges.]{Psychometric functions of three mock judges that score the brightness of Julia-set images with noise 0.01, 0.03 and 0.08: proportion correct (dots, 95\,\% intervals) against the brightness difference, fitted Weibull functions and 75\,\% thresholds (dotted).}{valid:psychometric}
+
+\section{Calibration and scale use}\label{sec:valid:calibration}
+
+AI judges can be asked for a confidence. \code{calibration} bins the stated confidences and compares them with the observed accuracy; the expected calibration error is the weighted mean absolute gap. A well-calibrated confidence is valuable for escalation, but the uncertainty that the judge derives from the disagreement of its own views (\cref{sec:eval:llm}) is usually the more reliable signal; the judge-substitution study below measures how well each predicts errors. \code{scale\_usage} examines ratings: the share of each level, the entropy of the distribution and the compression towards the middle, a common rating bias of people and models alike.
+
+\section{May the AI replace the annotators?}\label{sec:valid:alttest}
+
+Calderon, Reichart and Dror \cite{calderon:2025:alttest} turned the question into a test. With $m\ge3$ human annotators who labelled the same items, each annotator $j$ is left out in turn. For every item, the AI's label and annotator $j$'s label are both scored by their alignment with the remaining annotators (for categorical labels the share of matching labels); $W^{f}_{ij}=\mathbb 1[s^{f}_i\ge s^{j}_i]$ records whether the AI did at least as well, $W^{h}_{ij}=\mathbb 1[s^{j}_i\ge s^{f}_i]$ whether the annotator did. The null hypothesis that the AI's advantage $\rho^f_j-\rho^h_j$ falls short of a cost--benefit margin $-\varepsilon$ is tested with a paired $t$-test or Wilcoxon test for each $j$, and the Benjamini--Yekutieli procedure \cite{benjamini:2001:by} controls the false discovery rate across annotators. The \emph{winning rate} $\omega$ is the share of annotators the AI beats; the AI passes if $\omega\ge\tfrac12$. The margin expresses how much worse than a person the AI may be given its lower cost; the authors suggest 0.2 for experts, 0.15 for skilled annotators and 0.1 for crowd workers. \code{alt\_test} implements the procedure (\cref{fig:valid:alttest}).
+
+\pysnippet{examples/04_validation/plot_03_alt_test_ppi.py}{alt}
+
+\section{Prediction-powered inference}\label{sec:valid:ppi}
+
+Sometimes the goal is not to replace people but to estimate a population quantity --- the share of generated designs people prefer to a reference, the mean rating of a batch --- from many cheap AI labels and a few human ones. Using the AI labels alone is biased by the AI's errors; using the human labels alone is unbiased but imprecise. Prediction-powered inference \cite{angelopoulos:2023:ppi} combines them: with $N$ unlabelled items scored by the AI ($\hat y$) and $n$ items scored by both,
+\begin{equation}
+\hat\theta_{\mathrm{PP}}=\frac1N\sum_{i=1}^N\hat y_i-\frac1n\sum_{j=1}^n(\hat y_j-y_j),\qquad
+\widehat{\mathrm{se}}^2=\frac{\hat\sigma^2_{\hat y}}{N}+\frac{\hat\sigma^2_{\hat y-y}}{n},
+\label{eq:valid:ppi}
+\end{equation}
+the AI's mean corrected by its average error on the labelled items, with a valid confidence interval that is narrower than the classical one whenever the AI's errors vary less than the labels themselves. \code{ppi\_mean} returns both intervals and the naive AI-only estimate (\cref{fig:valid:ppi}).
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}[t]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/04_validation/plot_03_alt_test_ppi_1.pdf}
+\caption{Alternative annotator test}\label{fig:valid:alttest}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.51\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/04_validation/plot_03_alt_test_ppi_2.pdf}
+\caption{Prediction-powered inference}\label{fig:valid:ppi}
+\end{subfigure}
+\caption[The alt-test and prediction-powered inference.]{(a) Winning rate $\omega$ of four mock AI judges against five simulated annotators labelling 60 duels of Chernoff faces ($\varepsilon=0.15$; green: passed). (b) Twenty repetitions of estimating the share of 600 generated faces a person prefers to a reference face: 95\,\% intervals from 40 human labels and from PPI with the AI's 600 labels; the AI's labels alone are biased.}
+\label{fig:valid:altppi}
+\end{figure}
+
+\section{The judge-substitution study}\label{sec:valid:study}
+
+\code{compare\_evaluators} combines the measurements in one experiment: the same random queries are answered by every evaluator of interest --- a person or a simulated stand-in, several AI judges, a panel --- and, where a ground truth exists, by a noise-free oracle. The study reports the agreement matrix, each evaluator's accuracy against the oracle, the area under the ROC curve of each evaluator's uncertainty for predicting its own errors (0.5: uninformative), and the cost of each evaluator in seconds, calls, tokens and dollars. \Cref{fig:valid:compare} shows such a study on segmentation tuning, where the true mask makes the Dice coefficient an objective oracle. The AUROC column is the one a hybrid evaluator depends on: an AI whose uncertainty predicts its errors can be complemented efficiently by a person.
+
+\pysnippet{examples/04_validation/plot_05_compare_evaluators.py}{compare}
+
+\exfig[0.95\textwidth]{04_validation/plot_05_compare_evaluators_2}[A judge-substitution study.]{Accuracy against the Dice oracle (left) and AUROC of the reported uncertainty for predicting errors (right) of two simulated people, two mock AI judges and a three-member AI panel, on 40 queries of two duels each.}{valid:compare}
+
+\section{A protocol for introducing an AI judge}\label{sec:valid:protocol}
+
+The measurements suggest an order of work, summarized in \cref{fig:valid:protocol}.
+
+\begin{enumerate}
+\item \emph{Audit the instrument.} Run the swap test, transitivity and self-consistency on random candidates of the problem; reject or debias a judge with strong position bias or many cyclic triads.
+\item \emph{Measure what it can see.} Run psychometric audits for the attributes that matter (brightness, overshoot, the Dice coefficient); compare the thresholds with the differences between candidates late in a session.
+\item \emph{Compare with people.} Let a few people and the judge answer the same queries; compute agreement, the alt-test and, if a ground truth exists, accuracy and the AUROC of uncertainty.
+\item \emph{Decide the role.} If the judge passes, let it evaluate alone and audit it occasionally; if it is informative but not good enough, use it in a hybrid with calibrated risk control, starting from the labels of step 3; if it is uninformative, use it only to pre-select or not at all.
+\item \emph{Report.} Publish the audits, the alt-test, the escalation share and the cost with the results, and estimate population quantities with prediction-powered inference rather than from AI labels alone.
+\end{enumerate}
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[node distance=5mm and 7mm, every node/.style={font=\small}]
+  \node[block, text width=24mm] (a) {1. audit\\ \footnotesize swap test, $\zeta$,\\ self-consistency};
+  \node[block, right=of a, text width=24mm] (b) {2. psychometric\\ \footnotesize thresholds,\\ lapse rates};
+  \node[block, right=of b, text width=24mm] (c) {3. compare with\\ people\\ \footnotesize agreement, alt-test,\\ AUROC};
+  \node[block, right=of c, text width=26mm] (d) {4. decide the role};
+  \node[result, below right=8mm and -14mm of d, text width=22mm] (d1) {alone, with\\ audits};
+  \node[result, below left=8mm and -14mm of d, text width=22mm] (d2) {hybrid with\\ risk control};
+  \node[result, left=of d2, text width=22mm] (d3) {pre-selection\\ or none};
+  \node[data, left=of d3, text width=24mm] (e) {5. report: audits,\\ escalation share,\\ cost, PPI};
+  \draw[arrow] (a) -- (b); \draw[arrow] (b) -- (c); \draw[arrow] (c) -- (d);
+  \draw[arrow] (d) -- node[right, note]{passes} (d1);
+  \draw[arrow] (d) -- node[left, note]{informative} (d2);
+  \draw[arrow] (d.south west) to[out=-150,in=60] node[above, note, pos=0.4]{uninformative} (d3.north);
+  \draw[arrow, dashed] (d3) -- (e);
+  \draw[arrow, dashed] (c.south) to[out=-110,in=40] (d2.north west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Introducing an AI judge into an IEC application.]{Introducing an AI judge into an IEC application: audit, measure, compare, decide, report. The labels of the comparison with people calibrate the risk-controlled hybrid.}
+\label{fig:valid:protocol}
+\end{figure}
+
+\begin{summarybox}{Validating evaluators}
+\begin{itemize}
+\item Agreement statistics compare evaluators; swap tests, $\chi^2$ tests on logs, self-consistency and cyclic triads diagnose a judge in isolation.
+\item Psychometric audits measure what a judge can see: its just-noticeable difference and its lapse rate.
+\item The alt-test decides with a statistical guarantee whether an AI may replace annotators; PPI estimates population quantities from many AI and few human labels.
+\item A judge-substitution study reports agreement, accuracy, the AUROC of uncertainty and cost, and its labels calibrate hybrid escalation.
+\end{itemize}
+\end{summarybox}

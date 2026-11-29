@@ -1,0 +1,86 @@
+\chapter{Benchmarking with simulated users}\label{ch:bench}
+\begin{roadmap}
+This chapter compares the strategies, protocols and evaluator configurations of the package in seven factorial experiments with simulated users, whose known taste gives every run a ground truth: strategies on four synthetic landscapes (B1), strategies under seven user models (B2), protocols (B3), engineering problems (B4), hybrid escalation (B5), verbal steering (B6) and surrogate assistance (B7). It states what was measured, what was found and where the findings stop. All numbers are produced by \code{tools/benchmark.py}.
+\end{roadmap}
+
+\section{Design of the experiments}\label{sec:bench:design}
+
+Every experiment runs every combination of its factors with ten seeds (six in B4); the seed fixes the random state of the strategy and of the simulated user. Effort is counted in shown items unless stated otherwise, the classical IEC measure; the effect of the counting rule is discussed below. Performance is the best ground-truth utility among the shown items after a given effort, read off the anytime curve of the run. The synthetic landscapes of \code{SyntheticPreference} are defined in the five-dimensional unit cube around a hidden optimum: a sphere, an ill-conditioned ellipsoid, a multimodal landscape with a global peak and decoys of 80\,\% height, and a plateau that quantizes the utility into six levels, as coarse human judgements do. Unless varied, the simulated user is Thurstonian with noise $\sigma=0.05$ on the utility scale. Tables report means and standard deviations over seeds; for formal comparisons the package offers the Friedman test with the Nemenyi critical difference \cite{friedman:1937:ranks,demsar:2006:comparisons}, Vargha and Delaney's $A_{12}$ \cite{vargha:2000:a12} and Holm's correction \cite{holm:1979:test} (\cref{sec:bench:stats}).
+
+\section{B1: strategies on synthetic landscapes}\label{sec:bench:b1}
+
+\Cref{tab:bench:b1} and \cref{fig:bench:b1} compare eleven strategies. Four findings stand out.
+
+\begin{itemize}
+\item \emph{Model-based and covariance-adapting strategies are the most frugal.} After 90 items the surrogate-screened GA leads on every landscape, followed by preferential BO, CMA-ES, EASY-IEC and the sequential gallery, whose order varies with the landscape. After 180 items most strategies are within a few hundredths of the optimum, and the differences that matter in practice --- an evaluator's first hundred judgements --- are the early ones.
+\item \emph{Self-adaptation pays early.} EASY-IEC is ahead of the plain GA after 45 items on every landscape and after 90 items on all but the sphere, most clearly on the ill-conditioned ellipsoid, where per-gene step sizes help.
+\item \emph{Greedy schemes stall on deception.} The Watchmaker is competitive on the unimodal landscapes but falls behind on the multimodal one, where its single-parent lineage is easily trapped by a decoy.
+\item \emph{Counting items penalizes duels.} Pairwise DE looks no better than random search per item, because each duel shows two candidates for one decision; per elementary decision its curve is twice as steep. The sequential line search, whose slider shows seven samples for one decision, is penalized in the same way. Which effort to count is a modelling choice that should match the application: looking at images or making decisions.
+\end{itemize}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figures/benchmark/b1_curves.pdf}
+\caption[B1: mean anytime curves on four landscapes.]{B1: mean best ground-truth utility against items shown for eight strategies on four five-dimensional landscapes (ten seeds each).}
+\label{fig:bench:b1}
+\end{figure}
+
+\section{B2: strategies under seven user models}\label{sec:bench:b2}
+
+\Cref{tab:bench:b2} repeats four strategies --- the GA, CMA-ES, pairwise DE and sequential line search --- with seven simulated users on the sphere: an ideal user, two noise levels, a tiring user whose noise triples after twenty queries, a user who lapses into random answers 20\,\% of the time, a position-biased user, and a user who attends only to the first four images. CMA-ES is the most robust: its utility after 180 items varies by less than 0.03 across the user models, because it uses only the order of the candidates and averages over the whole gallery. Line search is the most sensitive, because one slider answer determines the next line: lapses and high noise cost it more than 0.07 after 180 items. The GA degrades gracefully. For the design of experiments with people, the lesson is that conclusions drawn with an ideal simulated user may not survive realistic ones; B2 is a cheap way to check.
+
+\section{B3: protocols}\label{sec:bench:b3}
+
+\Cref{tab:bench:b3} runs the same GA for 20 queries with five protocols. Selection and ranking reach the highest utility; ranking needs almost three times as many elementary decisions. Best--worst scaling needs only two decisions per query and reaches a utility comparable to rating with less than a quarter of the decisions. The information bound is a poor predictor of usefulness: rating carries the most bits but loses to selection, since the GA uses only the order and the top of the gallery. Protocols should therefore be chosen for the strategy that consumes them and for the evaluator's effort, not for the nominal information content.
+
+\section{B4: engineering problems}\label{sec:bench:b4}
+
+\Cref{tab:bench:b4} runs six strategies on six engineering problems for twelve generations with a simulated engineer whose taste is the problem's own utility (\cref{ch:eng}). The problems differ more than the strategies, and no strategy wins everywhere.
+
+\begin{itemize}
+\item \emph{Reference-point NSGA-II} is the strongest on PID tuning (0.99), path planning (0.75, against at most 0.53 for the others) and segmentation (0.91), where the utility is a smooth function of the objectives its silent phases optimize. On the beer fermentation it is the weakest, below random search: the utility there is dominated by penalties beyond specification limits, a narrow trade-off that the silent Pareto search over five objectives does not find and that a few reference points cannot convey.
+\item \emph{CMA-ES} is the best on the beer profile and the reactor with PID control and close to the best elsewhere --- the most consistent strategy of the experiment.
+\item \emph{EASY-IEC} lags on PID tuning (0.63, below random search). It starts, as the MATLAB toolbox did, from one initial chromosome --- here the centre of the cube --- with a small spread, so its first galleries do not reach the region of good tunings; the toolbox expected the engineer to supply a sensible initial chromosome, which the \code{init\_chrom} argument still allows.
+\item On the reactor with \emph{DMC} every strategy, random search included, scores between 0.76 and 0.78: the stabilizing inner loop makes most DMC tunings acceptable, and there is little left to optimize in twelve generations.
+\end{itemize}
+
+\noindent For an application the lesson is to use the computable objectives when they exist (NSGA-II, or a hybrid with a metric), to prefer a robust default (CMA-ES) when they do not, and to give initial-point methods a good starting point.
+
+\section{B5: hybrid escalation}\label{sec:bench:b5}
+
+B5 measures the escalation policies of \cref{sec:eval:hybrid} with three mock AI judges of different quality on pairwise DE, ten seeds each (\cref{tab:bench:b5} and \cref{fig:bench:b5}). The calibrated risk policy adapts the human share to the AI's quality --- about a third of the queries for the good AI, two thirds for the medium one, almost all for the weak one --- and keeps the disagreement of the AI-only answers near 0.2 for the good and the medium AI, under the tolerance of 0.3. The weak AI answered alone in only one of the ten runs: three of thirty queries in the second half of the session, after the labels gathered there had briefly admitted a threshold of 0.25, with a disagreement of 0.48. This is the kind of failure the confidence level $1-\delta=0.9$ admits, and it also reflects that the duels of a converging search grow harder as the session proceeds, so earlier labels are not exchangeable with later queries. The rate policy holds its target share of 32--35\,\% regardless of quality and lets the weak AI's errors through (disagreement 0.33). The fixed threshold lies between the two. Note that even the good AI, answering every query alone, disagrees with the careful person on more than a fifth of the duels: many duels late in a search are between near-equal candidates, on which any two evaluators disagree. The best utility found hardly differs between the configurations on this easy landscape, which shows that IEC is robust to moderate evaluator noise; the hybrid's value lies in what it guarantees about the AI's answers and in the human effort it saves.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figures/benchmark/b5_escalation.pdf}
+\caption[B5: human share and AI-only disagreement of three policies.]{B5: share of queries answered by the person (left) and disagreement of the AI-only answers with an independent careful answer (right) for three escalation policies and three mock AI judges; dashed: the tolerance $\varepsilon=0.3$ of the risk policy. Means over ten seeds.}
+\label{fig:bench:b5}
+\end{figure}
+
+\section{B6: verbal steering}\label{sec:bench:b6}
+
+In photo enhancement with galleries of four (\cref{tab:bench:b6}), a simulated user who comments on every query reaches a mean best utility of 0.88 after five generations against 0.82 without comments, and 0.94 against 0.88 after ten; commenting on half of the queries gives intermediate results. The comments are hedged phrases from the problem's vocabulary (\enquote{much warmer}, \enquote{lift the shadows a lot}), parsed lexically. Real comments are less tidy, and the language-model path of the steering module exists for them; B6 measures the mechanism, not people's vocabulary.
+
+\section{B7: surrogate assistance}\label{sec:bench:b7}
+
+B7 asks whether a surrogate helps on harder, eight-dimensional landscapes (\cref{tab:bench:b7}). The answer is nuanced. Pre-selection --- every offspring competing with three of its mutants --- never hurts noticeably and helps early on the sphere and the multimodal landscape. Screening six of 27 offspring helps most on the sphere and early on the multimodal landscape, but it hurts on the ill-conditioned ellipsoid, where the random-feature model, fitted to a few dozen comparisons, ranks the pool poorly and the evaluator never sees the offspring that would have taught it otherwise. Together with B1, where screening nine of 27 was the best strategy in five dimensions, the results suggest that surrogate screening is valuable in low dimensions and on well-conditioned landscapes, and that pre-selection is the safer default.
+
+\section{Statistical comparison}\label{sec:bench:stats}
+
+For formal claims, \code{run\_benchmark} returns the summary table of every run, and \code{friedman} and \code{nemenyi\_cd} compare $k$ strategies over $N$ blocks (problem--seed combinations) by their average ranks: two strategies whose average ranks differ by less than the critical difference $q_\alpha\sqrt{k(k+1)/(6N)}$ are not significantly different at level $\alpha$ \cite{demsar:2006:comparisons}. The critical-difference diagram of \cref{fig:bench:cd}, from the gallery example of six strategies on three landscapes, groups CMA-ES, EASY-IEC and the GA, which are not distinguishable at this budget, ahead of the interactive PSO and of DE and random search. \code{compare\_groups} adds bootstrap confidence intervals, $A_{12}$ effect sizes and Holm-adjusted $p$-values against a reference.
+
+\exfig[0.85\textwidth]{04_validation/plot_04_benchmark_1}[A critical-difference diagram.]{Average ranks of six strategies over 24 problem--seed blocks (three landscapes, eight seeds, 135 items each); strategies joined by a bar are not significantly different (Friedman test, Nemenyi critical difference at $\alpha=0.05$).}{bench:cd}
+
+\section{Limits}\label{sec:bench:limits}
+
+The benchmark measures algorithms against hypotheses about evaluators. Simulated users perceive utilities with independent noise, while people are influenced by context, by the previous gallery and by their own changing taste; the drift, fatigue, lapse, attention and position-bias options cover some of this, not all. Engineering utilities are reasonable but not authoritative definitions of good practice. And mock AI judges have known, stationary errors, while real models have structured ones --- which is why \cref{ch:claude} repeats the key measurements with Claude.
+
+\input{chapters/_benchmark_tables}
+
+\begin{summarybox}{Benchmarking with simulated users}
+\begin{itemize}
+\item Model-based strategies, CMA-ES and EASY-IEC are the most frugal in the first hundred items on synthetic landscapes; greedy schemes stall on deceptive ones.
+\item CMA-ES is robust to user noise, fatigue, lapses and bias and the most consistent on engineering problems; reference-point NSGA-II excels where the utility follows the computable objectives.
+\item Selection is the most efficient protocol for a GA; best--worst scaling is the cheapest per decision.
+\item The calibrated risk policy adapts the human share to the AI's quality and keeps AI-only disagreement under the tolerance, with the occasional failure that its confidence level admits.
+\item Verbal steering helps when galleries are small; surrogate screening helps in low dimensions, pre-selection is the safer default.
+\end{itemize}
+\end{summarybox}

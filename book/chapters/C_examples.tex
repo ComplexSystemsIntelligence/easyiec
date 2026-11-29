@@ -1,0 +1,106 @@
+\chapter{The example gallery}\label{app:examples}
+\begin{roadmap}
+Every method of the toolbox has at least one runnable example script. The scripts build their own problems and evaluators, run without a network connection (AI judges are replaced by the offline mock model), and explain the method in their comments. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book; the scripts of the last folder call Claude and need an API key. The tables below list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+\end{roadmap}
+
+\section[First steps: sessions]{First steps: sessions, protocols, spaces and logs}
+Folder \code{examples/01\_basics/}. The methods are described in \cref{ch:found}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_first\_session.py} & A first interactive session: evolving a Julia set & \ref{fig:intro:history} \\[2pt]
+\code{plot\_02\_protocols.py} & Seven ways to answer: feedback protocols & \ref{fig:found:protocols} \\[2pt]
+\code{plot\_03\_problem\_zoo.py} & Search spaces and the problem zoo & \ref{fig:found:zoo} \\[2pt]
+\code{plot\_04\_session\_log.py} & Everything is logged: genealogy, lineage and the map of a session & \ref{fig:viz:genealogy} \\[2pt]
+\code{plot\_05\_matlab\_workflow.py} & From the MATLAB toolbox: the \code{popu} workflow & --- \\[2pt]
+\end{longtable}}
+
+\section[Interactive algorithms]{Interactive algorithms}
+Folder \code{examples/02\_algorithms/}. The methods are described in \cref{ch:algo}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_easyiec\_es.py} & The EASY-IEC algorithm: a self-adaptive evolution strategy driven by clicks & \ref{fig:algo:easyiec} \\[2pt]
+\code{plot\_02\_cmaes\_pso\_de.py} & CMA-ES, interactive PSO and pairwise differential evolution & \ref{fig:algo:states} \\[2pt]
+\code{plot\_03\_bayesian.py} & Preferential Bayesian optimization, line search and gallery & \ref{fig:pref:bo} \\[2pt]
+\code{plot\_04\_map\_elites.py} & Interactive MAP-Elites: a diverse archive instead of one winner & \ref{fig:algo:mapelites} \\[2pt]
+\code{plot\_05\_nsga2\_reference.py} & Many objectives, one person: reference-point NSGA-II & \ref{fig:algo:nsga} \\[2pt]
+\code{plot\_06\_surrogate.py} & Fighting fatigue with a surrogate of the evaluator & \ref{fig:pref:surrogate} \\[2pt]
+\code{plot\_07\_watchmaker\_novelty.py} & The Blind Watchmaker and novelty-filtered galleries & \ref{fig:algo:watchmaker} \\[2pt]
+\end{longtable}}
+
+\section[Evaluators: simulated users]{Evaluators: simulated users, AI judges, panels and people}
+Folder \code{examples/03\_evaluators/}. The methods are described in \cref{ch:eval}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_simulated\_users.py} & Simulated users: benchmarking with a known ground truth & \ref{fig:eval:simulated} \\[2pt]
+\code{plot\_02\_llm\_judge.py} & An AI judge in the loop: prompts, images and debiasing & \ref{fig:eval:debias} \\[2pt]
+\code{plot\_03\_panels.py} & Panels: several evaluators, one decision & \ref{fig:eval:panel} \\[2pt]
+\code{plot\_04\_escalation.py} & Hybrid evaluation: the AI answers, people decide the hard cases & \ref{fig:eval:escalation} \\[2pt]
+\code{plot\_05\_verbal\_steering.py} & Verbal steering: "much brighter, slightly less saturated" & \ref{fig:eval:steering} \\[2pt]
+\code{plot\_06\_preference\_models.py} & Learning a utility from comparisons & \ref{fig:pref:models} \\[2pt]
+\end{longtable}}
+
+\section[Validation and benchmarking]{Validation and benchmarking}
+Folder \code{examples/04\_validation/}. The methods are described in \cref{ch:valid}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_judge\_audit.py} & Auditing a judge before trusting it & \ref{fig:valid:audit} \\[2pt]
+\code{plot\_02\_psychometric.py} & Psychometric audit: how small a difference can the judge see? & \ref{fig:valid:psychometric} \\[2pt]
+\code{plot\_03\_alt\_test\_ppi.py} & May the AI replace the annotators? The alt-test and prediction-powered inference & --- \\[2pt]
+\code{plot\_04\_benchmark.py} & A factorial benchmark with simulated users & \ref{fig:bench:cd} \\[2pt]
+\code{plot\_05\_compare\_evaluators.py} & A judge-substitution study & \ref{fig:valid:compare} \\[2pt]
+\code{plot\_06\_reports.py} & Reports, animations and the burden of a session & \ref{fig:valid:burden} \\[2pt]
+\end{longtable}}
+
+\section[Engineering applications]{Engineering applications}
+Folder \code{examples/05\_engineering/}. The methods are described in \cref{ch:eng}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_pid\_tuning.py} & PID tuning by looking at step responses & \ref{fig:eng:pid} \\[2pt]
+\code{plot\_02\_cstr\_control.py} & Controlling an exothermic reactor at its unstable steady state & \ref{fig:eng:cstr} \\[2pt]
+\code{plot\_03\_beer\_fermentation.py} & Designing a beer fermentation temperature profile & \ref{fig:eng:beer} \\[2pt]
+\code{plot\_04\_fuzzy\_and\_paths.py} & Fuzzy partitions and robot paths: geometry an expert can judge & \ref{fig:eng:fuzzy} \\[2pt]
+\code{plot\_05\_segmentation.py} & Tuning an image-segmentation pipeline with a ground truth & \ref{fig:eng:seg} \\[2pt]
+\end{longtable}}
+
+\section[Visual, creative and design applications]{Visual, creative and design applications}
+Folder \code{examples/06\_visual/}. The methods are described in \cref{ch:creative}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_fractals.py} & Fractals: Julia sets, strange attractors, IFS and flames & \ref{fig:creative:fractals} \\[2pt]
+\code{plot\_02\_generative\_art.py} & Generative art: CPPNs, harmonographs, superformula and cellular automata & \ref{fig:creative:cppn} \\[2pt]
+\code{plot\_03\_artificial\_life.py} & Artificial life: biomorphs and L-system plants & \ref{fig:creative:plants} \\[2pt]
+\code{plot\_04\_design.py} & Design: palettes, chart styles, faces and network drawings & \ref{fig:creative:design} \\[2pt]
+\code{plot\_05\_photo\_enhancement.py} & Photo enhancement: grading an image by eye & \ref{fig:creative:photo} \\[2pt]
+\code{plot\_06\_music\_and\_text.py} & Beyond images: melodies and slogans & --- \\[2pt]
+\end{longtable}}
+
+\section[Working with Claude (needs an API key)]{Working with Claude (needs an API key)}
+Folder \code{examples/07\_claude/}. The methods are described in \cref{ch:claude}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{claude\_01\_judge\_session.py} & Claude as the evaluator of a session & --- \\[2pt]
+\code{claude\_02\_validation\_study.py} & Validating Claude as a judge & --- \\[2pt]
+\code{claude\_03\_hybrid\_gallery.py} & You and Claude together in a notebook gallery & --- \\[2pt]
+\end{longtable}}
+

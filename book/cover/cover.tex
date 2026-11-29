@@ -1,0 +1,59 @@
+% Book cover, front (page 1) and back (page 2), A4.
+% Build: cd book/cover && python make_cover_art.py && latexmk -pdf cover.tex
+\documentclass{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage[type1,lining]{raleway}
+\usepackage[scale=0.9]{plex-mono}
+\usepackage{xcolor,tikz,graphicx}
+\usetikzlibrary{fadings,arrows.meta}
+\pagestyle{empty}
+\hyphenation{MATLAB}
+\graphicspath{{./}{cover/}}
+\input{brand}
+\tikzfading[name=artfade, top color=transparent!0, bottom color=transparent!100]
+\begin{document}
+% ---------------------------------------------------------------- front cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[fcnavy] (0,0) rectangle (21,29.7);
+    % artwork: eleven galleries of fractal flames bred by a simulated viewer with easyiec
+    \begin{scope}[shift={(-0.3,10.2)}]
+      \clip (0.3,0) rectangle (21.3,19.5);
+      \input{cover_art}
+    \end{scope}
+    \fill[fcnavy, path fading=artfade, fading angle=180] (0,9.6) rectangle (21,14.2);
+    \fill[fcverm] (2.0,10.35) rectangle (3.6,10.47);
+    \node[anchor=north west, inner sep=0, text=white, align=left, font=\fcblack\fontsize{36}{41}\selectfont]
+      at (1.95,9.85) {Interactive\\Evolutionary Computation\\in Python};
+    \node[anchor=north west, inner sep=0, text=fclight, font=\fcmedium\fontsize{17}{21}\selectfont]
+      at (2.0,3.95) {Human, simulated and AI evaluators\enspace\textperiodcentered\enspace The {\plexmono easyiec} toolbox};
+    \node[anchor=south west, inner sep=0, text=white, font=\fcsemi\fontsize{14.5}{18}\selectfont] at (2.0,2.0) {J\'anos Abonyi};
+    \node[anchor=south west, inner sep=0, text=fclight, font=\fclightface\fontsize{10.5}{13}\selectfont] at (2.0,1.35) {University of Pannonia, Veszpr\'em};
+    \node[anchor=south east, inner sep=0] at (19.0,1.3) {\fclogoinv[0.5]};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+% ----------------------------------------------------------------- back cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[fcnavy] (0,0) rectangle (21,29.7);
+    \begin{scope}[shift={(-0.3,23.2)}, opacity=0.55]
+      \clip (0.3,0) rectangle (21.3,6.5);
+      \begin{scope}[yshift=-7.5cm]\input{cover_art}\end{scope}
+    \end{scope}
+    \fill[fcnavy, path fading=artfade, fading angle=180] (0,22.6) rectangle (21,25.4);
+    \node[anchor=north west, inner sep=0, text width=15.2cm, text=white, align=justify,
+          font=\fontsize{11.5}{16}\selectfont] at (2.9,20.6) {%
+      {\fcbold\fontsize{15}{19}\selectfont When the fitness function is a person --- or an AI that stands in for one\par}
+      \vspace{10pt}
+      A controller response, a fermentation profile, a photo grading, a fractal, a colour palette, a slogan: many things are optimized by judgement rather than by a formula. Interactive evolutionary computation lets an evolutionary algorithm propose candidates and an evaluator choose among them. The approach is twenty-five years old; what is new is that vision--language models can now judge images and texts, tirelessly and at low cost, but not always reliably.\par\vspace{6pt}
+      This book develops interactive evolutionary computation in one notation: the questions an evaluator can be asked and what each answer is worth, interactive versions of genetic algorithms, evolution strategies, CMA-ES, particle swarms, differential evolution, MAP-Elites and NSGA-II, and preferential Bayesian optimization. It then treats the evaluator as a measuring instrument: simulated users with a known ground truth, AI judges with debiasing, panels, verbal steering, and a hybrid in which the AI answers and people decide the cases it is unsure about, under a risk-control rule. Psychometric audits, swap and transitivity tests, the alternative annotator test and prediction-powered inference show whether an AI judge may replace people.\par\vspace{6pt}
+      Everything is implemented in {\plexmono easyiec}, the open-source Python successor of the EASY-IEC MATLAB toolbox, with 25 problems from process control, fermentation, image processing, generative art, design, music and text. Each figure of the book is produced by an example script of the package; the same scripts run as Jupyter notebooks.};
+    \node[anchor=south west, inner sep=0, text=fclight, align=left, font=\fcmedium\fontsize{10}{14}\selectfont] at (2.9,2.0)
+      {{\plexmono pip install easyiec}\\github.com/ComplexSystemsIntelligence/easyiec};
+    \node[anchor=south east, inner sep=0] at (18.1,1.9) {\fclogoinv[0.5]};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

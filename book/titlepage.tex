@@ -1,0 +1,39 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}\hyphenpenalty=10000 Interactive\\Evolutionary\\Computation in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}Human, simulated and AI evaluators\\[3pt]The {\usefont{T1}{IBMPlexMono-TLF}{m}{n}easyiec} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Interactive Evolutionary Computation in Python. Human, Simulated and AI Evaluators. The \texttt{easyiec} toolbox}\\
+J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{easyiec} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/easyiec}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/easyiec}\\
+Installation: \texttt{pip install easyiec}
+
+\bigskip
+\noindent The package is the successor of the EASY-IEC MATLAB toolbox of Mad\'ar, Abonyi and Szeifert (Computers \& Chemical Engineering 29(7): 1591--1597, 2005) and of the interactive particle swarm toolbox of the same authors (ISDA 2005), developed at the Department of Process Engineering of the University of Veszpr\'em, today the University of Pannonia. The research summarized in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package or by its benchmark script. The cover shows eleven galleries of fractal flames bred with \texttt{easyiec} by a simulated viewer who prefers bright, colourful and intricate images; the framed images are the ones the viewer chose.
+\par}

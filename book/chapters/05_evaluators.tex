@@ -1,0 +1,108 @@
+\chapter{Evaluators}\label{ch:eval}
+\begin{roadmap}
+The evaluator is the fitness function of IEC, and this chapter treats it as a component in its own right. It describes the simulated users that make benchmarks with a known ground truth possible, the AI judges that put language and vision--language models in the loop, panels of several evaluators, verbal steering that turns comments into search directions, the hybrid evaluator that escalates uncertain queries to a person under a risk-control rule, and the interfaces for people. Whether an evaluator can be trusted is the subject of \cref{ch:valid}.
+\end{roadmap}
+
+\section{One interface}\label{sec:eval:interface}
+
+An evaluator has one method, \code{evaluate(query)}, which returns an answer. Everything else is optional: an evaluator may expose a \code{true\_utility} (simulated users), mark itself as \code{human} so that its answers count as human effort, attach to a session to see its log, or raise \code{NeedsHuman} to hand the query to a person waiting at a notebook gallery. Because people, simulated users, metrics, AI judges, panels and hybrids share this interface, an experiment can be prototyped with a simulated user, validated against an AI judge and run with people without changing anything else. Small adapters complete the set: \code{MetricEvaluator} answers from a computable score (a computational-aesthetics measure or a KPI), \code{CallbackEvaluator} wraps any function, \code{RecordingEvaluator} and \code{ReplayEvaluator} store and replay answers.
+
+\section{Simulated users}\label{sec:eval:simulated}
+
+A simulated user (\code{SimulatedUser}) holds a hidden target and answers every protocol by perceiving noisy utilities. The target is a genome (the user wants a phenotype similar to it, \cref{eq:found:utility}), target values of named features, any utility function, or the problem's own utility. At time $t$ the user perceives the candidate in display position $p$ of a gallery of $n$ as
+\begin{equation}
+\tilde u_p=u(\vx_p)+\sigma_t\,\varepsilon_p+\beta\Bigl(1-\frac{p}{n-1}\Bigr),\qquad \sigma_t=\sigma\Bigl(1+\phi\,\frac{t}{T_\phi}\Bigr),
+\label{eq:eval:simulated}
+\end{equation}
+where $\varepsilon_p$ is standard normal (Thurstone) or a standardized Gumbel variable (Bradley--Terry--Luce), $\beta$ is a position bias favouring the first candidates, and $\phi$ a fatigue that increases the noise with the number of queries answered. With probability $\lambda$ the user lapses and answers at random; with limited attention only the first $k$ positions are perceived with the nominal noise, the others with three times as much. The perceived utilities are then turned into an answer: the top third for a free selection, the order for a ranking, a possibly compressed rating, the larger perceived utility for a duel, with a tie below a threshold. The model can also drift (its target performs a random walk), satisfice (stop when good enough), edit the chosen candidate towards its target (Lamarckian edits), and comment on what should change, using the problem's semantic axes (\cref{sec:eval:steering}).
+
+The ground truth is what makes simulated users indispensable. With a known $u$, every shown candidate has a true utility, every session an anytime curve, and every algorithm, protocol or evaluator a measurable effect (\cref{ch:bench}). The price is realism: a simulated user is a hypothesis about people, and conclusions that depend on its details should be checked with people or, as in \cref{ch:claude}, with an AI judge whose behaviour is itself measured. \Cref{fig:eval:simulated} shows how the noise level shapes the choice probabilities.
+
+\exfig[0.66\textwidth]{03_evaluators/plot_01_simulated_users_1}[Choice probabilities of the simulated user.]{Probability that a simulated user prefers A to B against the true utility difference, estimated from 400 random pairs for four noise levels $\sigma$ (Thurstonian model).}{eval:simulated}
+
+\section{AI judges}\label{sec:eval:llm}
+
+\code{LLMJudge} turns a query into a request for a language or vision--language model and the model's reply into an answer.
+
+\paragraph{The request.} A system prompt casts the model as a careful evaluator whose choices decide which candidates reproduce and asks it to ignore display order and label names. The user turn contains the candidates --- a labelled grid image, one image per candidate, image pairs side by side for duels, or text descriptions from \code{Problem.describe} --- followed by the goal, optional criteria and persona, and the task of the protocol, which asks for a short rationale before the verdict and for a strict JSON answer \cite{zheng:2023:judge}. Where the provider supports it, a JSON schema enforces the format; otherwise the reply is parsed leniently and the request repeated if it fails.
+
+\paragraph{Debiasing by several views.} Language-model judges prefer certain positions \cite{zheng:2023:judge,shi:2024:position}. The judge can ask each query in several \emph{views}: the original order and its reversal (\code{debias="reverse"}), or random permutations, and aggregate the answers --- majority votes for selections, Borda counts for rankings, mean ratings, mean duel outcomes with a tie when the views disagree. The disagreement between the views is reported as the answer's \emph{uncertainty}: one minus the mean Jaccard overlap of selections, $(1-\tau)/2$ for rankings, the share of duels decided differently. \Cref{fig:eval:debias} shows what reversal buys: it cannot make a judge see better, but it removes the systematic preference for the first option and turns order-dependent verdicts into ties with high uncertainty --- exactly the cases a hybrid evaluator should pass to a person.
+
+\pysnippet{examples/03_evaluators/plot_02_llm_judge.py}{judge}
+
+\exfig[0.8\textwidth]{03_evaluators/plot_02_llm_judge_2}[What order reversal does for a position-biased judge.]{A mock judge whose first-shown option receives a bonus of 0.1 on the utility scale, asked about 80 pairs once or in both orders: the share of decided duels won by the first option, the accuracy among decided duels, and the share of duels flagged as ties. Dashed: the true share of pairs in which the first option is better.}{eval:debias}
+
+\paragraph{Critique and steering.} With \code{critique=True} the judge also suggests how the best candidate could be improved (\enquote{brighter, fewer branches}); with \code{auto\_steer=True} the suggestion is passed to verbal steering, so the AI not only selects but also points the search in a direction.
+
+\paragraph{Clients, costs and caching.} Clients for Claude (Anthropic Messages API), OpenAI-compatible servers, Gemini and local Ollama models send images as base64 PNG and report tokens, latency and an estimated cost. A \code{CachedClient} stores every reply on disk under a fingerprint of the request, so that a notebook can be rerun at no cost and with identical results. The offline \code{MockJudgeClient} reads the candidates from the request, scores them with a known function, adds controllable noise, position bias and malformed replies, and answers in the requested format; all examples of the book use it, which makes the judge's behaviour reproducible and its errors measurable.
+
+\section{Panels}\label{sec:eval:panel}
+
+A \code{Panel} asks several evaluators and merges their answers with the rules of \cref{sec:pref:aggregation}; its uncertainty is the members' disagreement, one minus Kendall's coefficient of concordance $W$ \cite{kendall:1939:w} for rankings and one minus the mean Jaccard overlap for selections. A \code{PersonaPanel} builds the members from one language model with different personas (a colour-blind reader, a print designer, a novice), a cheap way to probe whether a design works for different audiences. Panels of simulated users with related tastes (\code{make\_crowd}) emulate a group: as the spread of the members' targets grows, $W$ falls (\cref{fig:eval:panel}), and a GA steered by the panel produces designs the whole group likes slightly better than a GA steered by one member alone.
+
+\exfig[0.66\textwidth]{03_evaluators/plot_03_panels_3}[A panel against a single member.]{Best mean utility over a seven-member group of simulated users for an interactive GA steered by the panel (Borda) and by one member alone; colour palettes, six crowds.}{eval:panel}
+
+\section{Verbal steering}\label{sec:eval:steering}
+
+People comment while they choose: \enquote{much brighter, but slightly less contrast}. \code{VerbalSteering} turns such comments into a direction in the unit cube that the session passes to the strategy. Each problem names semantic axes --- \code{"brighter"}, \code{"more contrast"}, \code{"warmer"}, \code{"lift the shadows"} --- as directions in its search space. Comments are split into clauses, the axes are found in each clause (for an axis \enquote{more X} also the bare \enquote{X}), and the hedges in front of them scale the step in the spirit of Zadeh's interpretation of linguistic hedges as operators on fuzzy sets \cite{zadeh:1972:hedges}: \emph{very} and \emph{much} concentrate (factor 2), \emph{slightly} and \emph{a bit} dilate (0.4 and 0.5), \emph{less} and \emph{not} negate; hedges multiply, so \enquote{slightly less contrast} gives $-0.4$. Hungarian hedges are included. When no axis matches, or always if preferred, a language model reads the comment together with the parameter names, units, ranges and current values and returns a signed change per parameter. With small galleries of four photographs, where each selection carries little information, the comments of a simulated user sped up photo enhancement noticeably (\cref{fig:eval:steering}).
+
+\pysnippet{examples/03_evaluators/plot_05_verbal_steering.py}{hedges}
+
+\exfig[0.66\textwidth]{03_evaluators/plot_05_verbal_steering_1}[Photo enhancement with and without verbal steering.]{Best ground-truth utility of photo enhancement with galleries of four, when the simulated user's comments are turned into steering directions and when they are ignored; eight seeds.}{eval:steering}
+
+\section{Hybrid evaluation with risk control}\label{sec:eval:hybrid}
+
+An AI judge is cheap and tireless but sometimes wrong; a person is reliable but tires. The \code{EscalationEvaluator} lets the AI answer every query and passes it to the person when the AI's uncertainty $u$ exceeds a threshold $\tau$. Three policies set $\tau$.
+
+\begin{itemize}
+\item \emph{Threshold}: $\tau$ is fixed.
+\item \emph{Rate}: a Robbins--Monro rule \cite{robbins:1951:sa} holds a target share $r^\ast$ of human answers, $\tau\leftarrow\operatorname{clip}\bigl(\tau+\eta(\mathbb 1[\text{escalated}]-r^\ast)\bigr)$.
+\item \emph{Risk}: $\tau$ is the largest uncertainty level for which an upper confidence bound on the disagreement between AI and person, among queries the AI would answer alone, stays below a tolerance $\varepsilon$.
+\end{itemize}
+
+\noindent The risk policy needs labels: pairs of an AI answer and a person's answer to the same query, with the AI's uncertainty $u_j$ and their protocol-aware disagreement $d_j\in[0,1]$ (the share of duels decided differently, one minus the Jaccard overlap of selections, and so on). Escalated queries provide such labels automatically; to avoid a biased picture of the confident queries, a random fraction $a$ of them is audited as well, and each label carries the inverse-probability weight $w_j=1/a$ for audits and $w_j=1$ for escalations. For a candidate threshold $t$ the weighted disagreement of the labels with $u_j\le t$ and its Hoeffding bound \cite{hoeffding:1963:bounds} are
+\begin{equation}
+\begin{gathered}
+\hat R(t)=\frac{\sum_{u_j\le t}w_jk_jd_j}{\sum_{u_j\le t}w_jk_j},\qquad
+\mathrm{UCB}(t)=\hat R(t)+\sqrt{\frac{\ln(1/\delta)}{2\,n_{\mathrm{eff}}(t)}},\\
+n_{\mathrm{eff}}(t)=\frac{\bigl(\sum_{u_j\le t}w_jk_j\bigr)^2}{\sum_{u_j\le t}w_j^2k_j},
+\end{gathered}
+\label{eq:eval:risk}
+\end{equation}
+with Kish's effective sample size \cite{kish:1965:sampling}, and $\tau=\max\{t:\mathrm{UCB}(t)\le\varepsilon\}$; when no threshold satisfies the bound, every query goes to the person, including those on which the AI's views agree completely. Here $k_j=1$ counts queries (the conservative choice) or $k_j$ is the number of elementary decisions of the query --- the eight duels of a pairwise query --- when these are close to independent (\code{granularity="decision"}).
+
+Two lessons from building this rule are worth stating. First, a bound on a few dozen labels is loose: certifying a 25\,\% disagreement with $\delta=0.1$ and Hoeffding's inequality needs on the order of a hundred labels at the query level, so a risk-controlled session that starts from nothing escalates almost everything for a long time. The package therefore accepts \emph{calibration} labels from an earlier session or a judge-substitution study, as split conformal methods start from a calibration set \cite{angelopoulos:2024:crc}. Second, the tolerance must be set relative to the natural disagreement between careful evaluators: when two candidates are nearly equal, any two evaluators --- two people included --- decide their duel differently half of the time, and no AI can do better. The guarantee assumes exchangeable queries, while interactive search is non-stationary; the bound is an operational safeguard, monitored online, not a theorem.
+
+\begin{algobox}{Calibrated risk-controlled escalation}{eval:risk}
+\begin{algorithm}[H]
+\KwIn{AI evaluator, person, tolerance $\varepsilon$, confidence $\delta$, audit rate $a$, calibration labels $L$}
+$\tau\leftarrow\max\{t:\mathrm{UCB}_L(t)\le\varepsilon\}$ (\cref{eq:eval:risk}), or 0 if none\;
+\ForEach{query $\Qs$}{
+  $\Fb_{\mathrm{AI}},u\leftarrow$ AI answer and its uncertainty\;
+  \uIf{$u>\tau$}{ask the person; add label $(u,d(\Fb_{\mathrm{AI}},\Fb_{\mathrm{P}}),w=1)$; return $\Fb_{\mathrm{P}}$\;}
+  \uElseIf{with probability $a$}{ask the person (audit); add label $(u,d,w=1/a)$; return $\Fb_{\mathrm{P}}$\;}
+  \Else{return $\Fb_{\mathrm{AI}}$\;}
+  update $\tau$ from all labels\;
+}
+\end{algorithm}
+\end{algobox}
+
+\noindent \Cref{fig:eval:escalation} compares the three policies for three mock AI judges of different quality on segmentation tuning with duels. A fixed threshold escalates according to the AI's uncertainty, whatever its real reliability; the rate rule holds its share regardless of quality and lets the weakest AI's errors through. The calibrated risk rule asks the person rarely when the AI is good (13\,\% of the queries) and almost always when it is not (93\,\%), and keeps the disagreement of the AI-only answers well below the tolerance of 0.3 in all three cases.
+
+\pysnippet{examples/03_evaluators/plot_04_escalation.py}{escalation}
+
+\exfig[\textwidth]{03_evaluators/plot_04_escalation_1}[Three escalation policies and three AI judges.]{Hybrid evaluation of segmentation tuning with eight duels per query. Left: share of queries answered by the person; right: disagreement of the AI-only answers with an independent careful answer (dashed: the tolerance $\varepsilon=0.3$ of the risk policy). AI noise 0.05, 0.1 and 0.2 on the utility scale.}{eval:escalation}
+
+\section{People}\label{sec:eval:people}
+
+\code{JupyterGallery} runs in Jupyter, JupyterLab, VS Code and Colab: images in a grid with buttons, one click for a parent, two for a kept candidate, a ranking or rating mode, a gene editor for direct manipulation, a comment box for verbal steering, and an \emph{Ask AI} button that pre-selects the answer of an assistant judge. With a hybrid evaluator the gallery advances by itself while the AI is confident and stops with the AI's suggestion pre-selected when it is not; technically, the person is represented by a \code{HumanProxy} that raises \code{NeedsHuman}, and the gallery completes the query when the person clicks \emph{Next}. \code{MatplotlibGallery} is the desktop counterpart in the style of the MATLAB toolbox, with draggable knots for editable problems, and \code{ConsoleEvaluator} works in a terminal.
+
+\begin{summarybox}{Evaluators}
+\begin{itemize}
+\item Every evaluator answers queries through one interface; experiments move unchanged from simulated users to AI judges to people.
+\item Simulated users perceive noisy utilities with fatigue, lapses, position bias, limited attention and drift, and provide the ground truth of benchmarks.
+\item AI judges ask several views, aggregate them and report the views' disagreement as uncertainty; clients cache, count tokens and estimate costs.
+\item Panels merge members and report their disagreement; verbal steering turns hedged comments into search directions.
+\item The hybrid evaluator escalates uncertain queries; the calibrated risk policy adapts the human share to the AI's measured reliability.
+\end{itemize}
+\end{summarybox}

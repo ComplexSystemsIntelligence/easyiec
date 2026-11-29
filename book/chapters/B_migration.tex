@@ -1,0 +1,31 @@
+\chapter{From the MATLAB toolbox to easyiec}\label{app:migration}
+EASY-IEC users wrote a \emph{user function} that draws one individual into a column of subplots, created a population with \code{popu\_init} and started the interactive loop with \code{ies\_main}; parents were marked by one click, offspring to keep by two, and the \emph{Exit} button ended the session \cite{madar:2005:iec}. \code{easyiec.compat} keeps this workflow, so that old examples port line by line; the gallery script \code{plot\_05\_matlab\_workflow.py} shows a complete example.
+
+\section*{The workflow}
+\addcontentsline{toc}{section}{The workflow}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}@{}}
+\toprule EASY-IEC (MATLAB) & \code{easyiec} \\ \midrule\endhead
+\code{popu = popu\_init(LB, UB, nind, initchrom)} & \code{popu = easyiec.compat.popu\_init(LB, UB, nind, init\_chrom)} \\
+\code{function userfun(chrom, axhandles)} & \code{def userfun(chrom, axes): ...} with a list of Matplotlib axes \\
+\code{popu = ies\_main(popu, subfigrows, 'userfun')} & \code{popu = easyiec.compat.ies\_main(popu, subfigrows, userfun)} \\
+click once / twice on a subplot & the same in \code{MatplotlibGallery} (parent / kept) \\
+\emph{Exit} button & \emph{Stop} button, or a budget (\code{generations=...}) \\
+the \code{popu} structure (\code{chrom}, \code{devi}, \code{LB}, \code{UB}, \code{nvar}, \code{nind}) & the same keys of a dictionary \\
+dragging the knots of a profile & \code{edit\_handles}/\code{apply\_edit} of editable problems; draggable in \code{MatplotlibGallery}, gene editor in \code{JupyterGallery} \\
+IPSO toolbox & \code{InteractivePSO} \\
+\bottomrule\end{longtable}
+
+\section*{Beyond the workflow}
+\addcontentsline{toc}{section}{Beyond the workflow}
+The same loop runs unattended with any evaluator, for example a metric or a simulated user, \code{ies\_main(popu, 1, userfun, evaluator=..., generations=20)}. New code is better written with \code{Session} and \code{EasyIEC}, which add logging, budgets, all protocols, AI judges, hybrid evaluation and every visualization and validation tool of the package:
+
+\begin{lstlisting}
+import easyiec as ei
+from easyiec.compat import UserFunctionProblem
+from easyiec.strategies import EasyIEC
+
+problem = UserFunctionProblem(LB, UB, userfun)          # the old user function as a problem
+session = ei.Session(problem, EasyIEC(pop_size=9), ei.ui.MatplotlibGallery(problem))
+result = session.run(20)
+ei.viz.session_report(result, "report.html")
+\end{lstlisting}

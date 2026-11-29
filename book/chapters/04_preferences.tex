@@ -1,0 +1,58 @@
+\chapter{Learning preferences}\label{ch:pref}
+\begin{roadmap}
+Evolutionary strategies forget most of what the evaluator said: only the latest choices shape the next gallery. This chapter shows how the answers can be accumulated in a statistical model of the evaluator's utility, and what such a model buys: preferential Bayesian optimization, sequential line search and gallery, which ask the most informative questions; surrogates that spare the evaluator from obviously poor candidates; and rank aggregation for panels. The models are the Bradley--Terry family and Gaussian-process preference learning.
+\end{roadmap}
+
+\section{From comparisons to a utility}\label{sec:pref:models}
+
+All answers reduce to weighted pairwise preferences $\Pairs=\{(a,b,w)\}$ (\cref{sec:found:protocols}). A preference model postulates a latent utility $f$ and a link between utility differences and choice probabilities. Thurstone's law of comparative judgement \cite{thurstone:1927:law} assumes Gaussian perceptual noise, which gives the probit link; the Bradley--Terry--Luce model \cite{bradley:1952:bt,luce:1959:choice} assumes Gumbel noise, which gives the logistic link:
+\begin{equation}
+\Prob_{\mathrm{T}}(a\pref b)=\Phi\Bigl(\frac{f(\vx_a)-f(\vx_b)}{\sqrt2\,\sigma}\Bigr),\qquad \Prob_{\mathrm{BTL}}(a\pref b)=\frac{1}{1+e^{-(f(\vx_a)-f(\vx_b))}}.
+\label{eq:pref:links}
+\end{equation}
+The package fits three models with a common interface, \code{fit(X, pairs)} and \code{predict(X)}, which returns the posterior mean and standard deviation of the utility.
+
+\begin{itemize}
+\item \code{LinearBT}: $f(\vx)=\mathbf w\T\vx$, logistic regression on feature differences with a Gaussian prior; the Laplace approximation gives a predictive variance. Fast and robust, but it cannot represent a peak.
+\item \code{KernelBT}: the same model on $D=200$ random Fourier features $\varphi(\vx)=\sqrt{2/D}\cos(\mathbf\Omega\vx+\mathbf b)$, which approximate an RBF kernel \cite{rahimi:2007:rff}; nonlinear at the cost of a linear model.
+\item \code{GPPreference}: Gaussian-process preference learning \cite{chu:2005:gppref}. The utilities of the compared items have a GP prior with an RBF kernel, the likelihood is the probit of \cref{eq:pref:links}, and the posterior is approximated by Laplace's method: Newton iterations find the MAP utilities $\hat{\mathbf f}$, and the predictive distribution at new points is Gaussian with mean $\mathbf k_\ast\T\mK^{-1}\hat{\mathbf f}$ and variance $k_{\ast\ast}-\mathbf k_\ast\T(\mK+\mW^{-1})^{-1}\mathbf k_\ast$, where $\mW$ is the negative Hessian of the log-likelihood \cite{rasmussen:2006:gp}. The length-scale is chosen from a small grid by the Laplace approximation of the evidence; warm starts from the previous solution keep refitting cheap during a session.
+\end{itemize}
+
+\noindent \Cref{fig:pref:models} compares the three models on a multimodal landscape after 120 comparisons by a simulated user: the linear model sees only a tilt; the kernel model and the GP recover the peaks. The learning curves of the gallery example show that the GP is the most data-efficient below a hundred comparisons, which is the regime of interactive search.
+
+\pysnippet{examples/03_evaluators/plot_06_preference_models.py}{models}
+
+\exfig[\textwidth]{03_evaluators/plot_06_preference_models_1}[Three preference models fitted to the same comparisons.]{Utilities learned from 120 noisy comparisons of 60 items (white dots) by a simulated user, compared with the hidden utility (left); $\rho$ is the Spearman correlation with the hidden utility on the grid.}{pref:models}
+
+\section{Preferential Bayesian optimization}\label{sec:pref:pbo}
+
+Bayesian optimization chooses each evaluation where a statistical model promises the most; preferential Bayesian optimization does so with duels \cite{brochu:2007:pref,gonzalez:2017:pbo}. \code{PreferentialBO} keeps the incumbent --- the compared item with the highest posterior mean --- and duels it against a challenger chosen by an acquisition function over random candidates and perturbations of the incumbent. Three acquisitions are offered: expected improvement over the incumbent's mean, an upper confidence bound, and, by default, an approximate Thompson sample that draws one independent sample of the posterior marginal at each candidate \cite{russo:2018:thompson}. In our experiments the latter explored better and was cheaper than expected improvement, whose optimization on a fitted preference GP tends to stay close to the incumbent. Batches of duels are possible; each question remains as simple as possible for the evaluator.
+
+\section{Sequential line search and gallery}\label{sec:pref:sls}
+
+A duel carries at most $\log_2 3$ bits. Koyama and co-workers asked richer questions of the same model. In \emph{sequential line search} \cite{koyama:2017:sls} the evaluator moves a slider along the line between the incumbent and the acquisition maximizer and points at the best position; the answer says that the chosen point is better than all other points on the line. In the \emph{sequential gallery} \cite{koyama:2020:gallery} the evaluator picks the best cell of a $3\times3$ grid spanned by two directions through the incumbent; the next plane is built from the winner and a new acquisition maximizer. \code{SequentialLineSearch} and \code{SequentialGallery} implement both on the GP model. \Cref{fig:pref:bo} shows the learned utilities of the three strategies after 15 questions on a two-dimensional landscape; in this run the gallery came close to the optimum after three questions and the duels after eleven, while the slider learned a good local model but explored least.
+
+\pysnippet{examples/02_algorithms/plot_03_bayesian.py}{pbo}
+
+\exfig[0.86\textwidth]{02_algorithms/plot_03_bayesian_1}[Learned utilities of PBO, line search and gallery.]{The hidden utility of a simulated user (top left) and the GP posterior means of preferential BO, sequential line search and sequential gallery after 15 questions each; white: shown points, circles: chosen points.}{pref:bo}
+
+\section{Surrogates against fatigue}\label{sec:pref:surrogate}
+
+A preference model can also stand between the strategy and the evaluator. Llorà et al.\ \cite{llora:2005:fatigue} trained a model on the user's partial orderings and let the GA run on a \emph{synthetic fitness} between interactions; Loshchilov, Schoenauer and Sebag argued that comparison-based optimizers need comparison-based surrogates \cite{loshchilov:2010:surrogate}; pre-selection of offspring by a metamodel is a standard device of evolution strategies \cite{emmerich:2002:metamodel}. \code{SurrogateAssisted} wraps any strategy in one of two modes. In \emph{screening} mode the inner strategy's population is a pool; the model, refitted after every answer, ranks the pool by an upper confidence bound, the evaluator sees only the top candidates, and the unshown ones receive synthetic answers from the model. In \emph{pre-selection} mode the inner strategy keeps its gallery size, but every new offspring competes with three mutants of itself and only the best-predicted one is shown. Pairwise strategies get a third service: duels whose outcome the model predicts with more than 90\,\% confidence are decided without asking.
+
+How much a surrogate helps depends on the landscape. On a multimodal landscape both modes found the global peak more often than the plain GA at the same number of images (\cref{fig:pref:surrogate}); on a unimodal sphere a well-tuned GA already produces good offspring, and a model fitted to a few dozen comparisons adds little. \Cref{ch:bench} quantifies this on three landscapes.
+
+\exfig[0.66\textwidth]{02_algorithms/plot_06_surrogate_1}[A GA with and without a surrogate.]{Best ground-truth utility of an interactive GA, the same GA with surrogate screening (6 of 27 offspring shown) and with pre-selection (best of four), on an eight-dimensional multimodal landscape with a tiring simulated user; twelve seeds.}{pref:surrogate}
+
+\section{Merging rankings}\label{sec:pref:aggregation}
+
+Panels of evaluators (\cref{sec:eval:panel}) need a consensus. The package implements the classical rules of social choice \cite{brandt:2016:socialchoice}: Borda counts, Copeland scores (pairwise wins minus losses), the Kemeny ranking that minimizes the total number of pairwise disagreements (exact for up to eight items, otherwise a local search from the Borda order), Bradley--Terry scores fitted by Hunter's minorization--maximization algorithm \cite{hunter:2004:mm}, and Elo ratings \cite{elo:1978:rating}. Intransitivity is measured by Kendall and Babington Smith's count of cyclic triads and their coefficient of consistency $\zeta$, which equals 1 for a transitive set of comparisons \cite{kendall:1940:triads}; the same statistic diagnoses inconsistent AI judges in \cref{sec:valid:judges}.
+
+\begin{summarybox}{Learning preferences}
+\begin{itemize}
+\item Thurstone and Bradley--Terry links turn utility differences into choice probabilities; linear, random-feature and GP models learn the utility from comparisons.
+\item Preferential BO asks the most informative duel; sequential line search and gallery ask richer questions of the same GP and need fewer of them.
+\item Surrogates screen or pre-select offspring and decide confident duels; their benefit depends on the landscape and is measured, not assumed.
+\item Borda, Copeland, Kemeny, Bradley--Terry and Elo merge rankings; cyclic triads reveal intransitive evaluators.
+\end{itemize}
+\end{summarybox}
