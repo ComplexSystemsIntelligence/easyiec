@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_06_visual:
+
+Visual, creative and design applications
+----------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fractals are the classical playground of interactive evolution (Sims, 1991; Ventrella&#x27;s and Draves&#x27; electric sheep): small genomes, endless variety, and a quality — beauty — that only a viewer can judge. easyiec has four families: Julia sets of z\mapsto z^2+c with smooth colouring, Clifford and de Jong attractors, iterated function systems (Barnsley, 1988) and fractal flames with nonlinear variations (Draves and Reckase, 2003).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_01_fractals_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_01_fractals`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fractals: Julia sets, strange attractors, IFS and flames</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compositional pattern-producing networks (Stanley, 2007) paint by evaluating a small network at every pixel and gave rise to Picbreeder (Secretan et al., 2011). Harmonographs draw the trace of damped pendulums; the superformula of Gielis (2003) generalizes the superellipse to natural shapes; elementary and totalistic cellular automata (Wolfram, 1983) grow textures from local rules.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_02_generative_art_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_02_generative_art`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative art: CPPNs, harmonographs, superformula and cellular automata</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Richard Dawkins&#x27; biomorphs (1986) — recursive trees whose genes set branch lengths and angles — started interactive evolution; the user acts as the selective environment. Lindenmayer systems (Prusinkiewicz and Lindenmayer, 1990) rewrite strings into plant architectures; here the genes set the branching angle, the rewriting rules and the colours.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_03_artificial_life_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_03_artificial_life`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Artificial life: biomorphs and L-system plants</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Interactive evolution has served graphic design since the 1990s (Takagi, 2001). The design problems here mix judged qualities with computable constraints: a colour palette must keep text legible (WCAG contrast ratio of at least 4.5 : 1); a chart style should be clean and readable; Chernoff faces (Chernoff, 1973) map ten numbers to facial features that people read instantly; a network drawing should show the structure of Zachary&#x27;s karate club without clutter.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_04_design_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_04_design`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Design: palettes, chart styles, faces and network drawings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Image enhancement was one of the earliest IEC applications in image processing (Takagi, 2001; Poli and Cagnoni, 1997). Eleven genes — exposure, contrast, saturation, white balance, gamma, highlights, shadows, vignette, sharpening and hue — process a photograph. The simulated user&#x27;s ideal grade is hidden; it compares the image features of each candidate with those of its ideal.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_05_photo_enhancement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_05_photo_enhancement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Photo enhancement: grading an image by eye</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The evaluator of a melody listens; the evaluator of a slogan reads. Melody evolves 16-step melodies in a chosen scale (GenJam of Biles, 1994, evolved jazz solos interactively); a gallery shows them as piano rolls and wav_bytes renders them as sound for a notebook player. TextDesign evolves slogans from templates or, with a language model connected, lets the model propose variations of the chosen ones — an LLM acting as the variation operator while the person (or another model) judges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_06_music_and_text_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_06_music_and_text`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond images: melodies and slogans</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_visual/plot_01_fractals
+   /auto_examples/06_visual/plot_02_generative_art
+   /auto_examples/06_visual/plot_03_artificial_life
+   /auto_examples/06_visual/plot_04_design
+   /auto_examples/06_visual/plot_05_photo_enhancement
+   /auto_examples/06_visual/plot_06_music_and_text
+

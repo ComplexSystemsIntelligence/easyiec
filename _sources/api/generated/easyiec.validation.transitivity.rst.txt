@@ -1,0 +1,12 @@
+﻿easyiec.validation.transitivity
+===============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: transitivity
+
+.. include:: easyiec.validation.transitivity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

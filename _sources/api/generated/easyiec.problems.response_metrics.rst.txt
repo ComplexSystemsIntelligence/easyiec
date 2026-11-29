@@ -1,0 +1,12 @@
+﻿easyiec.problems.response\_metrics
+==================================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: response_metrics
+
+.. include:: easyiec.problems.response_metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

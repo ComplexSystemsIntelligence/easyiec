@@ -1,0 +1,12 @@
+﻿easyiec.viz.lineage
+===================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: lineage
+
+.. include:: easyiec.viz.lineage.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

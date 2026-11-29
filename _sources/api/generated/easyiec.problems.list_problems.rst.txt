@@ -1,0 +1,12 @@
+﻿easyiec.problems.list\_problems
+===============================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: list_problems
+
+.. include:: easyiec.problems.list_problems.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

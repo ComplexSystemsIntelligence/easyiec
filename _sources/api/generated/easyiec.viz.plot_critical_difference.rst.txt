@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_critical\_difference
+======================================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_critical_difference
+
+.. include:: easyiec.viz.plot_critical_difference.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

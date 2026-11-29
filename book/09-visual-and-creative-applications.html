@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>9 Visual and creative applications · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/09-visual-and-creative-applications.html" />
+<meta property="og:title" content="9 Visual and creative applications · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/09-visual-and-creative-applications.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li class='current'><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesvisualplotphotoenhancementpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="visual-and-creative-applications"><span class="titlemark">Chapter 9</span><br/> <a id="x11-780009"></a>Visual and creative applications</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Art and design are where interactive evolution began, and where judgement is
+the whole point. This chapter presents the visual and creative problems of the
+package — fractals, generative art, artificial life, graphic and information design,
+photo grading, music and text — with the representations that make them
+evolvable and the features that let simulated viewers and AI judges evaluate
+them. Each section ends with a short session.
+</p>
+</div>
+<h3 class="sectionHead" id="representations-for-judged-images"><span class="titlemark">9.1   </span> <a id="x11-790009.1"></a>Representations for judged images</h3>
+<!-- l. 8 --><p class="noindent">A problem for interactive evolution needs a genome whose small changes
+produce visible, coherent changes of the phenotype, and a phenotype
+that is worth looking at for most genomes. The creative problems of
+the package follow a few design rules learned from the literature and
+from building them. Genes act on perceptually meaningful quantities —
+hue, zoom, symmetry, branching angle — rather than on raw pixels;
+integer frequencies with a small detuning keep harmonograph curves
+closed instead of producing scribbles; drawings are fitted into the frame
+so that a mutation does not push the figure out of sight; and colour
+is separated from shape, so that a viewer can fix one and explore the
+other. Every problem renders into an RGB image of any size, which is
+what galleries, animations, image features and vision–language models
+need.
+   
+</p>
+<h3 class="sectionHead" id="fractals"><span class="titlemark">9.2   </span> <a id="x11-800009.2"></a>Fractals</h3>
+<!-- l. 12 --><p class="noindent">Four fractal families are included (fig. <a href="#random-fractals-of-four-families">9.1</a>). <span class="ec-lmtt-10x-x-109">JuliaSet </span>renders the filled Julia set
+of <!-- l. 12 --><math display="inline"><mrow>z↦<msup><mrow>z</mrow><mrow>2</mrow></msup> + c</mrow></math>
+with smooth (fractional escape-time) colouring; the constant
+                                                                     
+
+                                                                     
+<!-- l. 12 --><math display="inline">c</math>
+is parametrized in polar form around the boundary of the Mandelbrot
+set, where the interesting sets live, and presets reproduce the dendrite,
+the rabbit and a spiral. <span class="ec-lmtt-10x-x-109">StrangeAttractor </span>iterates the Clifford and de
+Jong maps and renders the orbit density with a logarithmic tone map.
+<span class="ec-lmtt-10x-x-109">IFSFractal </span>evolves iterated function systems of four affine maps [<a id="x11-80001"></a><a id="page.169"></a><a href="#X0-barnsley_1988_fractals">72</a>], with
+Barnsley’s fern as a preset, and <span class="ec-lmtt-10x-x-109">FractalFlame </span>adds nonlinear variations and
+colour coordinates in the manner of Draves’ flame algorithm [<a id="x11-80002"></a><a href="#X0-draves_2003_flame">73</a>], the
+algorithm behind the evolved screen-saver <span class="ec-lmri-10x-x-109">Electric Sheep</span>. A simulated
+viewer whose taste is given as target values of image features — bright,
+colourful, fairly complex — breeds attractors towards that mood within a
+dozen galleries; the cover of this book shows such a session with fractal
+flames.
+</p>
+<figure class="figure">
+<!-- l. 14 --><p class="noindent" id="random-fractals-of-four-families"><img alt="Figure 9.1" class="exfig" src="figures/06_visual/plot_01_fractals_1.png"/> <a id="x11-80003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1.  </span></span><span class="content"><span class="ec-lmr-10">Random  genomes  of  the  four  fractal  families:  Julia  sets,  strange
+attractors, iterated function systems and fractal flames.</span> </span></figcaption><!-- tex4ht:label?: x11-80003r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/06_visual/plot_01_fractals.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visual/plot_01_fractals.html" target="_blank" rel="noopener">Example <code>plot_01_fractals.py</code> in the gallery</a></p></figure>
+<!-- l. 16 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x11-80004r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">user</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.SimulatedUser(problem, target={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">brightness</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.45,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">colorfulness</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.6,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">complexity</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.7}, noise=0.03,</span> 
+</span><span class="label"><a id="x11-80005r41"></a></span><span style="color:#000000">                        <span class="ec-lmtt-9">seed=1)</span> 
+</span><span class="label"><a id="x11-80006r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.run(problem, InteractiveGA(pop_size=9), user, generations=12, seed=1)</span></span>
+   </pre>
+<h3 class="sectionHead" id="generative-art"><span class="titlemark">9.3   </span> <a id="x11-810009.3"></a>Generative art</h3>
+<!-- l. 20 --><p class="noindent">Compositional pattern-producing networks paint by evaluating a small network
+of periodic, symmetric and saturating functions at every pixel [<a id="x11-81001"></a><a id="page.173"></a><a href="#X0-stanley_2007_cppn">74</a>]; they are the
+representation of Picbreeder [<a id="x11-81002"></a><a href="#X0-secretan_2011_picbreeder">12</a>]. <span class="ec-lmtt-10x-x-109">CPPNArt </span>uses a fixed topology — inputs
+<!-- l. 20 --><math display="inline">x</math>,
+<!-- l. 20 --><math display="inline">y</math>,
+the radius, a bias and an optional angular input for
+<!-- l. 20 --><math display="inline">k</math>-fold
+symmetry, two hidden layers of six nodes with evolvable activation functions
+(sine, Gaussian, tanh, step and others) and an HSV colour output — so the
+genome of 99 real numbers suits every real-coded strategy, whereas Picbreeder
+evolved the topology itself. <span class="ec-lmtt-10x-x-109">Harmonograph </span>draws the trace of two damped
+pendulums per axis with integer frequency ratios and a small detuning;
+<span class="ec-lmtt-10x-x-109">SuperShape </span>draws layered logos with the superformula of Gielis [<a id="x11-81003"></a><a href="#X0-gielis_2003_superformula">75</a>];
+<span class="ec-lmtt-10x-x-109">CellularAutomaton </span>grows textures from elementary and totalistic rules [<a id="x11-81004"></a><a href="#X0-wolfram_1983_ca">76</a>].
+Quality-diversity search suits these problems: an interactive MAP-Elites archive
+over symmetry and colourfulness offers a repertoire instead of a single image
+(fig. <a href="#a-repertoire-of-cppn-images">9.2</a>).
+</p>
+<figure class="figure">
+<!-- l. 22 --><p class="noindent" id="a-repertoire-of-cppn-images"><img alt="Figure 9.2" class="exfig" src="figures/06_visual/plot_02_generative_art_2.png"/> <a id="x11-81005r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">The elites of an interactive MAP-Elites archive of CPPN images after
+20 queries with a simulated viewer, one per niche of symmetry and colourfulness.</span> </span></figcaption><!-- tex4ht:label?: x11-81005r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/06_visual/plot_02_generative_art.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visual/plot_02_generative_art.html" target="_blank" rel="noopener">Example <code>plot_02_generative_art.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="artificial-life"><span class="titlemark">9.4   </span> <a id="x11-820009.4"></a>Artificial life</h3>
+<!-- l. 26 --><p class="noindent">Dawkins’ biomorphs [<a id="x11-82001"></a><a id="page.176"></a><a href="#X0-dawkins_1986_watchmaker">10</a>] are recursive trees whose genes set the branch lengths
+and angles; <span class="ec-lmtt-10x-x-109">Biomorph </span>keeps the bilateral symmetry of the original by starting the
+recursion upwards, and the Watchmaker strategy of section <a href="03-interactive-algorithms.html#the-interactive-genetic-algorithm-and-the-blind-watchmaker">3.2</a> reproduces
+Dawkins’ program. <span class="ec-lmtt-10x-x-109">LSystemPlant </span>rewrites strings into plant architectures [<a id="x11-82002"></a><a href="#X0-prusinkiewicz_1990_plants">77</a>];
+the genes choose one of six classic bracketed grammars and set the left and right
+branching angles, the number of rewriting steps, the shortening of segments, the
+tilt, thickness, leaves and colours, and semantic axes (“bushier”, “more upright”,
+“greener”) allow verbal steering. A simulated gardener who comments on the
+plants (“much more upright”, “thicker”) breeds them in ten galleries
+(fig. <a href="#breeding-lsystem-plants-with-comments">9.3</a>).
+</p>
+<figure class="figure">
+<!-- l. 28 --><p class="noindent" id="breeding-lsystem-plants-with-comments"><img alt="Figure 9.3" class="exfig" src="figures/06_visual/plot_03_artificial_life_1.png"/> <a id="x11-82003r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.3. </span></span><span class="content"><span class="ec-lmr-10">Three galleries of L-system plants bred by an interactive GA with a
+simulated gardener who comments on the chosen plant; framed: chosen plants.</span> </span></figcaption><!-- tex4ht:label?: x11-82003r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/06_visual/plot_03_artificial_life.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visual/plot_03_artificial_life.html" target="_blank" rel="noopener">Example <code>plot_03_artificial_life.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="design"><span class="titlemark">9.5   </span> <a id="x11-830009.5"></a>Design</h3>
+<!-- l. 32 --><p class="noindent">Design problems mix judged qualities with computable constraints (fig. <a href="#random-designs">9.4</a>).
+<span class="ec-lmtt-10x-x-109">ColorPalette </span>evolves five colours — background, header, text and data series,
+accent — and previews them on a dashboard card; its default utility rewards the
+WCAG contrast ratio between text and background (at least 4.5:1) and between
+data series and background, and a spread of hues. <span class="ec-lmtt-10x-x-109">ChartStyle </span>evolves the visual
+encoding of a small chart with fixed data — colours, line widths, grid, fonts and
+chart type. <span class="ec-lmtt-10x-x-109">ChernoffFace </span>maps thirteen numbers to facial features [<a id="x11-83001"></a><a id="page.179"></a><a href="#X0-chernoff_1973_faces">78</a>], a classic
+of statistical graphics whose expressions people read instantly; it is also a
+psychometric stimulus: the curvature of the mouth controls how happy a
+face looks, which the audits of chapter <a href="11-claude-as-an-evaluator-a.html#claude-as-an-evaluator-a-validation-study">11</a> exploit. <span class="ec-lmtt-10x-x-109">GraphLayout </span>draws
+Zachary’s karate club network [<a id="x11-83002"></a><a href="#X0-zachary_1977_karate">79</a>] by blending four base layouts (spring,
+Kamada–Kawai, spectral, circular), separating the two factions and setting sizes
+and colours, with edge crossings, edge-length uniformity and node overlap as
+objectives.
+</p>
+<figure class="figure">
+<!-- l. 34 --><p class="noindent" id="random-designs"><img alt="Figure 9.4" class="exfig" src="figures/06_visual/plot_04_design_1.png"/> <a id="x11-83003r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.4. </span></span><span class="content"><span class="ec-lmr-10">Random genomes of the four design problems: colour palettes on a
+mock-up chart, chart styles, Chernoff faces and drawings of Zachary’s karate club
+network.</span> </span></figcaption><!-- tex4ht:label?: x11-83003r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/06_visual/plot_04_design.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visual/plot_04_design.html" target="_blank" rel="noopener">Example <code>plot_04_design.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="photo-grading"><span class="titlemark">9.6   </span> <a id="x11-840009.6"></a>Photo grading</h3>
+<!-- l. 38 --><p class="noindent">Image enhancement is one of the oldest IEC applications in image processing [<a id="x11-84001"></a><a id="page.182"></a><a href="#X0-takagi_2001_iec">1</a>].
+<span class="ec-lmtt-10x-x-109">ImageEnhancement </span>processes a photograph (by default a cup of coffee from the
+scikit-image collection, or a synthetic scene) with eleven genes: exposure,
+contrast, saturation, colour temperature and tint, gamma, highlights, shadows,
+vignette, sharpening and hue shift. Its semantic axes are the words photographers
+use — brighter, warmer, more contrast, lift the shadows — so verbal
+steering works out of the box (section <a href="05-evaluators.html#verbal-steering">5.5</a>). The sequential gallery of
+Koyama, Sato and Goto [<a id="x11-84002"></a><a href="#X0-koyama_2020_gallery">17</a>], designed for exactly this task, reaches the
+hidden ideal grade of a simulated photographer after ten grid choices
+(fig. <a href="#photo-grading-with-the-sequential-gallery">9.5</a>).
+</p>
+<!-- l. 40 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x11-84003r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ideal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= problem.space.denormalize(problem.ideal)</span> 
+</span><span class="label"><a id="x11-84004r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">user</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.SimulatedUser(problem, target=ideal, noise=0.03, seed=5)</span> 
+</span><span class="label"><a id="x11-84005r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.run(problem, SequentialGallery(grid=3), user, generations=10, seed=5)</span> 
+</span><span class="label"><a id="x11-84006r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"> <span class="ec-lmtt-9">utility {res.best_true:.3f} after {res.summary()[’queries’]} grid choices"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 42 --><p class="noindent" id="photo-grading-with-the-sequential-gallery"><img alt="Figure 9.5" class="exfig" src="figures/06_visual/plot_05_photo_enhancement_2.png"/> <a id="x11-84009r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.5. </span></span><span class="content"><span class="ec-lmr-10">The neutral grade, the hidden ideal of a simulated photographer, and
+the           grade           found           after           ten           choices           from</span>
+<!-- l. 42 --><math display="inline">3 ×3</math>
+<span class="ec-lmr-10">galleries.</span> </span></figcaption><!-- tex4ht:label?: x11-84009r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/06_visual/plot_05_photo_enhancement.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visual/plot_05_photo_enhancement.html" target="_blank" rel="noopener">Example <code>plot_05_photo_enhancement.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="music-and-text"><span class="titlemark">9.7   </span> <a id="x11-850009.7"></a>Music and text</h3>
+<!-- l. 46 --><p class="noindent">The evaluator of a melody listens. <span class="ec-lmtt-10x-x-109">Melody </span>evolves sixteen-step melodies in a
+chosen scale and tempo, shown as piano rolls in galleries and rendered as WAV
+audio for a notebook player; GenJam, which evolved jazz solos interactively, is
+the classic of this genre [<a id="x11-85001"></a><a id="page.185"></a><a href="#X0-biles_1994_genjam">80</a>]. The evaluator of a slogan reads. <span class="ec-lmtt-10x-x-109">TextDesign</span>
+evolves slogans for a topic: without a language model, variation recombines
+template phrases; with one, the model proposes variations of the chosen
+slogans — a language model as the <span class="ec-lmri-10x-x-109">variation operator</span>, as in evolution
+through large models [<a id="x11-85002"></a><a href="#X0-lehman_2023_elm">81</a>] — while a person, a simulated reader or another
+model judges. Text problems are evaluated by text-only judges through
+<span class="ec-lmtt-10x-x-109">Problem.describe</span>.
+</p>
+<div class="box summarybox">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Visual and creative applications</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Creative problems act on perceptual quantities, keep drawings in frame
+     and separate colour from shape, so that small mutations make visible,
+     coherent changes.
+     </li>
+<li class="itemize">Fractals,  CPPNs,  harmonographs,  superformula  logos  and  cellular
+     automata  cover  the  classics  of  evolutionary  art;  biomorphs  and
+     L-systems those of artificial life.
+     </li>
+<li class="itemize">Palettes, chart styles, Chernoff faces and network drawings combine
+     judged  qualities  with  computable  constraints;  photo  grading  uses
+     photographers’ words for steering.
+     </li>
+<li class="itemize">Melodies  and  slogans  extend  the  loop  to  listening  and  reading;  a
+     language model can serve as the variation operator.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch9.html"></a> </p>
+<nav class='pager'><a class='prev' href='08-engineering-applications.html'><small>Previous</small>Engineering applications</a><a class='next' href='10-benchmarking-with-simulated-users.html'><small>Next</small>Benchmarking with simulated users</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-790009.1'>9.1 Representations for judged images</a></li><li><a href='#x11-800009.2'>9.2 Fractals</a></li><li><a href='#x11-810009.3'>9.3 Generative art</a></li><li><a href='#x11-820009.4'>9.4 Artificial life</a></li><li><a href='#x11-830009.5'>9.5 Design</a></li><li><a href='#x11-840009.6'>9.6 Photo grading</a></li><li><a href='#x11-850009.7'>9.7 Music and text</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

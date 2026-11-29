@@ -1,0 +1,12 @@
+﻿easyiec.preference.dataset\_from\_log
+=====================================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: dataset_from_log
+
+.. include:: easyiec.preference.dataset_from_log.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

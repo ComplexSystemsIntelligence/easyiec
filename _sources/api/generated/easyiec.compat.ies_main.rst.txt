@@ -1,0 +1,12 @@
+﻿easyiec.compat.ies\_main
+========================
+
+.. currentmodule:: easyiec.compat
+
+.. autofunction:: ies_main
+
+.. include:: easyiec.compat.ies_main.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

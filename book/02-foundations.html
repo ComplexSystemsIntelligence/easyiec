@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 Foundations · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/02-foundations.html" />
+<meta property="og:title" content="2 Foundations · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/02-foundations.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li class='current'><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesbasicsplotsessionlogpy"></span><span id="examplesbasicsplotprotocolspy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="foundations"><span class="titlemark">Chapter 2</span><br/> <a id="x4-140002"></a>Foundations</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter fixes the notation and the building blocks used in the rest of the
+book: the two spaces of IEC, the search space and its normalization, the seven
+feedback protocols and their conversion into pairwise preferences, the information
+and effort an answer carries, the problem interface and the session that
+binds a problem, a strategy and an evaluator. Readers who want to run
+the examples first can skim it and come back to the definitions when
+needed.
+</p>
+</div>
+<h3 class="sectionHead" id="two-spaces"><span class="titlemark">2.1   </span> <a id="x4-150002.1"></a>Two spaces</h3>
+<!-- l. 8 --><p class="noindent">Takagi [<a id="x4-15001"></a><a id="page.27"></a><a href="#X0-takagi_2001_iec">1</a>] described IEC as a search in a parameter space guided
+by an evaluation in a <span class="ec-lmri-10x-x-109">psychological space</span>. A candidate is a genome
+<!-- l. 8 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></math> in a search space
+<!-- l. 8 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle></math>; the evaluator
+does not see <!-- l. 8 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></math>
+but its phenotype — an image, a step response, a temperature
+profile, a melody — and judges the phenotype by features
+<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>)</mrow></math> that
+are partly computable (brightness, overshoot, batch time) and partly not
+(beauty, “looks natural”). The evaluator’s preference is a latent utility
+<!-- l. 8 --><math display="inline"><mrow>u : <mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle> →[0,1]</mrow></math> that
+nobody can write down, and that the evaluator reveals only through answers to
+queries. Two consequences follow. First, everything the algorithm learns about
+<!-- l. 8 --><math display="inline">u</math>
+comes through answers, so the questions asked matter as much as the algorithm
+that asks them (section <a href="#seven-ways-to-answer">2.3</a>). Second, the mapping from genome to phenotype
+shapes the search: a small change of a gene should produce a visible but not
+overwhelming change of the phenotype, otherwise the evaluator sees either
+nothing new or chaos.
+</p>
+<div class="table">
+<!-- l. 10 --><p class="indent"> </p><figure class="float" id="x4-15002r1"><span id="notation"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">Notation.</span> </span></figcaption><!-- tex4ht:label?: x4-15002r1  -->
+<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/></colgroup><tr id="TBL-3-1-"><td class="td11" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle></math><span class="ec-lmr-10">, </span><!-- l. 25 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></math> </td><td class="td11" id="TBL-3-1-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">search
+  space
+  and
+  a
+  genome
+  in
+  natural
+  units</span> </p> </td>
+</tr><tr id="TBL-3-2-"><td class="td11" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle> ∈<msup><mrow>[0,1]</mrow><mrow>d</mrow></msup></mrow></math> </td><td class="td11" id="TBL-3-2-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">the
+  genome
+  normalized
+  to
+  the
+  unit
+  cube;
+  strategies
+  work
+  with</span>
+<!-- l. 25 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></math> </p></td>
+</tr><tr id="TBL-3-3-"><td class="td11" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>)</mrow></math> </td><td class="td11" id="TBL-3-3-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">phenotype
+  features
+  (image
+  features,
+  key
+  performance
+  indicators)</span> </p> </td>
+</tr><tr id="TBL-3-4-"><td class="td11" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow>u(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) ∈[0,1]</mrow></math> </td><td class="td11" id="TBL-3-4-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">latent
+  utility
+  of
+  the
+  evaluator;
+  known
+  only
+  for
+  simulated
+  users</span> </p> </td>
+</tr><tr id="TBL-3-5-"><td class="td11" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒬</mtext></mstyle> = (k,{<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>1</mrow></msub>,…,<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>n</mrow></msub>})</mrow></math> </td><td class="td11" id="TBL-3-5-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">a
+  query
+  of
+  kind</span>
+<!-- l. 25 --><math display="inline">k</math>
+<span class="ec-lmr-10">about</span>
+<!-- l. 25 --><math display="inline">n</math>
+<span class="ec-lmr-10">candidates</span> </p> </td>
+</tr><tr id="TBL-3-6-"><td class="td11" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒜</mtext></mstyle></math> </td><td class="td11" id="TBL-3-6-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">the
+  evaluator’s
+  answer
+  (choices,
+  ranking,
+  ratings,
+  duels,
+  comments,
+  edits)</span> </p> </td>
+</tr><tr id="TBL-3-7-"><td class="td11" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {(a,b,w)}</mrow></math> </td><td class="td11" id="TBL-3-7-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">weighted
+  pairwise
+  preferences</span>
+<!-- l. 25 --><math display="inline">a ≻b</math>
+<span class="ec-lmr-10">with
+  weight</span>
+<!-- l. 25 --><math display="inline">w</math> </p></td>
+</tr><tr id="TBL-3-8-"><td class="td11" id="TBL-3-8-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline">σ</math> </td><td class="td11" id="TBL-3-8-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">perceptual
+  noise
+  of
+  a
+  simulated
+  user;</span>
+<!-- l. 25 --><math display="inline"><msub><mrow>σ</mrow><mrow>t</mrow></msub></math>
+<span class="ec-lmr-10">at
+  time</span>
+<!-- l. 25 --><math display="inline">t</math> </p></td>
+</tr><tr id="TBL-3-9-"><td class="td11" id="TBL-3-9-1" style="text-align:left; white-space:nowrap;"> <!-- l. 25 --><math display="inline">τ</math> </td><td class="td11" id="TBL-3-9-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">escalation
+  threshold
+  of
+  a
+  hybrid
+  evaluator</span> </p> </td>
+</tr></table>
+</figure>
+</div>
+<h3 class="sectionHead" id="search-spaces"><span class="titlemark">2.2   </span> <a id="x4-160002.2"></a>Search spaces</h3>
+<!-- l. 30 --><p class="noindent">The search space of most problems is a box
+<!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒳</mtext></mstyle> = [<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐥</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle>] ⊂<msup><mrow>ℝ</mrow><mrow>d</mrow></msup></mrow></math> of
+typed, named genes (<span class="ec-lmtt-10x-x-109">easyiec.Box</span>). A gene is real, integer or categorical, and
+may be log-scaled. Strategies never see the natural units: they work in the unit
+cube, and the box maps between the two, </p><table class="equation"><tr><td>
+<!-- l. 31 --><math class="equation" display="block">
+<mstyle class="label" id="x4-16001r1"></mstyle><!-- endlabel --><msub><mrow>z</mrow><mrow>i</mrow></msub> = <mrow class="cases"> <mrow><mo fence="true" form="prefix">{</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="none" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mstyle displaystyle="true"><mfrac><mrow><msub><mrow>x</mrow><mrow>i</mrow></msub> −<msub><mrow>l</mrow><mrow>i</mrow></msub>
+</mrow><mrow><msub><mrow>u</mrow><mrow>i</mrow></msub> −<msub><mrow>l</mrow><mrow>i</mrow></msub></mrow></mfrac></mstyle> <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>linear gene,</mtext></mstyle> </mtd>
+</mtr> <mtr class="array-vspace" style="font-size:5.69054pt"></mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mstyle displaystyle="true"><mfrac><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>x</mrow><mrow>i</mrow></msub> −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>l</mrow><mrow>i</mrow></msub>
+</mrow><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>u</mrow><mrow>i</mrow></msub> −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>l</mrow><mrow>i</mrow></msub></mrow></mfrac></mstyle><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>log-scaled gene,</mtext></mstyle></mtd>
+</mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
+</math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 34 --><p class="noindent">and <!-- l. 35 --><math display="inline"><msub><mrow>x</mrow><mrow>i</mrow></msub></math>
+follows from the inverse map, rounded for integer genes and floored for
+categorical ones. Log scaling matters for gains, time constants and rates, whose
+meaningful values span orders of magnitude; a categorical gene with
+<!-- l. 36 --><math display="inline">m</math>
+categories is decoded by flooring a real number in
+<!-- l. 36 --><math display="inline">[0,m)</math>.
+Working in the unit cube lets every strategy use the same step sizes for
+every problem, and lets distances between genomes be compared across
+problems.
+</p>
+<!-- l. 38 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x4-16002r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">space</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.Box(</span> 
+</span><span class="label"><a id="x4-16003r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">lower=[0.1, 1.0, 0, 0],</span> 
+</span><span class="label"><a id="x4-16004r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">upper=[10.0, 100.0, 5, 3],</span> 
+</span><span class="label"><a id="x4-16005r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">names=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time_constant</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">filter_order</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mode</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-16006r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">kinds=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">real</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">real</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">int</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cat</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-16007r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">log=[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-16008r29"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">categories={3: [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PID</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]},</span></span> 
+<span class="label"><a id="x4-16009r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">units=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x4-16010r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-16011r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= space.denormalize(np.array([0.5, 0.5, 0.5, 0.9]))</span> 
+</span><span class="label"><a id="x4-16012r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">space</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">describe</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">gain and time constant at the geometric mean</span></span>
+   </pre>
+<h3 class="sectionHead" id="seven-ways-to-answer"><span class="titlemark">2.3   </span> <a id="x4-170002.3"></a>Seven ways to answer</h3>
+<!-- l. 42 --><p class="noindent">The literature asks the evaluator very different questions, and the package
+supports seven of them (table <a href="#the-seven-feedback-protocols-and-their-conversion">2.2</a>). The <span class="ec-lmri-10x-x-109">select </span>protocol of EASY-IEC asks for the
+candidates worth keeping, with a free or a fixed number of choices; EASY-IEC
+also distinguishes candidates that become parents from candidates that are
+copied unchanged (<span class="ec-lmri-10x-x-109">keep</span>) [<a id="x4-17001"></a><a id="page.32"></a><a href="#X0-madar_2005_iec">2</a>]. A <span class="ec-lmri-10x-x-109">ranking </span>orders the gallery; a <span class="ec-lmri-10x-x-109">rating </span>scores
+each candidate on a scale. Preferential Bayesian optimization asks for
+<span class="ec-lmri-10x-x-109">pairwise </span>comparisons [<a id="x4-17002"></a><a href="#X0-brochu_2007_pref">14</a>, <a id="x4-17003"></a><a href="#X0-gonzalez_2017_pbo">15</a>]. <span class="ec-lmri-10x-x-109">Best–worst </span>scaling asks for the best and
+the worst of a set, an efficient design popular in sensory and marketing
+science [<a id="x4-17004"></a><a href="#X0-louviere_2015_bws">26</a>]. Sequential line search asks for the best point on a <span class="ec-lmri-10x-x-109">slider</span>
+through the current best [<a id="x4-17005"></a><a href="#X0-koyama_2017_sls">16</a>]. Finally, a person may <span class="ec-lmri-10x-x-109">edit </span>a candidate
+directly, for example drag a knot of a temperature profile; the edited
+candidate enters the population as a new individual, a Lamarckian step that
+EASY-IEC introduced for profile design [<a href="#X0-madar_2005_iec">2</a>]. Every answer may carry a
+comment in natural language, a stated confidence and, for AI judges, a
+rationale.
+</p>
+<div class="table">
+<!-- l. 44 --><p class="indent"> </p><figure class="float" id="x4-17006r2"><span id="the-seven-feedback-protocols-and-their-conversion"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.2.   </span></span><span class="content"><span class="ec-lmr-10">The   seven   feedback   protocols,   the   pairwise   preferences   they
+imply   and   the   upper   bound   of   the   information   an   answer   can   carry
+(</span><!-- l. 45 --><math display="inline">n</math>
+<span class="ec-lmr-10">candidates).</span> </span></figcaption><!-- tex4ht:label?: x4-17006r2  -->
+<table class="tabular" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/><col id="TBL-6-3"/><col id="TBL-6-4"/></colgroup><tr id="TBL-6-1-"><td class="td11" id="TBL-6-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">protocol    </span></td><td class="td11" id="TBL-6-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">answer                                                                                                                                                                                                                                       </span></td><td class="td11" id="TBL-6-1-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">implied
+  preferences</span>
+<!-- l. 59 --><math display="inline"><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle></math> </p></td><td class="td11" id="TBL-6-1-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">information bound (bits)                                                                                                                                                                                                   </span></td>
+</tr><tr id="TBL-6-2-"><td class="td11" id="TBL-6-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">select         </span></td><td class="td11" id="TBL-6-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">chosen set </span><!-- l. 59 --><math display="inline">S</math> </td><td class="td11" id="TBL-6-2-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline">a ≻b</math>
+<span class="ec-lmr-10">for</span>
+<!-- l. 59 --><math display="inline">a ∈S</math><span class="ec-lmr-10">,</span>
+<!-- l. 59 --><math display="inline">b∉S</math> </p> </td><td class="td11" id="TBL-6-2-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline">n</math> <span class="ec-lmr-10">(free), </span><!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow>n</mrow>
+<mrow>k</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math> </td>
+</tr><tr id="TBL-6-3-"><td class="td11" id="TBL-6-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">rank          </span></td><td class="td11" id="TBL-6-3-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">ordering                                                                                                                                                                                                                                     </span></td><td class="td11" id="TBL-6-3-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">every
+  ordered
+  pair</span> </p> </td><td class="td11" id="TBL-6-3-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>n!</mrow></math> </td>
+</tr><tr id="TBL-6-4-"><td class="td11" id="TBL-6-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">rate           </span></td><td class="td11" id="TBL-6-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">scores </span><!-- l. 59 --><math display="inline"><msub><mrow>r</mrow><mrow>i</mrow></msub></math> <span class="ec-lmr-10">on </span><!-- l. 59 --><math display="inline">m</math> <span class="ec-lmr-10">levels  </span></td><td class="td11" id="TBL-6-4-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline">a ≻b</math>
+<span class="ec-lmr-10">with</span>
+<!-- l. 59 --><math display="inline"><mrow>w = (<msub><mrow>r</mrow><mrow>a</mrow></msub>−<msub><mrow>r</mrow><mrow>b</mrow></msub>)∕(<msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>−<msub><mrow>r</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub>)</mrow></math> </p> </td><td class="td11" id="TBL-6-4-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow>n<msub><mrow> <mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo> <!-- nolimits --> </mrow><mrow>2 </mrow> </msub> m</mrow></math> </td>
+</tr><tr id="TBL-6-5-"><td class="td11" id="TBL-6-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">pairs         </span></td><td class="td11" id="TBL-6-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">winner or tie per duel                                                                                                                                                                                                                   </span></td><td class="td11" id="TBL-6-5-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">winner</span>
+<!-- l. 59 --><math display="inline"> ≻</math>
+<span class="ec-lmr-10">loser;
+  a
+  tie
+  both
+  ways,</span>
+<!-- l. 59 --><math display="inline"><mrow>w = <mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle></mrow></math> </p> </td><td class="td11" id="TBL-6-5-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>3</mrow></math> <span class="ec-lmr-10">per duel                                                                                                            </span></td>
+</tr><tr id="TBL-6-6-"><td class="td11" id="TBL-6-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">best–worst  </span></td><td class="td11" id="TBL-6-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">best </span><!-- l. 59 --><math display="inline">b</math><span class="ec-lmr-10">, worst </span><!-- l. 59 --><math display="inline">w</math> </td><td class="td11" id="TBL-6-6-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><!-- l. 59 --><math display="inline">b ≻</math>
+<span class="ec-lmr-10">others</span>
+<!-- l. 59 --><math display="inline"> ≻w</math> </p> </td><td class="td11" id="TBL-6-6-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>n(n −1)</mrow></math> </td>
+</tr><tr id="TBL-6-7-"><td class="td11" id="TBL-6-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">slider         </span></td><td class="td11" id="TBL-6-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">index of the best sample                                                                                                                                                                                                                </span></td><td class="td11" id="TBL-6-7-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">chosen</span>
+<!-- l. 59 --><math display="inline"> ≻</math>
+<span class="ec-lmr-10">the
+  other
+  samples</span> </p> </td><td class="td11" id="TBL-6-7-4" style="text-align:left; white-space:nowrap;"> <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>n</mrow></math> </td>
+</tr><tr id="TBL-6-8-"><td class="td11" id="TBL-6-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">edit           </span></td><td class="td11" id="TBL-6-8-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">a modified genome                                                                                                                                                                                                                       </span></td><td class="td11" id="TBL-6-8-3" style="text-align:left;"> <!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">edited</span>
+<!-- l. 59 --><math display="inline"> ≻</math>
+<span class="ec-lmr-10">original</span> </p> </td><td class="td11" id="TBL-6-8-4" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">—                                                                                                                                                                                                                                 </span></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 62 --><p class="noindent"><span class="paragraphHead" id="one-currency"> <a id="x4-18000"></a><span class="ec-lmbx-10x-x-109">One currency.</span></span>
+   Every answer is converted into weighted pairwise preferences
+<!-- l. 62 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {(a,b,w)}</mrow></math>
+by <span class="ec-lmtt-10x-x-109">Feedback.to_pairs </span>(table <a href="#the-seven-feedback-protocols-and-their-conversion">2.2</a>) and into a utility in
+<!-- l. 62 --><math display="inline">[0,1]</math> for
+every candidate by <span class="ec-lmtt-10x-x-109">Feedback.utilities</span>: 1 and 0 for chosen and unchosen
+candidates, a normalized Borda score for a ranking, the normalized rating, the
+Copeland score (wins plus half the ties over comparisons) for duels, 1,
+<!-- l. 62 --><math display="inline"><mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle></math> and 0
+for best, others and worst, and the closeness in slider position for a line
+answer. Strategies that need an order use the utilities; preference models
+(chapter <a href="04-learning-preferences.html#learning-preferences">4</a>) use the pairs. As a result every strategy runs with every
+protocol it can make sense of, and a session can switch protocols between
+queries.
+   
+</p>
+<!-- l. 64 --><p class="noindent"><span class="paragraphHead" id="information-and-effort"> <a id="x4-19000"></a><span class="ec-lmbx-10x-x-109">Information and effort.</span></span>
+   Protocols differ in what an answer is worth and in what it costs.
+<span class="ec-lmtt-10x-x-109">information_bits </span>bounds the information one answer can carry
+(table <a href="#the-seven-feedback-protocols-and-their-conversion">2.2</a>); <span class="ec-lmtt-10x-x-109">Query.n_decisions </span>counts the elementary judgements a
+careful evaluator makes: one per candidate looked at in a gallery,
+<!-- l. 64 --><math display="inline">n −1</math> plus
+about <!-- l. 64 --><math display="inline">n(n −1)∕4</math>
+comparisons for a ranking, one per duel, two for best–worst, one for a slider.
+Figure <a href="#information-effort-and-implied-pairs-per-protocol">2.1</a> compares the protocols on one gallery of six harmonographs:
+a ranking carries the most information but costs the most decisions;
+best–worst scaling costs two decisions and still implies nine pairwise
+preferences.
+</p>
+<!-- l. 66 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x4-19001r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">queries</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x4-19002r35"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">select</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.Query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">select</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">items),</span> 
+</span><span class="label"><a id="x4-19003r36"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">select</span></span><span style="color:#008662"> <span class="ec-lmtt-9">k=2"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.Query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">select</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">items, n_select=2),</span> 
+</span><span class="label"><a id="x4-19004r37"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rank</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.Query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rank</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">items),</span> 
+</span><span class="label"><a id="x4-19005r38"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rate</span></span><span style="color:#008662"> <span class="ec-lmtt-9">1-10"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.Query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rate</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">items, scale=(1, 10)),</span> 
+</span><span class="label"><a id="x4-19006r39"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pairs</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.Query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pairs</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">items, pairs=[(0, 1), (2, 3), (4, 5), (0, 5)]),</span> 
+</span><span class="label"><a id="x4-19007r40"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">worst</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.Query(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best_worst</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">items),</span> 
+</span><span class="label"><a id="x4-19008r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x4-19009r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x4-19010r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, q</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">queries.items():</span> 
+</span><span class="label"><a id="x4-19011r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">fb = user.evaluate(q)</span> 
+</span><span class="label"><a id="x4-19012r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pairs = fb.to_pairs(q)</span> 
+</span><span class="label"><a id="x4-19013r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((name, information_bits(q), q.n_decisions(),</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pairs</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-19014r47"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:11</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{fb.summary():45s} -&gt; {len(pairs):2d} pairs"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="information-effort-and-implied-pairs-per-protocol"><img alt="Figure 2.1" class="exfig" src="figures/01_basics/plot_02_protocols_2.png"/> <a id="x4-19017r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">What one answer is worth: the information bound, the number of
+elementary decisions and the number of implied pairwise preferences of six protocols
+for one gallery of six harmonographs.</span> </span></figcaption><!-- tex4ht:label?: x4-19017r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/01_basics/plot_02_protocols.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_02_protocols.html" target="_blank" rel="noopener">Example <code>plot_02_protocols.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="problems"><span class="titlemark">2.4   </span> <a id="x4-200002.4"></a>Problems</h3>
+<!-- l. 72 --><p class="noindent">A problem (<span class="ec-lmtt-10x-x-109">easyiec.Problem</span>) connects the search space with the evaluator.
+It has a search space, a phenotype — <span class="ec-lmtt-10x-x-109">render </span>draws on a Matplotlib
+axis, <span class="ec-lmtt-10x-x-109">to_image </span>returns an RGB array for galleries and vision–language
+models, <span class="ec-lmtt-10x-x-109">describe </span>returns a text for language models — and optional
+descriptors: <span class="ec-lmtt-10x-x-109">features </span>returns phenotype features (twelve image features by
+default: brightness, contrast, colourfulness after Hasler and Süsstrunk [<a id="x4-20001"></a><a id="page.39"></a><a href="#X0-hasler_2003_colorfulness">27</a>],
+saturation, hue, entropy, edge density, two symmetries, coverage and a
+compression-based complexity), <span class="ec-lmtt-10x-x-109">objectives </span>returns key performance
+indicators of engineering problems, and <span class="ec-lmtt-10x-x-109">utility </span>returns a ground-truth
+utility used by simulated users and benchmarks. With a target genome
+<!-- l. 72 --><math display="inline"><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>∗</mrow></msup></math> the
+default utility is a Gaussian similarity of standardized features, </p><table class="equation"><tr><td>
+<!-- l. 73 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x4-20002r2"></mstyle><!-- endlabel -->u(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>∣<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>∗</mrow></msup>) = <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->( −  <mfrac><mrow>1</mrow>
+<mrow>2<msup><mrow>w</mrow><mrow>2</mrow></msup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow>1</mrow>
+<mrow>p</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
+  </mrow><mrow>j=1</mrow><mrow>p</mrow></munderover><msup><mrow>(<msub><mrow>f</mrow><mrow>
+j</mrow></msub>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) −<msub><mrow>f</mrow><mrow>j</mrow></msub>(<msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>∗</mrow></msup>))</mrow><mrow>2</mrow></msup>),
+</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 76 --><p class="noindent">with width <!-- l. 77 --><math display="inline">w = 0.15</math>;
+engineering problems define a target-free utility from their objectives instead
+(chapter <a href="08-engineering-applications.html#engineering-applications">8</a>). Problems may also be <span class="ec-lmri-10x-x-109">editable </span>(handles that a person can drag) and
+may name <span class="ec-lmri-10x-x-109">semantic axes </span>for verbal steering (section <a href="05-evaluators.html#verbal-steering">5.5</a>). The package ships
+twenty-five problems (fig. <a href="#the-problem-zoo">2.2</a>).
+</p>
+<figure class="figure">
+<!-- l. 79 --><p class="noindent" id="the-problem-zoo"><img alt="Figure 2.2" class="exfig" src="figures/01_basics/plot_03_problem_zoo_1.png"/> <a id="x4-20003r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2.  </span></span><span class="content"><span class="ec-lmr-10">The  twenty-five  problems  of  the  package,  each  drawn  from  its
+default or a random genome: synthetic landscapes and curve matching, PID and
+CSTR control, beer fermentation, fuzzy partitions, robot paths, photo enhancement
+and segmentation, fractals, CPPN images, harmonographs, biomorphs, L-systems,
+cellular automata, superformula logos, palettes, chart styles, Chernoff faces, network
+drawings, melodies and slogans.</span> </span></figcaption><!-- tex4ht:label?: x4-20003r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/01_basics/plot_03_problem_zoo.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_03_problem_zoo.html" target="_blank" rel="noopener">Example <code>plot_03_problem_zoo.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sessions-budgets-and-logs"><span class="titlemark">2.5   </span> <a id="x4-210002.5"></a>Sessions, budgets and logs</h3>
+<!-- l. 83 --><p class="noindent">A <span class="ec-lmtt-10x-x-109">Session </span>binds a problem, a strategy and an evaluator. Strategies follow the
+ask–tell pattern: <span class="ec-lmtt-10x-x-109">ask </span>returns a query, <span class="ec-lmtt-10x-x-109">tell </span>receives the answer. The
+session registers every individual a strategy creates, converts edits into
+new individuals, passes comments to verbal steering, records the cost of
+each answer (elementary decisions, human answers, tokens, US dollars,
+seconds) and stops when a budget is exhausted: a number of generations,
+queries, shown items, human answers, dollars or seconds, or a target
+utility. If an oracle is available — a simulated user’s true utility or any
+function passed as <span class="ec-lmtt-10x-x-109">oracle </span>— the session stores the true utility of every
+individual, which makes anytime curves and every benchmark of the book
+possible.
+</p><!-- l. 85 --><p class="indent">   The log (<span class="ec-lmtt-10x-x-109">SessionLog</span>) is the raw material of all analyses. It keeps every
+individual ever created, shown or not, with its parents and origin, every query
+and answer with cumulative counters, and free events such as escalations and
+steering moves; it can be turned into data frames and saved to and restored from
+JSON.
+</p>
+<!-- l. 87 --><pre class="lstinputlisting" id="listing-4"><span class="label"><a id="x4-21001r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">session</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.Session(problem, EasyIEC(pop_size=9), user, seed=11)</span> 
+</span><span class="label"><a id="x4-21002r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= session.run(15)</span> 
+</span><span class="label"><a id="x4-21003r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= result.log</span> 
+</span><span class="label"><a id="x4-21004r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">individuals</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">individuals</span></span><span style="color:#008662"> <span class="ec-lmtt-9">created,"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">shown_ids</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">shown</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-21005r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">step</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_items_cum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_decisions_cum</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best_true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tail</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-21006r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">session</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">save</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">supershape_session</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">json</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-21007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">again</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.core.log.SessionLog.load(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">supershape_session</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">json</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-21008r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">again</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">records</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">records</span></span><span style="color:#008662"> <span class="ec-lmtt-9">restored"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="box summarybox">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Foundations</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Strategies work in the unit cube; the box maps to natural units with
+     log, integer and categorical genes.
+     </li>
+<li class="itemize">Seven  protocols  —  select,  rank,  rate,  pairs,  best–worst,  slider,
+     edit  —  reduce  to  weighted  pairwise  preferences  and  to  utilities  in
+     <!-- l. 92 --><math display="inline">[0,1]</math>.
+     </li>
+<li class="itemize">Answers  differ  in  information  and  effort;  both  are  measured,  so
+     protocols can be compared fairly.
+     </li>
+<li class="itemize">A session binds problem, strategy and evaluator, enforces budgets, and
+     logs everything, including ground-truth utilities when an oracle exists.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-introduction.html'><small>Previous</small>Introduction</a><a class='next' href='03-interactive-algorithms.html'><small>Next</small>Interactive algorithms</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-150002.1'>2.1 Two spaces</a></li><li><a href='#x4-160002.2'>2.2 Search spaces</a></li><li><a href='#x4-170002.3'>2.3 Seven ways to answer</a></li><li><a href='#x4-200002.4'>2.4 Problems</a></li><li><a href='#x4-210002.5'>2.5 Sessions, budgets and logs</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿easyiec.imaging.png\_bytes
+==========================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: png_bytes
+
+.. include:: easyiec.imaging.png_bytes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

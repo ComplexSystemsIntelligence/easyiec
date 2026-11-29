@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_07_claude:
+
+Working with Claude (needs an API key, not executed in the gallery)
+-------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The examples of the previous sections used the offline mock judge. This one calls Claude through the Anthropic Messages API (an API key is needed, so the gallery shows the code without running it). Set the key once:">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_claude/images/thumb/sphx_glr_claude_01_judge_session_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_claude/claude_01_judge_session`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Claude as the evaluator of a session</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The study reported in the case-study chapter of the book: psychometric audits of brightness, facial expression and segmentation quality, swap and transitivity tests, a judge-substitution comparison with simulated people, closed-loop sessions and risk-controlled escalation — for two Claude models. tools/claude_validation.py runs all of it and writes results.json; the call below runs a smaller version (``scale=0.5``). Expected cost at full scale: a few US dollars.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_claude/images/thumb/sphx_glr_claude_02_validation_study_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_claude/claude_02_validation_study`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Validating Claude as a judge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In Jupyter or Colab the JupyterGallery shows the images with buttons. With an escalation evaluator Claude answers the easy queries; when it is unsure the gallery stops, shows Claude&#x27;s suggestion pre-selected, and waits for your clicks. Ask AI fills in Claude&#x27;s answer on demand; the comment box accepts phrases such as &quot;much brighter, slightly less contrast&quot;.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_claude/images/thumb/sphx_glr_claude_03_hybrid_gallery_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_claude/claude_03_hybrid_gallery`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">You and Claude together in a notebook gallery</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_claude/claude_01_judge_session
+   /auto_examples/07_claude/claude_02_validation_study
+   /auto_examples/07_claude/claude_03_hybrid_gallery
+

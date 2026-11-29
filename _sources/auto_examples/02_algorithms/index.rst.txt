@@ -1,0 +1,156 @@
+
+
+.. _sphx_glr_auto_examples_02_algorithms:
+
+Interactive algorithms
+----------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="EASY-IEC (Madár, Abonyi and Szeifert, 2005) is a (μ+λ) evolution strategy in which the user&#x27;s clicks define the parents: a candidate clicked once becomes a parent, clicked twice it is also copied unchanged into the next gallery. Every individual carries its own step sizes, mutated log-normally before the genes (Schwefel&#x27;s self-adaptation), so the search contracts automatically once the user keeps choosing similar images.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_01_easyiec_es_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_01_easyiec_es`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The EASY-IEC algorithm: a self-adaptive evolution strategy driven by clicks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three continuous optimizers adapted to judged fitness. The interactive CMA-ES needs only the order of the candidates, so a ranking or a selection suffices (Hansen, 2016). The interactive PSO of Madár, Abonyi and Szeifert (2005) moves the swarm towards the candidates the user picks as personal and global bests. Differential evolution asks a single question per trial vector — is the offspring better than its parent? — which makes it a natural pairwise method.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_02_cmaes_pso_de_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_02_cmaes_pso_de`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CMA-ES, interactive PSO and pairwise differential evolution</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When every answer is expensive, a statistical model of the evaluator&#x27;s preferences pays off. A Gaussian process is fitted to pairwise answers with the probit likelihood of Chu and Ghahramani (2005); the next comparison is chosen by an acquisition function (González et al., 2017). Sequential line search (Koyama et al., 2017) asks for the best point on a slider through the incumbent, and the sequential gallery (Koyama et al., 2020) for the best cell of a 2-D grid — far more information per question than a single pair.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_03_bayesian_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_03_bayesian`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Preferential Bayesian optimization, line search and gallery</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Designers often want a repertoire of good, different solutions rather than a single optimum. MAP-Elites (Mouret and Clune, 2015) keeps one elite per cell of a behaviour grid. In the interactive version the evaluator only decides duels between a newcomer and the incumbent elite of its cell; empty cells are filled without asking, so effort concentrates where a decision is really needed.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_04_map_elites_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_04_map_elites`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interactive MAP-Elites: a diverse archive instead of one winner</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Controller tuning has several computable objectives (integral error, overshoot, control effort, settling time) whose trade-off only a person can settle. In the interactive NSGA-II the population evolves for a few silent generations under Pareto dominance and crowding (Deb et al., 2002); then the evaluator picks the responses they like, and the picks act as reference points that bias the next silent phase (Deb and Sundar, 2006).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_05_nsga2_reference_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_05_nsga2_reference`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Many objectives, one person: reference-point NSGA-II</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="User fatigue is the central limitation of IEC (Takagi, 2001): people tire after a few hundred judgments. A surrogate model trained on the answers so far can pre-screen the offspring so that the evaluator sees only the most promising ones — the synthetic-fitness idea of Llorà et al. (2005) and the comparison-based surrogates of Loshchilov et al. (2010). A Bradley–Terry model on random Fourier features is refitted after every answer. In screen mode it chooses 6 of 27 offspring to show; in pre-selection mode every offspring of a nine-image GA competes with three of its mutants and only the best-predicted one is shown.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_06_surrogate_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_06_surrogate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fighting fatigue with a surrogate of the evaluator</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dawkins&#x27; Blind Watchmaker (1986) showed one parent surrounded by its mutants; the user picks one, which becomes the next parent. The scheme is fast and intuitive but greedy, and galleries soon look alike. NoveltyIEC breeds a larger pool and shows the candidates that are both promising and far from what the user has already seen (novelty search of Lehman and Stanley, 2011), keeping the gallery diverse.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_07_watchmaker_novelty_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_07_watchmaker_novelty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Blind Watchmaker and novelty-filtered galleries</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_algorithms/plot_01_easyiec_es
+   /auto_examples/02_algorithms/plot_02_cmaes_pso_de
+   /auto_examples/02_algorithms/plot_03_bayesian
+   /auto_examples/02_algorithms/plot_04_map_elites
+   /auto_examples/02_algorithms/plot_05_nsga2_reference
+   /auto_examples/02_algorithms/plot_06_surrogate
+   /auto_examples/02_algorithms/plot_07_watchmaker_novelty
+

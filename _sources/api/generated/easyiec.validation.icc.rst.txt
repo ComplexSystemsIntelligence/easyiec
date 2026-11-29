@@ -1,0 +1,12 @@
+﻿easyiec.validation.icc
+======================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: icc
+
+.. include:: easyiec.validation.icc.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

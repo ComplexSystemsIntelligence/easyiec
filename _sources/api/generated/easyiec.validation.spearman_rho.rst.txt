@@ -1,0 +1,12 @@
+﻿easyiec.validation.spearman\_rho
+================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: spearman_rho
+
+.. include:: easyiec.validation.spearman_rho.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.imaging.image\_features
+===============================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: image_features
+
+.. include:: easyiec.imaging.image_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>easyiec.core.Feedback &#8212; easyiec</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=04887b7a" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/easyiec.core.Feedback';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="easyiec.core.NeedsHuman" href="easyiec.core.NeedsHuman.html" />
+    <link rel="prev" title="easyiec.core.Query" href="easyiec.core.Query.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">easyiec</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../llm.html">
+    AI judges, people and notebooks
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../migration.html">
+    From the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/easyiec" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../llm.html">
+    AI judges, people and notebooks
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    From the MATLAB toolbox
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/easyiec" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../core.html">Core: spaces, queries, feedback, sessions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Box.html">easyiec.core.Box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Individual.html">easyiec.core.Individual</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.IdFactory.html">easyiec.core.IdFactory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Query.html">easyiec.core.Query</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">easyiec.core.Feedback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.NeedsHuman.html">easyiec.core.NeedsHuman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Problem.html">easyiec.core.Problem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Session.html">easyiec.core.Session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Budget.html">easyiec.core.Budget</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Result.html">easyiec.core.Result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.SessionLog.html">easyiec.core.SessionLog</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.Record.html">easyiec.core.Record</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.information_bits.html">easyiec.core.information_bits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.run.html">easyiec.core.run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.core.KINDS.html">easyiec.core.KINDS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../strategies.html">Interactive strategies</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.Strategy.html">easyiec.strategies.Strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractiveGA.html">easyiec.strategies.InteractiveGA</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractiveES.html">easyiec.strategies.InteractiveES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.EasyIEC.html">easyiec.strategies.EasyIEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.Watchmaker.html">easyiec.strategies.Watchmaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.RandomSearch.html">easyiec.strategies.RandomSearch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractiveCMAES.html">easyiec.strategies.InteractiveCMAES</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractivePSO.html">easyiec.strategies.InteractivePSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractiveDE.html">easyiec.strategies.InteractiveDE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractiveMAPElites.html">easyiec.strategies.InteractiveMAPElites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.NoveltyIEC.html">easyiec.strategies.NoveltyIEC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.InteractiveNSGA2.html">easyiec.strategies.InteractiveNSGA2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.PreferentialBO.html">easyiec.strategies.PreferentialBO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.SequentialLineSearch.html">easyiec.strategies.SequentialLineSearch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.SequentialGallery.html">easyiec.strategies.SequentialGallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.SurrogateAssisted.html">easyiec.strategies.SurrogateAssisted</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.strategies.STRATEGIES.html">easyiec.strategies.STRATEGIES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../preference.html">Preference learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.PreferenceModel.html">easyiec.preference.PreferenceModel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.LinearBT.html">easyiec.preference.LinearBT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.KernelBT.html">easyiec.preference.KernelBT</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.GPPreference.html">easyiec.preference.GPPreference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.dataset_from_log.html">easyiec.preference.dataset_from_log</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.pairs_to_arrays.html">easyiec.preference.pairs_to_arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.bt_scores.html">easyiec.preference.bt_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.copeland.html">easyiec.preference.copeland</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.borda.html">easyiec.preference.borda</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.kemeny.html">easyiec.preference.kemeny</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.elo.html">easyiec.preference.elo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.aggregate_rankings.html">easyiec.preference.aggregate_rankings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.win_matrix.html">easyiec.preference.win_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.preference.cyclic_triads.html">easyiec.preference.cyclic_triads</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../evaluators.html">Evaluators</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.Evaluator.html">easyiec.evaluators.Evaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.CallbackEvaluator.html">easyiec.evaluators.CallbackEvaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.MetricEvaluator.html">easyiec.evaluators.MetricEvaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.RecordingEvaluator.html">easyiec.evaluators.RecordingEvaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.ReplayEvaluator.html">easyiec.evaluators.ReplayEvaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.SimulatedUser.html">easyiec.evaluators.SimulatedUser</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.LLMJudge.html">easyiec.evaluators.LLMJudge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.MockJudgeClient.html">easyiec.evaluators.MockJudgeClient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.AnthropicClient.html">easyiec.evaluators.AnthropicClient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.OpenAIClient.html">easyiec.evaluators.OpenAIClient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.GeminiClient.html">easyiec.evaluators.GeminiClient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.OllamaClient.html">easyiec.evaluators.OllamaClient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.CachedClient.html">easyiec.evaluators.CachedClient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.Panel.html">easyiec.evaluators.Panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.PersonaPanel.html">easyiec.evaluators.PersonaPanel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.EscalationEvaluator.html">easyiec.evaluators.EscalationEvaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.HumanProxy.html">easyiec.evaluators.HumanProxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.ConsoleEvaluator.html">easyiec.evaluators.ConsoleEvaluator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.VerbalSteering.html">easyiec.evaluators.VerbalSteering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.feedback_from_scores.html">easyiec.evaluators.feedback_from_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.make_crowd.html">easyiec.evaluators.make_crowd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.make_client.html">easyiec.evaluators.make_client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.kendall_w.html">easyiec.evaluators.kendall_w</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.evaluators.disagreement.html">easyiec.evaluators.disagreement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../problems.html">Problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.SyntheticPreference.html">easyiec.problems.SyntheticPreference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.CurveMatching.html">easyiec.problems.CurveMatching</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.PIDTuning.html">easyiec.problems.PIDTuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.CSTRControl.html">easyiec.problems.CSTRControl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.BeerFermentation.html">easyiec.problems.BeerFermentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.FuzzyPartitionDesign.html">easyiec.problems.FuzzyPartitionDesign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.PathPlanning.html">easyiec.problems.PathPlanning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.ImageEnhancement.html">easyiec.problems.ImageEnhancement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.ImageSegmentation.html">easyiec.problems.ImageSegmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.JuliaSet.html">easyiec.problems.JuliaSet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.StrangeAttractor.html">easyiec.problems.StrangeAttractor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.IFSFractal.html">easyiec.problems.IFSFractal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.FractalFlame.html">easyiec.problems.FractalFlame</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.CPPNArt.html">easyiec.problems.CPPNArt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.Harmonograph.html">easyiec.problems.Harmonograph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.Biomorph.html">easyiec.problems.Biomorph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.LSystemPlant.html">easyiec.problems.LSystemPlant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.CellularAutomaton.html">easyiec.problems.CellularAutomaton</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.SuperShape.html">easyiec.problems.SuperShape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.ColorPalette.html">easyiec.problems.ColorPalette</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.ChartStyle.html">easyiec.problems.ChartStyle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.ChernoffFace.html">easyiec.problems.ChernoffFace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.GraphLayout.html">easyiec.problems.GraphLayout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.Melody.html">easyiec.problems.Melody</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.TextDesign.html">easyiec.problems.TextDesign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.TemplateText.html">easyiec.problems.TemplateText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.LLMText.html">easyiec.problems.LLMText</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.make.html">easyiec.problems.make</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.list_problems.html">easyiec.problems.list_problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.response_metrics.html">easyiec.problems.response_metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.contrast_ratio.html">easyiec.problems.contrast_ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.relative_luminance.html">easyiec.problems.relative_luminance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.synthetic_cells.html">easyiec.problems.synthetic_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.synthetic_photo.html">easyiec.problems.synthetic_photo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.problems.PROBLEMS.html">easyiec.problems.PROBLEMS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../validation.html">Evaluation and validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.PsychometricResult.html">easyiec.validation.PsychometricResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.JudgeAudit.html">easyiec.validation.JudgeAudit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.AltTestResult.html">easyiec.validation.AltTestResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.BenchmarkResult.html">easyiec.validation.BenchmarkResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.EvaluatorComparison.html">easyiec.validation.EvaluatorComparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.kendall_tau.html">easyiec.validation.kendall_tau</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.spearman_rho.html">easyiec.validation.spearman_rho</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.rbo.html">easyiec.validation.rbo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.topk_overlap.html">easyiec.validation.topk_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.cohen_kappa.html">easyiec.validation.cohen_kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.fleiss_kappa.html">easyiec.validation.fleiss_kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.krippendorff_alpha.html">easyiec.validation.krippendorff_alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.kendall_w.html">easyiec.validation.kendall_w</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.icc.html">easyiec.validation.icc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.feedback_agreement.html">easyiec.validation.feedback_agreement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.pairwise_agreement_matrix.html">easyiec.validation.pairwise_agreement_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.position_consistency.html">easyiec.validation.position_consistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.position_bias.html">easyiec.validation.position_bias</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.self_consistency.html">easyiec.validation.self_consistency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.transitivity.html">easyiec.validation.transitivity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.psychometric_audit.html">easyiec.validation.psychometric_audit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.calibration.html">easyiec.validation.calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.scale_usage.html">easyiec.validation.scale_usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.audit_judge.html">easyiec.validation.audit_judge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.make_individuals.html">easyiec.validation.make_individuals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.alt_test.html">easyiec.validation.alt_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.benjamini_yekutieli.html">easyiec.validation.benjamini_yekutieli</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.ppi_mean.html">easyiec.validation.ppi_mean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.labels_from_records.html">easyiec.validation.labels_from_records</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.curve_frame.html">easyiec.validation.curve_frame</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.aggregate_curves.html">easyiec.validation.aggregate_curves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.evaluations_to_threshold.html">easyiec.validation.evaluations_to_threshold</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.area_under_curve.html">easyiec.validation.area_under_curve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.burden.html">easyiec.validation.burden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.diversity.html">easyiec.validation.diversity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.convergence_speed.html">easyiec.validation.convergence_speed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.run_summary.html">easyiec.validation.run_summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.bootstrap_ci.html">easyiec.validation.bootstrap_ci</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.a12.html">easyiec.validation.a12</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.wilcoxon_paired.html">easyiec.validation.wilcoxon_paired</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.mann_whitney.html">easyiec.validation.mann_whitney</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.holm.html">easyiec.validation.holm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.friedman.html">easyiec.validation.friedman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.nemenyi_cd.html">easyiec.validation.nemenyi_cd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.compare_groups.html">easyiec.validation.compare_groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.run_benchmark.html">easyiec.validation.run_benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.compare_evaluators.html">easyiec.validation.compare_evaluators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.validation.auroc.html">easyiec.validation.auroc</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../viz.html">Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_gallery.html">easyiec.viz.plot_gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_history.html">easyiec.viz.plot_history</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_genealogy.html">easyiec.viz.plot_genealogy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_lineage.html">easyiec.viz.plot_lineage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.lineage.html">easyiec.viz.lineage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_embedding.html">easyiec.viz.plot_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_anytime.html">easyiec.viz.plot_anytime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_convergence.html">easyiec.viz.plot_convergence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_gene_trajectories.html">easyiec.viz.plot_gene_trajectories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_utility_by_step.html">easyiec.viz.plot_utility_by_step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_diversity.html">easyiec.viz.plot_diversity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_preference_landscape.html">easyiec.viz.plot_preference_landscape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_pareto.html">easyiec.viz.plot_pareto</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_strategy_state.html">easyiec.viz.plot_strategy_state</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.animate_session.html">easyiec.viz.animate_session</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_agreement.html">easyiec.viz.plot_agreement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_psychometric.html">easyiec.viz.plot_psychometric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_position_bias.html">easyiec.viz.plot_position_bias</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_escalation.html">easyiec.viz.plot_escalation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_calibration.html">easyiec.viz.plot_calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_judge_audit.html">easyiec.viz.plot_judge_audit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_burden.html">easyiec.viz.plot_burden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_critical_difference.html">easyiec.viz.plot_critical_difference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.plot_member_votes.html">easyiec.viz.plot_member_votes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.viz.session_report.html">easyiec.viz.session_report</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ui.html">User interfaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.ui.GalleryController.html">easyiec.ui.GalleryController</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.ui.MatplotlibGallery.html">easyiec.ui.MatplotlibGallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.ui.JupyterGallery.html">easyiec.ui.JupyterGallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.ui.edit_handles_dialog.html">easyiec.ui.edit_handles_dialog</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../compat.html">MATLAB compatibility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.compat.UserFunctionProblem.html">easyiec.compat.UserFunctionProblem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.compat.popu_init.html">easyiec.compat.popu_init</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.compat.ies_main.html">easyiec.compat.ies_main</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.compat.popu_from_strategy.html">easyiec.compat.popu_from_strategy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../imaging.html">Imaging helpers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.fig_to_array.html">easyiec.imaging.fig_to_array</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.to_uint8.html">easyiec.imaging.to_uint8</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.png_bytes.html">easyiec.imaging.png_bytes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.png_base64.html">easyiec.imaging.png_base64</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.decode_png.html">easyiec.imaging.decode_png</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.resize.html">easyiec.imaging.resize</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.compose_grid.html">easyiec.imaging.compose_grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.image_features.html">easyiec.imaging.image_features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.hsv_to_rgb.html">easyiec.imaging.hsv_to_rgb</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.rgb_to_hsv.html">easyiec.imaging.rgb_to_hsv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.luminance.html">easyiec.imaging.luminance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.text_card.html">easyiec.imaging.text_card</a></li>
+<li class="toctree-l2"><a class="reference internal" href="easyiec.imaging.IMAGE_FEATURES.html">easyiec.imaging.IMAGE_FEATURES</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../core.html" class="nav-link">Core: spaces, queries, feedback, sessions</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">easyiec.core.Feedback</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="easyiec-core-feedback">
+<h1>easyiec.core.Feedback<a class="headerlink" href="#easyiec-core-feedback" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="easyiec.core.Feedback">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">easyiec.core.</span></span><span class="sig-name descname"><span class="pre">Feedback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'unknown'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ranking</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pair_results</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">best</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">worst</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">comment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uncertainty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rationale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">escalated</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">meta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/easyiec/core/feedback.html#Feedback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#easyiec.core.Feedback" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>An evaluator’s answer to a <a class="reference internal" href="easyiec.core.Query.html#easyiec.core.Query" title="easyiec.core.Query"><code class="xref py py-class docutils literal notranslate"><span class="pre">Query</span></code></a>.</p>
+<p>Only the fields of the query’s protocol need to be filled in; the remaining
+ones stay empty. Identifiers refer to <code class="xref py py-attr docutils literal notranslate"><span class="pre">Individual.id</span></code>.</p>
+<dl class="field-list">
+<dt class="field-odd">Attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>selected</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Chosen candidates (<code class="docutils literal notranslate"><span class="pre">select</span></code>; parents in EASY-IEC terms).</p>
+</dd>
+<dt><strong>keep</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Candidates to be carried over unchanged (user-driven elitism).</p>
+</dd>
+<dt><strong>ranking</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Best-to-worst order; a partial ranking lists the top only.</p>
+</dd>
+<dt><strong>ratings</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">{id:</span> <span class="pre">score}</span></code> on the query scale.</p>
+</dd>
+<dt><strong>pair_results</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>)</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">(id_a,</span> <span class="pre">id_b,</span> <span class="pre">outcome)</span></code> with outcome 1 (a wins), 0 (b wins), 0.5 (tie).</p>
+</dd>
+<dt><strong>best, worst</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">best_worst</span></code> answers.</p>
+</dd>
+<dt><strong>line_index</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p>Index of the chosen sample of a <code class="docutils literal notranslate"><span class="pre">line</span></code> query.</p>
+</dd>
+<dt><strong>edits</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">{id:</span> <span class="pre">new_genome}</span></code> direct modifications.</p>
+</dd>
+<dt><strong>comment</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Free text (“brighter, less cluttered”); used for verbal steering.</p>
+</dd>
+<dt><strong>confidence</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p>Self-reported confidence in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+<dt><strong>uncertainty</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">float</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">optional</span></code></span></dt><dd><p>Evaluator-estimated uncertainty in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> (disagreement of panel
+members, inconsistency over permutations, …).</p>
+</dd>
+<dt><strong>rationale</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Explanation (LLM judges, people who type one).</p>
+</dd>
+<dt><strong>stop</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>The evaluator is satisfied and ends the session.</p>
+</dd>
+<dt><strong>escalated</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></span></dt><dd><p>The answer was produced by a person after an AI escalation.</p>
+</dd>
+<dt><strong>positions</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">list</span></code></a> <code class="xref py py-obj docutils literal notranslate"><span class="pre">of</span></code> <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">int</span></code></a></span></dt><dd><p>Identifiers in the order in which they were displayed.</p>
+</dd>
+<dt><strong>cost</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></span></dt><dd><p>Effort spent (<code class="docutils literal notranslate"><span class="pre">queries</span></code>, <code class="docutils literal notranslate"><span class="pre">decisions</span></code>, <code class="docutils literal notranslate"><span class="pre">tokens_in</span></code>, <code class="docutils literal notranslate"><span class="pre">tokens_out</span></code>,
+<code class="docutils literal notranslate"><span class="pre">usd</span></code>, <code class="docutils literal notranslate"><span class="pre">seconds</span></code>, <code class="docutils literal notranslate"><span class="pre">human</span></code>).</p>
+</dd>
+<dt><strong>meta</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></span></dt><dd><p>Anything else (<code class="docutils literal notranslate"><span class="pre">true_utility</span></code> of simulated users, raw LLM output,
+member answers of a panel).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="easyiec.core.Feedback.chosen">
+<span class="sig-name descname"><span class="pre">chosen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/easyiec/core/feedback.html#Feedback.chosen"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#easyiec.core.Feedback.chosen" title="Link to this definition">#</a></dt>
+<dd><p>The ‘winners’: selected/kept, the ranked top, the best, the line choice, pair winners.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easyiec.core.Feedback.order">
+<span class="sig-name descname"><span class="pre">order</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/easyiec/core/feedback.html#Feedback.order"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#easyiec.core.Feedback.order" title="Link to this definition">#</a></dt>
+<dd><p>Candidates from best to worst (ties broken by display order).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easyiec.core.Feedback.to_pairs">
+<span class="sig-name descname"><span class="pre">to_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/easyiec/core/feedback.html#Feedback.to_pairs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#easyiec.core.Feedback.to_pairs" title="Link to this definition">#</a></dt>
+<dd><p>Weighted pairwise preferences <code class="docutils literal notranslate"><span class="pre">(winner,</span> <span class="pre">loser,</span> <span class="pre">weight)</span></code>.</p>
+<p>Ties appear in both directions with weight 0.5. <code class="docutils literal notranslate"><span class="pre">select</span></code> yields every
+chosen ≻ every unchosen; <code class="docutils literal notranslate"><span class="pre">rank</span></code> all ordered pairs of the ranked prefix
+and ranked ≻ unranked; <code class="docutils literal notranslate"><span class="pre">rate</span></code> every pair with different scores
+(weight proportional to the score difference); <code class="docutils literal notranslate"><span class="pre">best_worst</span></code> best ≻
+others ≻ worst; <code class="docutils literal notranslate"><span class="pre">line</span></code> the chosen sample ≻ the other samples; edits add
+edited ≻ original (the edited individual carries <code class="docutils literal notranslate"><span class="pre">meta['edited_from']</span></code>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easyiec.core.Feedback.utilities">
+<span class="sig-name descname"><span class="pre">utilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/easyiec/core/feedback.html#Feedback.utilities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#easyiec.core.Feedback.utilities" title="Link to this definition">#</a></dt>
+<dd><p>A utility in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> for every candidate of <code class="docutils literal notranslate"><span class="pre">query</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">select</span></code>: 1 for chosen and kept, 0 otherwise; <code class="docutils literal notranslate"><span class="pre">rank</span></code>: normalized
+Borda score (unranked candidates share the lowest score); <code class="docutils literal notranslate"><span class="pre">rate</span></code>:
+normalized score; <code class="docutils literal notranslate"><span class="pre">pairs</span></code>: Copeland score (wins + ties/2 over
+comparisons); <code class="docutils literal notranslate"><span class="pre">best_worst</span></code>: 1, 0.5, 0; <code class="docutils literal notranslate"><span class="pre">line</span></code>: closeness in <code class="docutils literal notranslate"><span class="pre">t</span></code>
+to the chosen sample.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="easyiec.core.Feedback.validate">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/easyiec/core/feedback.html#Feedback.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#easyiec.core.Feedback.validate" title="Link to this definition">#</a></dt>
+<dd><p>Check consistency with <code class="docutils literal notranslate"><span class="pre">query</span></code> and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<div class="clearer"></div></section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="easyiec.core.Query.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">easyiec.core.Query</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="easyiec.core.NeedsHuman.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">easyiec.core.NeedsHuman</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#easyiec.core.Feedback"><code class="docutils literal notranslate"><span class="pre">Feedback</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#easyiec.core.Feedback.chosen"><code class="docutils literal notranslate"><span class="pre">Feedback.chosen()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#easyiec.core.Feedback.order"><code class="docutils literal notranslate"><span class="pre">Feedback.order()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#easyiec.core.Feedback.to_pairs"><code class="docutils literal notranslate"><span class="pre">Feedback.to_pairs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#easyiec.core.Feedback.utilities"><code class="docutils literal notranslate"><span class="pre">Feedback.utilities()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#easyiec.core.Feedback.validate"><code class="docutils literal notranslate"><span class="pre">Feedback.validate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/api/generated/easyiec.core.Feedback.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

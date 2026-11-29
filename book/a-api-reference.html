@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API reference · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/a-api-reference.html" />
+<meta property="og:title" content="A API reference · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x14-113000A"></a>API reference</h2>
+<!-- l. 3 --><p class="noindent">This appendix lists every public class and function of <span class="ec-lmtt-10x-x-109">easyiec</span>, module by
+module, with the first sentence of its docstring. The lists are generated from the
+<span class="ec-lmtt-10x-x-109">__all__ </span>attribute of each module by <span class="ec-lmtt-10x-x-109">book/build_api_appendix.py</span>, so they are
+complete by construction; the full signatures, parameters, and attributes are in
+the online documentation and in the docstrings (<span class="ec-lmtt-10x-x-109">help(easyiec.Session)</span>). The
+conventions of the API are described in sections <a href="02-foundations.html#sessions-budgets-and-logs">2.5</a>, <a href="03-interactive-algorithms.html#one-loop-many-strategies">3.1</a> and <a href="05-evaluators.html#one-interface">5.1</a>, the notation of
+the docstrings in table <a href="02-foundations.html#notation">2.1</a>.
+   
+</p>
+<h3 class="sectionHead" id="easyieccore"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x14-114000A.1"></a><span class="ec-lmtt-9">easyiec.core</span><span class="ec-lmr-9">: Core: spaces, queries, feedback, sessions</span></h3>
+<!-- l. 9 --><p class="noindent">
+<a id="x14-114001r1"></a></p>
+<!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-21"><colgroup id="TBL-21-1g"><col id="TBL-21-1"/><col id="TBL-21-2"/><col id="TBL-21-3"/></colgroup>
+<tr id="TBL-21-1-"><td class="td01" colspan="3" id="TBL-21-1-1" style="text-align:left;"></td></tr><tr id="TBL-21-2-"><td class="td01" id="TBL-21-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-21-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-21-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-21-3-"><td class="td01" colspan="3" id="TBL-21-3-1" style="text-align:left;"></td></tr><tr id="TBL-21-5-"><td class="td01" id="TBL-21-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-21-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-21-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-21-14-"><td class="td01" id="TBL-21-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-9">Box</span> </p></td><td class="td11" id="TBL-21-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-9">Axis-aligned
+  box</span>
+<!-- l. 13 --><math display="inline"><mrow>[<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐥</mtext></mstyle>,<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐮</mtext></mstyle>]</mrow></math>
+<span class="ec-lmr-9">with
+  typed,
+  named
+  genes</span> </p></td>
+</tr><tr id="TBL-21-15-"><td class="td01" id="TBL-21-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-9">Individual</span> </p></td><td class="td11" id="TBL-21-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-9">A
+  candidate
+  solution
+  shown
+  to
+  an
+  evaluator</span> </p></td>
+</tr><tr id="TBL-21-16-"><td class="td01" id="TBL-21-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">IdFactory</span> </p></td><td class="td11" id="TBL-21-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-9">Monotone
+  integer
+  identifiers
+  shared
+  by
+  a
+  strategy
+  and
+  its
+  session</span> </p></td>
+</tr><tr id="TBL-21-17-"><td class="td01" id="TBL-21-17-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-9">Query</span> </p></td><td class="td11" id="TBL-21-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-17-3" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-9">A
+  request
+  for
+  evaluation</span> </p></td>
+</tr><tr id="TBL-21-18-"><td class="td01" id="TBL-21-18-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-9">Feedback</span> </p></td><td class="td11" id="TBL-21-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-18-3" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-9">An
+  evaluator’s
+  answer
+  to
+  a
+  Query</span> </p></td>
+</tr><tr id="TBL-21-19-"><td class="td01" id="TBL-21-19-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmtt-9">KINDS</span> </p></td><td class="td11" id="TBL-21-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-21-19-3" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-9">tuple
+  constant</span> </p></td>
+</tr><tr id="TBL-21-20-"><td class="td01" id="TBL-21-20-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-9">NeedsHuman</span> </p></td><td class="td11" id="TBL-21-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-20-3" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-9">Raised
+  by
+  an
+  evaluator
+  that
+  must
+  hand
+  the
+  query
+  over
+  to
+  a
+  person</span> </p></td>
+</tr><tr id="TBL-21-21-"><td class="td01" id="TBL-21-21-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-9">information_bits</span> </p></td><td class="td11" id="TBL-21-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-21-3" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-9">Upper
+  bound
+  of
+  the
+  information
+  (bits)
+  one
+  answer
+  to
+  query
+  can
+  carry</span> </p></td>
+</tr><tr id="TBL-21-22-"><td class="td01" id="TBL-21-22-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-9">Problem</span> </p></td><td class="td11" id="TBL-21-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-22-3" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-9">Base
+  class
+  of
+  interactive
+  optimization
+  problems</span> </p></td>
+</tr><tr id="TBL-21-23-"><td class="td01" id="TBL-21-23-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-9">Session</span> </p></td><td class="td11" id="TBL-21-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-23-3" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-9">An
+  interactive
+  evolutionary
+  computation
+  session</span> </p></td>
+</tr><tr id="TBL-21-24-"><td class="td01" id="TBL-21-24-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-9">Budget</span> </p></td><td class="td11" id="TBL-21-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-24-3" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-9">Stopping
+  rules
+  of
+  a
+  session
+  (any
+  satisfied
+  rule
+  stops
+  it)</span> </p></td>
+</tr><tr id="TBL-21-25-"><td class="td01" id="TBL-21-25-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-9">Result</span> </p></td><td class="td11" id="TBL-21-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-25-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-9">Outcome
+  of
+  run</span> </p></td>
+</tr><tr id="TBL-21-26-"><td class="td01" id="TBL-21-26-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">run</span> </p></td><td class="td11" id="TBL-21-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-26-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-9">One-line
+  interactive
+  run:
+  easyiec.run(problem,
+  strategy,
+  evaluator,
+  generations=20)</span> </p></td>
+</tr><tr id="TBL-21-27-"><td class="td01" id="TBL-21-27-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-9">SessionLog</span> </p></td><td class="td11" id="TBL-21-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-27-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-9">Complete,
+  serializable
+  history
+  of
+  a
+  session</span> </p></td>
+</tr><tr id="TBL-21-28-"><td class="td01" id="TBL-21-28-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-9">Record</span> </p></td><td class="td11" id="TBL-21-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-21-28-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-9">One
+  query–answer
+  exchange</span> </p></td>
+</tr>
+<tr id="TBL-21-11-"><td class="td01" colspan="3" id="TBL-21-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecstrategies"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x14-115000A.2"></a><span class="ec-lmtt-9">easyiec.strategies</span><span class="ec-lmr-9">: Interactive strategies</span></h3>
+<!-- l. 31 --><p class="noindent">
+<a id="x14-115001r2"></a></p>
+<!-- l. 32 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup>
+<tr id="TBL-22-1-"><td class="td01" colspan="3" id="TBL-22-1-1" style="text-align:left;"></td></tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-22-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-22-2-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" colspan="3" id="TBL-22-3-1" style="text-align:left;"></td></tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-22-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-22-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-22-14-"><td class="td01" id="TBL-22-14-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-9">Strategy</span> </p></td><td class="td11" id="TBL-22-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-14-3" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-9">Base
+  class
+  of
+  interactive
+  strategies</span> </p></td>
+</tr><tr id="TBL-22-15-"><td class="td01" id="TBL-22-15-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-9">InteractiveGA</span> </p></td><td class="td11" id="TBL-22-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-15-3" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  genetic
+  algorithm
+  (IGA;
+  Takagi,
+  2001)</span> </p></td>
+</tr><tr id="TBL-22-16-"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-9">InteractiveES</span> </p></td><td class="td11" id="TBL-22-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-16-3" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  evolution
+  strategy
+  with
+  self-adaptive
+  step
+  sizes</span> </p></td>
+</tr><tr id="TBL-22-17-"><td class="td01" id="TBL-22-17-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-9">EasyIEC</span> </p></td><td class="td11" id="TBL-22-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-17-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-9">The
+  EASY-IEC
+  algorithm
+  of
+  the
+  MATLAB
+  toolbox
+  (Madár,
+  Abonyi
+  and
+  Szeifert,
+  2005)</span> </p></td>
+</tr><tr id="TBL-22-18-"><td class="td01" id="TBL-22-18-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-9">Watchmaker</span> </p></td><td class="td11" id="TBL-22-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-18-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-9">Dawkins’s
+  </span><span class="ec-lmri-9">Blind
+  Watchmaker
+  </span><span class="ec-lmr-9">scheme
+  (Dawkins,
+  1986)</span> </p></td>
+</tr><tr id="TBL-22-19-"><td class="td01" id="TBL-22-19-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-9">RandomSearch</span> </p></td><td class="td11" id="TBL-22-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-19-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-9">Baseline:
+  a
+  fresh
+  random
+  gallery
+  every
+  generation;
+  remembers
+  the
+  best
+  choice</span> </p></td>
+</tr><tr id="TBL-22-20-"><td class="td01" id="TBL-22-20-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-9">InteractiveCMAES</span> </p></td><td class="td11" id="TBL-22-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-20-3" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  covariance
+  matrix
+  adaptation
+  evolution
+  strategy</span> </p></td>
+</tr><tr id="TBL-22-21-"><td class="td01" id="TBL-22-21-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-9">InteractivePSO</span> </p></td><td class="td11" id="TBL-22-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-21-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  particle
+  swarm
+  optimization
+  (IPSO;
+  Madár,
+  Abonyi
+  and
+  Szeifert,
+  2005)</span> </p></td>
+</tr><tr id="TBL-22-22-"><td class="td01" id="TBL-22-22-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-9">InteractiveDE</span> </p></td><td class="td11" id="TBL-22-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-22-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  differential
+  evolution
+  with
+  pairwise
+  trial-versus-target
+  duels</span> </p></td>
+</tr><tr id="TBL-22-23-"><td class="td01" id="TBL-22-23-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-9">InteractiveMAPElites</span> </p></td><td class="td11" id="TBL-22-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-23-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  MAP-Elites</span> </p></td>
+</tr><tr id="TBL-22-24-"><td class="td01" id="TBL-22-24-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-9">NoveltyIEC</span> </p></td><td class="td11" id="TBL-22-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-24-3" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  evolution
+  with
+  a
+  novelty
+  filter</span> </p></td>
+</tr><tr id="TBL-22-25-"><td class="td01" id="TBL-22-25-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-9">InteractiveNSGA2</span> </p></td><td class="td11" id="TBL-22-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-25-3" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">NSGA-II
+  whose
+  diversity
+  preservation
+  is
+  steered
+  by
+  the
+  evaluator’s
+  choices</span> </p></td>
+</tr><tr id="TBL-22-26-"><td class="td01" id="TBL-22-26-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-9">PreferentialBO</span> </p></td><td class="td11" id="TBL-22-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-26-3" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-9">Preferential
+  Bayesian
+  optimization
+  with
+  duels
+  against
+  the
+  incumbent</span> </p></td>
+</tr><tr id="TBL-22-27-"><td class="td01" id="TBL-22-27-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-9">SequentialLineSearch</span> </p></td><td class="td11" id="TBL-22-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-27-3" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  line
+  search
+  (Koyama,
+  Sato,
+  Sakamoto
+  and
+  Igarashi,
+  2017)</span> </p></td>
+</tr><tr id="TBL-22-28-"><td class="td01" id="TBL-22-28-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-9">SequentialGallery</span> </p></td><td class="td11" id="TBL-22-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-28-3" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  gallery
+  (Koyama,
+  Sato
+  and
+  Goto,
+  2020)</span> </p></td>
+</tr><tr id="TBL-22-29-"><td class="td01" id="TBL-22-29-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-9">SurrogateAssisted</span> </p></td><td class="td11" id="TBL-22-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-29-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-9">Wrap
+  a
+  strategy
+  with
+  a
+  preference-model
+  pre-screen</span> </p></td>
+</tr><tr id="TBL-22-30-"><td class="td01" id="TBL-22-30-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-9">STRATEGIES</span> </p></td><td class="td11" id="TBL-22-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-30-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-9">dict
+  constant</span> </p></td>
+</tr>
+<tr id="TBL-22-11-"><td class="td01" colspan="3" id="TBL-22-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecpreference"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x14-116000A.3"></a><span class="ec-lmtt-9">easyiec.preference</span><span class="ec-lmr-9">: Preference learning</span></h3>
+<!-- l. 55 --><p class="noindent">
+<a id="x14-116001r3"></a></p>
+<!-- l. 56 --><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/><col id="TBL-23-3"/></colgroup>
+<tr id="TBL-23-1-"><td class="td01" colspan="3" id="TBL-23-1-1" style="text-align:left;"></td></tr><tr id="TBL-23-2-"><td class="td01" id="TBL-23-2-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-23-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-23-2-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-23-3-"><td class="td01" colspan="3" id="TBL-23-3-1" style="text-align:left;"></td></tr><tr id="TBL-23-5-"><td class="td01" id="TBL-23-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-23-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-23-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-23-14-"><td class="td01" id="TBL-23-14-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-9">PreferenceModel</span> </p></td><td class="td11" id="TBL-23-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-23-14-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-9">Interface
+  of
+  preference
+  models</span> </p></td>
+</tr><tr id="TBL-23-15-"><td class="td01" id="TBL-23-15-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-9">LinearBT</span> </p></td><td class="td11" id="TBL-23-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-23-15-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-9">Bradley–Terry
+  model
+  with
+  a
+  linear
+  utility</span>
+<!-- l. 60 --><math display="inline"><mrow>u(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow>⊤</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math></p></td>
+</tr><tr id="TBL-23-16-"><td class="td01" id="TBL-23-16-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-9">KernelBT</span> </p></td><td class="td11" id="TBL-23-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-23-16-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">Nonlinear
+  Bradley–Terry
+  model
+  on
+  random
+  Fourier
+  features
+  (Rahimi
+  and
+  Recht,
+  2007)</span> </p></td>
+</tr><tr id="TBL-23-17-"><td class="td01" id="TBL-23-17-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-9">GPPreference</span> </p></td><td class="td11" id="TBL-23-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-23-17-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-9">Gaussian-process
+  preference
+  learning
+  with
+  a
+  probit
+  likelihood
+  (Chu
+  and
+  Ghahramani,
+  2005)</span> </p></td>
+</tr><tr id="TBL-23-18-"><td class="td01" id="TBL-23-18-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-9">dataset_from_log</span> </p></td><td class="td11" id="TBL-23-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-18-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-9">Item
+  matrix
+  and
+  index
+  pairs
+  from
+  a
+  SessionLog</span> </p></td>
+</tr><tr id="TBL-23-19-"><td class="td01" id="TBL-23-19-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-9">pairs_to_arrays</span> </p></td><td class="td11" id="TBL-23-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-19-3" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-9">Pairs</span>
+<!-- l. 64 --><math display="inline"> →</math>
+<span class="ec-lmr-9">(winner
+  idx,
+  loser
+  idx,
+  weights)
+  arrays,
+  dropping
+  self-pairs</span> </p></td>
+</tr><tr id="TBL-23-20-"><td class="td01" id="TBL-23-20-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-9">bt_scores</span> </p></td><td class="td11" id="TBL-23-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-20-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-9">Bradley–Terry
+  strengths
+  by
+  the
+  MM
+  algorithm
+  (Hunter,
+  2004)</span> </p></td>
+</tr><tr id="TBL-23-21-"><td class="td01" id="TBL-23-21-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmtt-9">copeland</span> </p></td><td class="td11" id="TBL-23-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-21-3" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-9">Copeland
+  score:
+  wins
+  minus
+  losses
+  of
+  pairwise
+  majority
+  contests</span> </p></td>
+</tr><tr id="TBL-23-22-"><td class="td01" id="TBL-23-22-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmtt-9">borda</span> </p></td><td class="td11" id="TBL-23-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-22-3" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-9">Borda
+  count
+  of
+  (possibly
+  partial)
+  rankings;
+  unranked
+  items
+  share
+  the
+  remaining
+  points</span> </p></td>
+</tr><tr id="TBL-23-23-"><td class="td01" id="TBL-23-23-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmtt-9">kemeny</span> </p></td><td class="td11" id="TBL-23-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-23-3" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-9">Kemeny–Young
+  consensus
+  ranking
+  (exact
+  up
+  to
+  exact_max
+  items,
+  else
+  Borda
+  +
+  local
+  search)</span> </p></td>
+</tr><tr id="TBL-23-24-"><td class="td01" id="TBL-23-24-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmtt-9">elo</span> </p></td><td class="td11" id="TBL-23-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-24-3" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  Elo
+  ratings
+  (Elo,
+  1978)
+  in
+  the
+  order
+  the
+  comparisons
+  were
+  made</span> </p></td>
+</tr><tr id="TBL-23-25-"><td class="td01" id="TBL-23-25-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-9">aggregate_rankings</span> </p></td><td class="td11" id="TBL-23-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-25-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-9">Consensus
+  order
+  of
+  several
+  rankings
+  (borda,
+  kemeny,
+  bt,
+  copeland)</span> </p></td>
+</tr><tr id="TBL-23-26-"><td class="td01" id="TBL-23-26-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-9">win_matrix</span> </p></td><td class="td11" id="TBL-23-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-26-3" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-9">W[i,
+  j]
+  =
+  total
+  weight
+  of
+  items[i]
+  beating
+  items[j]</span> </p></td>
+</tr><tr id="TBL-23-27-"><td class="td01" id="TBL-23-27-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmtt-9">cyclic_triads</span> </p></td><td class="td11" id="TBL-23-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-27-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  intransitive
+  (cyclic)
+  triads
+  and
+  Kendall–Babington
+  Smith
+  consistency</span>
+<!-- l. 72 --><math display="inline">ζ</math></p></td>
+</tr>
+<tr id="TBL-23-11-"><td class="td01" colspan="3" id="TBL-23-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecevaluators"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x14-117000A.4"></a><span class="ec-lmtt-9">easyiec.evaluators</span><span class="ec-lmr-9">: Evaluators</span></h3>
+<!-- l. 76 --><p class="noindent">
+<a id="x14-117001r4"></a></p>
+<!-- l. 77 --><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/><col id="TBL-24-3"/></colgroup>
+<tr id="TBL-24-1-"><td class="td01" colspan="3" id="TBL-24-1-1" style="text-align:left;"></td></tr><tr id="TBL-24-2-"><td class="td01" id="TBL-24-2-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-24-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-24-2-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-24-3-"><td class="td01" colspan="3" id="TBL-24-3-1" style="text-align:left;"></td></tr><tr id="TBL-24-5-"><td class="td01" id="TBL-24-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-24-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-24-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-24-14-"><td class="td01" id="TBL-24-14-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-9">Evaluator</span> </p></td><td class="td11" id="TBL-24-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-14-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-9">Base
+  class:
+  evaluate(query)
+  -&gt;
+  Feedback</span> </p></td>
+</tr><tr id="TBL-24-15-"><td class="td01" id="TBL-24-15-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-9">CallbackEvaluator</span> </p></td><td class="td11" id="TBL-24-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-15-3" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-9">Wrap
+  a
+  function
+  query
+  -&gt;
+  Feedback
+  (custom
+  GUIs,
+  web
+  services,
+  experiments)</span> </p></td>
+</tr><tr id="TBL-24-16-"><td class="td01" id="TBL-24-16-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmtt-9">MetricEvaluator</span> </p></td><td class="td11" id="TBL-24-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-16-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-9">Deterministic
+  evaluator
+  from
+  a
+  numeric
+  criterion
+  (computational
+  aesthetics,
+  KPIs)</span> </p></td>
+</tr><tr id="TBL-24-17-"><td class="td01" id="TBL-24-17-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-9">RecordingEvaluator</span> </p></td><td class="td11" id="TBL-24-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-17-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-9">Pass-through
+  that
+  records
+  every
+  query–answer
+  pair
+  (for
+  replays
+  and
+  audits)</span> </p></td>
+</tr><tr id="TBL-24-18-"><td class="td01" id="TBL-24-18-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmtt-9">ReplayEvaluator</span> </p></td><td class="td11" id="TBL-24-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-18-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-9">Answer
+  queries
+  from
+  a
+  recorded
+  list
+  (deterministic
+  re-runs
+  and
+  tests)</span> </p></td>
+</tr><tr id="TBL-24-19-"><td class="td01" id="TBL-24-19-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtt-9">feedback_from_scores</span> </p></td><td class="td11" id="TBL-24-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-19-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-9">Answer
+  query
+  from
+  perceived
+  scores
+  {id:
+  score
+  in
+  [0,
+  1]}</span> </p></td>
+</tr><tr id="TBL-24-20-"><td class="td01" id="TBL-24-20-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-9">SimulatedUser</span> </p></td><td class="td11" id="TBL-24-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-20-3" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-9">A
+  user
+  model
+  with
+  a
+  hidden
+  target</span> </p></td>
+</tr><tr id="TBL-24-21-"><td class="td01" id="TBL-24-21-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-9">make_crowd</span> </p></td><td class="td11" id="TBL-24-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-21-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-9">Heterogeneous
+  simulated
+  users
+  whose
+  targets
+  scatter
+  around
+  a
+  common
+  one</span> </p></td>
+</tr><tr id="TBL-24-22-"><td class="td01" id="TBL-24-22-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-9">LLMJudge</span> </p></td><td class="td11" id="TBL-24-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-22-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-9">An
+  LLM/VLM
+  acting
+  as
+  the
+  evaluator
+  of
+  an
+  IEC
+  session</span> </p></td>
+</tr><tr id="TBL-24-23-"><td class="td01" id="TBL-24-23-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-9">MockJudgeClient</span> </p></td><td class="td11" id="TBL-24-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-23-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-9">Scorer-driven
+  fake
+  LLM</span> </p></td>
+</tr><tr id="TBL-24-24-"><td class="td01" id="TBL-24-24-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-9">AnthropicClient</span> </p></td><td class="td11" id="TBL-24-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-24-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-9">Claude
+  through
+  the
+  Anthropic
+  Messages
+  API</span> </p></td>
+</tr><tr id="TBL-24-25-"><td class="td01" id="TBL-24-25-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-9">OpenAIClient</span> </p></td><td class="td11" id="TBL-24-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-25-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-9">OpenAI
+  Chat
+  Completions
+  (and
+  compatible
+  endpoints
+  through
+  base_url)</span> </p></td>
+</tr><tr id="TBL-24-26-"><td class="td01" id="TBL-24-26-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-9">GeminiClient</span> </p></td><td class="td11" id="TBL-24-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-26-3" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-9">Google
+  Gemini
+  generateContent
+  with
+  inline
+  PNG
+  data
+  and
+  JSON
+  responses</span> </p></td>
+</tr><tr id="TBL-24-27-"><td class="td01" id="TBL-24-27-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-9">OllamaClient</span> </p></td><td class="td11" id="TBL-24-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-27-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-9">A
+  local
+  model
+  served
+  by
+  Ollama
+  (http://localhost:11434)</span> </p></td>
+</tr><tr id="TBL-24-28-"><td class="td01" id="TBL-24-28-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-9">CachedClient</span> </p></td><td class="td11" id="TBL-24-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-28-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-9">Disk
+  cache
+  in
+  front
+  of
+  any
+  client:
+  identical
+  requests
+  are
+  answered
+  from
+  file</span> </p></td>
+</tr><tr id="TBL-24-29-"><td class="td01" id="TBL-24-29-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-9">make_client</span> </p></td><td class="td11" id="TBL-24-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-29-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-9">Create
+  a
+  client:
+  make_client("anthropic",
+  "claude-haiku-5-5",
+  cache=".cache")</span> </p></td>
+</tr><tr id="TBL-24-30-"><td class="td01" id="TBL-24-30-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-9">Panel</span> </p></td><td class="td11" id="TBL-24-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-30-3" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-9">Ask
+  several
+  evaluators
+  and
+  aggregate</span> </p></td>
+</tr><tr id="TBL-24-31-"><td class="td01" id="TBL-24-31-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-9">PersonaPanel</span> </p></td><td class="td11" id="TBL-24-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-31-3" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-9">A
+  panel
+  of
+  LLM
+  judges
+  sharing
+  one
+  client
+  but
+  differing
+  in
+  persona</span> </p></td>
+</tr><tr id="TBL-24-32-"><td class="td01" id="TBL-24-32-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-9">kendall_w</span> </p></td><td class="td11" id="TBL-24-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-32-3" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-9">Kendall’s
+  coefficient
+  of
+  concordance
+  of
+  m
+  rankers</span>
+<!-- l. 98 --><math display="inline">×</math>
+<span class="ec-lmr-9">n
+  items
+  (ranks
+  1..n)</span> </p></td>
+</tr><tr id="TBL-24-33-"><td class="td01" id="TBL-24-33-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-9">EscalationEvaluator</span> </p></td><td class="td11" id="TBL-24-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-33-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-9">Answer
+  with
+  an
+  AI
+  evaluator;
+  escalate
+  uncertain
+  queries
+  to
+  a
+  person</span> </p></td>
+</tr><tr id="TBL-24-34-"><td class="td01" id="TBL-24-34-1" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmtt-9">disagreement</span> </p></td><td class="td11" id="TBL-24-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-34-3" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-9">Protocol-aware
+  disagreement
+  in
+  [0,
+  1]
+  between
+  two
+  answers
+  to
+  query</span> </p></td>
+</tr><tr id="TBL-24-35-"><td class="td01" id="TBL-24-35-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmtt-9">HumanProxy</span> </p></td><td class="td11" id="TBL-24-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-35-3" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-9">Stands
+  for
+  a
+  person
+  in
+  an
+  event-driven
+  front
+  end:
+  raises
+  NeedsHuman</span> </p></td>
+</tr><tr id="TBL-24-36-"><td class="td01" id="TBL-24-36-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-9">ConsoleEvaluator</span> </p></td><td class="td11" id="TBL-24-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-36-3" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-9">Terminal
+  front
+  end:
+  saves
+  the
+  gallery
+  as
+  a
+  PNG
+  and
+  reads
+  the
+  answer
+  from
+  input()</span> </p></td>
+</tr><tr id="TBL-24-37-"><td class="td01" id="TBL-24-37-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-9">VerbalSteering</span> </p></td><td class="td11" id="TBL-24-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-24-37-3" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-9">Convert
+  comments
+  into
+  unit-cube
+  directions</span> </p></td>
+</tr>
+<tr id="TBL-24-11-"><td class="td01" colspan="3" id="TBL-24-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecproblems"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x14-118000A.5"></a><span class="ec-lmtt-9">easyiec.problems</span><span class="ec-lmr-9">: Problems</span></h3>
+<!-- l. 107 --><p class="noindent">
+<a id="x14-118001r5"></a></p>
+<!-- l. 108 --><div class="longtable"> <table class="longtable" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/></colgroup>
+<tr id="TBL-25-1-"><td class="td01" colspan="3" id="TBL-25-1-1" style="text-align:left;"></td></tr><tr id="TBL-25-2-"><td class="td01" id="TBL-25-2-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-25-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-25-2-3" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-25-3-"><td class="td01" colspan="3" id="TBL-25-3-1" style="text-align:left;"></td></tr><tr id="TBL-25-5-"><td class="td01" id="TBL-25-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-25-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-25-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-25-14-"><td class="td01" id="TBL-25-14-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-9">PROBLEMS</span> </p></td><td class="td11" id="TBL-25-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-25-14-3" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-9">dict
+  constant</span> </p></td>
+</tr><tr id="TBL-25-15-"><td class="td01" id="TBL-25-15-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmtt-9">make</span> </p></td><td class="td11" id="TBL-25-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-15-3" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-9">Instantiate
+  a
+  problem
+  by
+  registry
+  name:
+  make("julia")</span> </p></td>
+</tr><tr id="TBL-25-16-"><td class="td01" id="TBL-25-16-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmtt-9">list_problems</span> </p></td><td class="td11" id="TBL-25-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-16-3" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-9">Overview
+  table
+  (pandas)
+  of
+  the
+  problem
+  library</span> </p></td>
+</tr><tr id="TBL-25-17-"><td class="td01" id="TBL-25-17-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmtt-9">SyntheticPreference</span> </p></td><td class="td11" id="TBL-25-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-17-3" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-9">A
+  hidden
+  utility
+  over</span>
+<!-- l. 114 --><math display="inline"><msup><mrow>[0,1]</mrow><mrow>d</mrow></msup></math>
+<span class="ec-lmr-9">for
+  fast
+  algorithm
+  benchmarks</span> </p></td>
+</tr><tr id="TBL-25-18-"><td class="td01" id="TBL-25-18-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmtt-9">CurveMatching</span> </p></td><td class="td11" id="TBL-25-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-18-3" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-9">Match
+  a
+  hidden
+  target
+  curve;
+  the
+  phenotype
+  is
+  a
+  plotted
+  Fourier
+  series</span> </p></td>
+</tr><tr id="TBL-25-19-"><td class="td01" id="TBL-25-19-1" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmtt-9">PIDTuning</span> </p></td><td class="td11" id="TBL-25-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-19-3" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-9">PID
+  control
+  of
+  a
+  first-order-plus-dead-time
+  process</span>
+<!-- l. 116 --><math display="inline"><mrow>G(s) = K<msup><mrow>e</mrow><mrow>−𝜃s</mrow></msup>∕(τs + 1)</mrow></math></p></td>
+</tr><tr id="TBL-25-20-"><td class="td01" id="TBL-25-20-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmtt-9">CSTRControl</span> </p></td><td class="td11" id="TBL-25-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-20-3" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-9">Temperature
+  control
+  of
+  an
+  exothermic
+  continuous
+  stirred-tank
+  reactor</span> </p></td>
+</tr><tr id="TBL-25-21-"><td class="td01" id="TBL-25-21-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtt-9">BeerFermentation</span> </p></td><td class="td11" id="TBL-25-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-21-3" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-9">Design
+  of
+  a
+  fermentation
+  temperature
+  profile</span> </p></td>
+</tr><tr id="TBL-25-22-"><td class="td01" id="TBL-25-22-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmtt-9">FuzzyPartitionDesign</span> </p></td><td class="td11" id="TBL-25-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-22-3" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-9">Interpretable
+  fuzzy
+  partitions
+  of
+  a
+  variable
+  (five
+  linguistic
+  terms
+  on
+  [0,
+  1])</span> </p></td>
+</tr><tr id="TBL-25-23-"><td class="td01" id="TBL-25-23-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmtt-9">PathPlanning</span> </p></td><td class="td11" id="TBL-25-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-23-3" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-9">A
+  robot
+  path
+  through
+  a
+  field
+  of
+  circular
+  obstacles</span> </p></td>
+</tr><tr id="TBL-25-24-"><td class="td01" id="TBL-25-24-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmtt-9">ImageEnhancement</span> </p></td><td class="td11" id="TBL-25-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-24-3" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-9">Photo
+  colour
+  grading
+  with
+  an
+  eleven-parameter
+  pipeline</span> </p></td>
+</tr><tr id="TBL-25-25-"><td class="td01" id="TBL-25-25-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmtt-9">ImageSegmentation</span> </p></td><td class="td11" id="TBL-25-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-25-3" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-9">Threshold-and-morphology
+  segmentation
+  of
+  a
+  synthetic
+  microscopy
+  scene
+  with
+  known
+  ground
+  truth</span> </p></td>
+</tr><tr id="TBL-25-26-"><td class="td01" id="TBL-25-26-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-9">JuliaSet</span> </p></td><td class="td11" id="TBL-25-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-26-3" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-9">Filled
+  Julia
+  sets</span>
+<!-- l. 123 --><math display="inline"><mrow>z↦<msup><mrow>z</mrow><mrow>2</mrow></msup> + c</mrow></math>
+<span class="ec-lmr-9">with
+  smooth
+  escape-time
+  colouring</span> </p></td>
+</tr><tr id="TBL-25-27-"><td class="td01" id="TBL-25-27-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmtt-9">StrangeAttractor</span> </p></td><td class="td11" id="TBL-25-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-27-3" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-9">Clifford
+  and
+  Peter
+  de
+  Jong
+  attractors
+  rendered
+  as
+  log-density
+  images</span> </p></td>
+</tr><tr id="TBL-25-28-"><td class="td01" id="TBL-25-28-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmtt-9">IFSFractal</span> </p></td><td class="td11" id="TBL-25-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-28-3" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-9">Iterated
+  function
+  systems
+  (Hutchinson,
+  1981;
+  Barnsley,
+  1988)
+  drawn
+  by
+  the
+  chaos
+  game</span> </p></td>
+</tr><tr id="TBL-25-29-"><td class="td01" id="TBL-25-29-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmtt-9">FractalFlame</span> </p></td><td class="td11" id="TBL-25-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-29-3" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmr-9">Fractal
+  flames
+  (Draves
+  and
+  Reckase,
+  2008):
+  nonlinear
+  IFS
+  with
+  log-density
+  colouring</span> </p></td>
+</tr><tr id="TBL-25-30-"><td class="td01" id="TBL-25-30-1" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmtt-9">CPPNArt</span> </p></td><td class="td11" id="TBL-25-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-30-3" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-9">Images
+  from
+  compositional
+  pattern-producing
+  networks
+  (Stanley,
+  2007),
+  as
+  in
+  Picbreeder</span> </p></td>
+</tr><tr id="TBL-25-31-"><td class="td01" id="TBL-25-31-1" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmtt-9">Harmonograph</span> </p></td><td class="td11" id="TBL-25-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-31-3" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmr-9">Harmonograph
+  drawings:
+  two
+  damped
+  pendulums
+  per
+  axis</span> </p></td>
+</tr><tr id="TBL-25-32-"><td class="td01" id="TBL-25-32-1" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmtt-9">Biomorph</span> </p></td><td class="td11" id="TBL-25-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-32-3" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmr-9">Dawkins’s
+  biomorphs
+  (</span><span class="ec-lmri-9">The
+  Blind
+  Watchmaker</span><span class="ec-lmr-9">,
+  1986)</span> </p></td>
+</tr><tr id="TBL-25-33-"><td class="td01" id="TBL-25-33-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmtt-9">LSystemPlant</span> </p></td><td class="td11" id="TBL-25-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-33-3" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-9">Bracketed
+  L-system
+  plants
+  (Prusinkiewicz
+  and
+  Lindenmayer,
+  1990,
+  Fig</span> </p></td>
+</tr><tr id="TBL-25-34-"><td class="td01" id="TBL-25-34-1" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmtt-9">CellularAutomaton</span> </p></td><td class="td11" id="TBL-25-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-34-3" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmr-9">One-dimensional,
+  three-state
+  totalistic
+  cellular
+  automata
+  (Wolfram,
+  1984)
+  as
+  space–time
+  images</span> </p></td>
+</tr><tr id="TBL-25-35-"><td class="td01" id="TBL-25-35-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmtt-9">SuperShape</span> </p></td><td class="td11" id="TBL-25-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-35-3" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-9">Nested
+  superformula
+  shapes
+  (Gielis,
+  2003)</span> </p></td>
+</tr><tr id="TBL-25-36-"><td class="td01" id="TBL-25-36-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmtt-9">ColorPalette</span> </p></td><td class="td11" id="TBL-25-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-36-3" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-9">Five-colour
+  palettes
+  previewed
+  on
+  a
+  dashboard
+  card</span> </p></td>
+</tr><tr id="TBL-25-37-"><td class="td01" id="TBL-25-37-1" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmtt-9">ChartStyle</span> </p></td><td class="td11" id="TBL-25-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-37-3" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmr-9">Styles
+  of
+  a
+  small
+  line/bar
+  chart
+  (colours,
+  widths,
+  grid,
+  fonts,
+  chart
+  type)</span> </p></td>
+</tr><tr id="TBL-25-38-"><td class="td01" id="TBL-25-38-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmtt-9">ChernoffFace</span> </p></td><td class="td11" id="TBL-25-38-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-38-3" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-9">Chernoff
+  faces
+  (Chernoff,
+  1973):
+  facial
+  features
+  as
+  design
+  variables</span> </p></td>
+</tr><tr id="TBL-25-39-"><td class="td01" id="TBL-25-39-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmtt-9">GraphLayout</span> </p></td><td class="td11" id="TBL-25-39-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-39-3" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-9">Aesthetic
+  drawing
+  of
+  a
+  network
+  (Zachary’s
+  karate
+  club,
+  Zachary
+  1977,
+  via
+  networkx)</span> </p></td>
+</tr><tr id="TBL-25-40-"><td class="td01" id="TBL-25-40-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmtt-9">Melody</span> </p></td><td class="td11" id="TBL-25-40-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-40-3" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-9">Sixteen-step
+  melodies
+  in
+  a
+  chosen
+  scale</span> </p></td>
+</tr><tr id="TBL-25-41-"><td class="td01" id="TBL-25-41-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-9">TextDesign</span> </p></td><td class="td11" id="TBL-25-41-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-41-3" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-9">Short
+  texts
+  (slogans,
+  taglines)
+  for
+  a
+  given
+  topic</span> </p></td>
+</tr><tr id="TBL-25-42-"><td class="td01" id="TBL-25-42-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmtt-9">response_metrics</span> </p></td><td class="td11" id="TBL-25-42-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-42-3" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-9">IAE,
+  overshoot
+  (%),
+  settling
+  time
+  and
+  input
+  total
+  variation
+  of
+  a
+  setpoint
+  response
+  on
+  [t0,
+  t1)</span> </p></td>
+</tr><tr id="TBL-25-43-"><td class="td01" id="TBL-25-43-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmtt-9">contrast_ratio</span> </p></td><td class="td11" id="TBL-25-43-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-43-3" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-9">WCAG
+  2.1
+  contrast
+  ratio</span>
+<!-- l. 140 --><math display="inline"><mrow>(<msub><mrow>L</mrow><mrow>1</mrow></msub> + 0.05)∕(<msub><mrow>L</mrow><mrow>2</mrow></msub> + 0.05)</mrow></math>
+<span class="ec-lmr-9">(1
+  to
+  21)</span> </p></td>
+</tr><tr id="TBL-25-44-"><td class="td01" id="TBL-25-44-1" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmtt-9">relative_luminance</span> </p></td><td class="td11" id="TBL-25-44-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-44-3" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmr-9">WCAG
+  2.1
+  relative
+  luminance
+  of
+  an
+  sRGB
+  colour
+  in
+  [0,
+  1]</span> </p></td>
+</tr><tr id="TBL-25-45-"><td class="td01" id="TBL-25-45-1" style="text-align:left;">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmtt-9">synthetic_cells</span> </p></td><td class="td11" id="TBL-25-45-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-45-3" style="text-align:left;">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmr-9">A
+  microscopy-like
+  scene
+  with
+  its
+  true
+  mask</span> </p></td>
+</tr><tr id="TBL-25-46-"><td class="td01" id="TBL-25-46-1" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmtt-9">synthetic_photo</span> </p></td><td class="td11" id="TBL-25-46-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-46-3" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-9">A
+  procedurally
+  generated
+  landscape
+  (sky,
+  sun,
+  hills,
+  lake,
+  trees)
+  in
+  [0,
+  1]</span> </p></td>
+</tr><tr id="TBL-25-47-"><td class="td01" id="TBL-25-47-1" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmtt-9">TemplateText</span> </p></td><td class="td11" id="TBL-25-47-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-47-3" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmr-9">Offline
+  representation
+  of
+  short
+  texts
+  (template
+  generation,
+  lexical
+  operators)</span> </p></td>
+</tr><tr id="TBL-25-48-"><td class="td01" id="TBL-25-48-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmtt-9">LLMText</span> </p></td><td class="td11" id="TBL-25-48-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-25-48-3" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmr-9">LLM-based
+  generation,
+  mutation
+  and
+  crossover
+  of
+  texts
+  (with
+  an
+  offline
+  fallback)</span> </p></td>
+</tr>
+<tr id="TBL-25-11-"><td class="td01" colspan="3" id="TBL-25-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecvalidation"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x14-119000A.6"></a><span class="ec-lmtt-9">easyiec.validation</span><span class="ec-lmr-9">: Evaluation and validation</span></h3>
+<!-- l. 149 --><p class="noindent">
+<a id="x14-119001r6"></a></p>
+<!-- l. 150 --><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/></colgroup>
+<tr id="TBL-26-1-"><td class="td01" colspan="3" id="TBL-26-1-1" style="text-align:left;"></td></tr><tr id="TBL-26-2-"><td class="td01" id="TBL-26-2-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-26-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-26-2-3" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-26-3-"><td class="td01" colspan="3" id="TBL-26-3-1" style="text-align:left;"></td></tr><tr id="TBL-26-5-"><td class="td01" id="TBL-26-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-26-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-26-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-26-14-"><td class="td01" id="TBL-26-14-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmtt-9">kendall_tau</span> </p></td><td class="td11" id="TBL-26-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-14-3" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-9">Kendall’s</span>
+<!-- l. 153 --><math display="inline">τ</math><span class="ec-lmr-9">-b
+  between
+  two
+  score
+  vectors
+  (ties
+  handled)</span> </p></td>
+</tr><tr id="TBL-26-15-"><td class="td01" id="TBL-26-15-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmtt-9">spearman_rho</span> </p></td><td class="td11" id="TBL-26-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-15-3" style="text-align:left;"> <!-- l. 155 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-16-"><td class="td01" id="TBL-26-16-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmtt-9">rbo</span> </p></td><td class="td11" id="TBL-26-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-16-3" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-9">Rank-biased
+  overlap
+  of
+  two
+  (possibly
+  partial)
+  rankings
+  (Webber,
+  Moffat
+  and
+  Zobel,
+  2010),
+  extrapolated</span> </p></td>
+</tr><tr id="TBL-26-17-"><td class="td01" id="TBL-26-17-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmtt-9">topk_overlap</span> </p></td><td class="td11" id="TBL-26-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-17-3" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-9">Jaccard
+  overlap
+  of
+  the
+  top-k
+  items
+  of
+  two
+  rankings</span> </p></td>
+</tr><tr id="TBL-26-18-"><td class="td01" id="TBL-26-18-1" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmtt-9">cohen_kappa</span> </p></td><td class="td11" id="TBL-26-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-18-3" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmr-9">Cohen’s</span>
+<!-- l. 157 --><math display="inline">κ</math><span class="ec-lmr-9">;
+  weights="linear"
+  or
+  "quadratic"
+  for
+  ordinal
+  labels</span> </p></td>
+</tr><tr id="TBL-26-19-"><td class="td01" id="TBL-26-19-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmtt-9">fleiss_kappa</span> </p></td><td class="td11" id="TBL-26-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-19-3" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmr-9">Fleiss’</span>
+<!-- l. 158 --><math display="inline">κ</math>
+<span class="ec-lmr-9">from
+  an
+  items</span>
+<!-- l. 158 --><math display="inline">×</math>
+<span class="ec-lmr-9">categories
+  count
+  table
+  (equal
+  raters
+  per
+  item)</span> </p></td>
+</tr><tr id="TBL-26-20-"><td class="td01" id="TBL-26-20-1" style="text-align:left;">
+<!-- l. 159 --><p class="noindent"><span class="ec-lmtt-9">krippendorff_alpha</span> </p></td><td class="td11" id="TBL-26-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-20-3" style="text-align:left;">
+<!-- l. 159 --><p class="noindent"><span class="ec-lmr-9">Krippendorff’s</span>
+<!-- l. 159 --><math display="inline">α</math>
+<span class="ec-lmr-9">for
+  a
+  raters</span>
+<!-- l. 159 --><math display="inline">×</math>
+<span class="ec-lmr-9">units
+  array
+  with
+  NaN
+  for
+  missing
+  values</span> </p></td>
+</tr><tr id="TBL-26-21-"><td class="td01" id="TBL-26-21-1" style="text-align:left;">
+<!-- l. 160 --><p class="noindent"><span class="ec-lmtt-9">kendall_w</span> </p></td><td class="td11" id="TBL-26-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-21-3" style="text-align:left;">
+<!-- l. 160 --><p class="noindent"><span class="ec-lmr-9">Kendall’s
+  coefficient
+  of
+  concordance
+  of
+  m
+  rankers</span>
+<!-- l. 160 --><math display="inline">×</math>
+<span class="ec-lmr-9">n
+  items
+  (ranks
+  1..n)</span> </p></td>
+</tr><tr id="TBL-26-22-"><td class="td01" id="TBL-26-22-1" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmtt-9">icc</span> </p></td><td class="td11" id="TBL-26-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-22-3" style="text-align:left;">
+<!-- l. 161 --><p class="noindent"><span class="ec-lmr-9">Intraclass
+  correlation
+  of
+  a
+  units</span>
+<!-- l. 161 --><math display="inline">×</math>
+<span class="ec-lmr-9">raters
+  matrix
+  (Shrout
+  and
+  Fleiss,
+  1979)</span> </p></td>
+</tr><tr id="TBL-26-23-"><td class="td01" id="TBL-26-23-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmtt-9">feedback_agreement</span> </p></td><td class="td11" id="TBL-26-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-23-3" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-9">Agreement
+  in
+  [0,
+  1]
+  of
+  two
+  answers
+  to
+  the
+  same
+  query
+  (1</span>
+<!-- l. 162 --><math display="inline">−</math>
+<span class="ec-lmr-9">protocol-aware
+  disagreement)</span> </p></td>
+</tr><tr id="TBL-26-24-"><td class="td01" id="TBL-26-24-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmtt-9">pairwise_agreement_matrix</span> </p></td><td class="td11" id="TBL-26-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-24-3" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-9">Mean
+  answer
+  agreement
+  between
+  evaluators</span> </p></td>
+</tr><tr id="TBL-26-25-"><td class="td01" id="TBL-26-25-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmtt-9">position_consistency</span> </p></td><td class="td11" id="TBL-26-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-25-3" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmr-9">Swap
+  test
+  on
+  random
+  pairs</span> </p></td>
+</tr><tr id="TBL-26-26-"><td class="td01" id="TBL-26-26-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmtt-9">position_bias</span> </p></td><td class="td11" id="TBL-26-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-26-3" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-9">Choice
+  rate
+  by
+  display
+  position
+  in
+  a
+  session
+  log,
+  with
+  a</span>
+<!-- l. 165 --><math display="inline">χ</math><!-- l. 165 --><math display="inline"><msup><mrow></mrow><mrow>2</mrow></msup></math>
+<span class="ec-lmr-9">test
+  of
+  uniformity</span> </p></td>
+</tr><tr id="TBL-26-27-"><td class="td01" id="TBL-26-27-1" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmtt-9">self_consistency</span> </p></td><td class="td11" id="TBL-26-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-27-3" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmr-9">Mean
+  pairwise
+  agreement
+  of
+  repeated
+  answers
+  to
+  the
+  same
+  queries</span> </p></td>
+</tr><tr id="TBL-26-28-"><td class="td01" id="TBL-26-28-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmtt-9">transitivity</span> </p></td><td class="td11" id="TBL-26-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-28-3" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmr-9">Round-robin
+  duels
+  among
+  n_items
+  candidates;
+  cyclic
+  triads
+  and
+  consistency</span>
+<!-- l. 167 --><math display="inline">ζ</math></p></td>
+</tr><tr id="TBL-26-29-"><td class="td01" id="TBL-26-29-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmtt-9">psychometric_audit</span> </p></td><td class="td11" id="TBL-26-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-29-3" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmr-9">Measure
+  how
+  well
+  an
+  evaluator
+  discriminates
+  a
+  controlled
+  attribute</span> </p></td>
+</tr><tr id="TBL-26-30-"><td class="td01" id="TBL-26-30-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmtt-9">PsychometricResult</span> </p></td><td class="td11" id="TBL-26-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-26-30-3" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-9">Fitted
+  2AFC
+  psychometric
+  function
+  (Weibull
+  with
+  lapse
+  rate;
+  Wichmann
+  and
+  Hill,
+  2001)</span> </p></td>
+</tr><tr id="TBL-26-31-"><td class="td01" id="TBL-26-31-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmtt-9">calibration</span> </p></td><td class="td11" id="TBL-26-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-31-3" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-9">Expected
+  calibration
+  error
+  and
+  the
+  reliability
+  table
+  of
+  self-reported
+  confidence</span> </p></td>
+</tr><tr id="TBL-26-32-"><td class="td01" id="TBL-26-32-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmtt-9">scale_usage</span> </p></td><td class="td11" id="TBL-26-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-32-3" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-9">How
+  an
+  evaluator
+  uses
+  a
+  rating
+  scale:
+  entropy
+  (bits,
+  normalized),
+  range
+  used,
+  mean
+  and
+  spread</span> </p></td>
+</tr><tr id="TBL-26-33-"><td class="td01" id="TBL-26-33-1" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmtt-9">audit_judge</span> </p></td><td class="td11" id="TBL-26-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-33-3" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmr-9">Swap
+  test,
+  transitivity,
+  self-consistency
+  and
+  (optionally)
+  a
+  psychometric
+  audit
+  in
+  one
+  call</span> </p></td>
+</tr><tr id="TBL-26-34-"><td class="td01" id="TBL-26-34-1" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmtt-9">JudgeAudit</span> </p></td><td class="td11" id="TBL-26-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-26-34-3" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmr-9">Results
+  of
+  audit_judge</span> </p></td>
+</tr><tr id="TBL-26-35-"><td class="td01" id="TBL-26-35-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmtt-9">make_individuals</span> </p></td><td class="td11" id="TBL-26-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-35-3" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-9">Wrap
+  genomes
+  as
+  individuals
+  with
+  fresh
+  identifiers
+  (for
+  audits
+  outside
+  sessions)</span> </p></td>
+</tr><tr id="TBL-26-36-"><td class="td01" id="TBL-26-36-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmtt-9">alt_test</span> </p></td><td class="td11" id="TBL-26-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-36-3" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-9">The
+  alternative
+  annotator
+  test</span> </p></td>
+</tr><tr id="TBL-26-37-"><td class="td01" id="TBL-26-37-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmtt-9">AltTestResult</span> </p></td><td class="td11" id="TBL-26-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-26-37-3" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-9">AltTestResult(omega:
+  ’float’,
+  rho:
+  ’float’,
+  passed:
+  ’bool’,
+  epsilon:
+  ’float’,
+  table:
+  ’object’)</span> </p></td>
+</tr><tr id="TBL-26-38-"><td class="td01" id="TBL-26-38-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-9">benjamini_yekutieli</span> </p></td><td class="td11" id="TBL-26-38-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-38-3" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-9">Rejections
+  of
+  the
+  Benjamini–Yekutieli
+  step-up
+  procedure
+  (valid
+  under
+  arbitrary
+  dependence)</span> </p></td>
+</tr><tr id="TBL-26-39-"><td class="td01" id="TBL-26-39-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-9">ppi_mean</span> </p></td><td class="td11" id="TBL-26-39-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-39-3" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-9">Prediction-powered
+  estimate
+  and
+  confidence
+  interval
+  of
+  a
+  population
+  mean</span> </p></td>
+</tr><tr id="TBL-26-40-"><td class="td01" id="TBL-26-40-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-9">labels_from_records</span> </p></td><td class="td11" id="TBL-26-40-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-40-3" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-9">Item-level
+  labels
+  of
+  evaluator
+  name
+  from
+  [(query,
+  {name:
+  Feedback})]</span> </p></td>
+</tr><tr id="TBL-26-41-"><td class="td01" id="TBL-26-41-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-9">curve_frame</span> </p></td><td class="td11" id="TBL-26-41-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-41-3" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-9">Long
+  table
+  of
+  best-so-far
+  oracle
+  utility
+  vs.
+  effort
+  for
+  many
+  results</span> </p></td>
+</tr><tr id="TBL-26-42-"><td class="td01" id="TBL-26-42-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmtt-9">aggregate_curves</span> </p></td><td class="td11" id="TBL-26-42-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-42-3" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-9">Mean
+  and
+  bootstrap
+  confidence
+  band
+  of
+  step-interpolated
+  curves
+  on
+  a
+  common
+  effort
+  grid</span> </p></td>
+</tr><tr id="TBL-26-43-"><td class="td01" id="TBL-26-43-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmtt-9">evaluations_to_threshold</span> </p></td><td class="td11" id="TBL-26-43-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-43-3" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-9">Effort
+  needed
+  to
+  show
+  a
+  candidate
+  with
+  oracle
+  utility</span>
+<!-- l. 182 --><math display="inline"> ≥</math>
+<span class="ec-lmr-9">threshold
+  (inf
+  if
+  never)</span> </p></td>
+</tr><tr id="TBL-26-44-"><td class="td01" id="TBL-26-44-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmtt-9">area_under_curve</span> </p></td><td class="td11" id="TBL-26-44-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-44-3" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-9">Normalized
+  area
+  under
+  the
+  best-so-far
+  curve
+  on
+  [0,
+  budget]
+  (1
+  =
+  optimum
+  from
+  the
+  start)</span> </p></td>
+</tr><tr id="TBL-26-45-"><td class="td01" id="TBL-26-45-1" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmtt-9">burden</span> </p></td><td class="td11" id="TBL-26-45-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-45-3" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmr-9">Effort
+  of
+  the
+  evaluator:
+  queries,
+  items
+  viewed,
+  elementary
+  decisions,
+  information
+  bits,
+  human
+  answers,
+  cost</span> </p></td>
+</tr><tr id="TBL-26-46-"><td class="td01" id="TBL-26-46-1" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmtt-9">diversity</span> </p></td><td class="td11" id="TBL-26-46-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-46-3" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmr-9">Mean
+  pairwise
+  normalized
+  distance
+  of
+  the
+  candidates
+  of
+  each
+  query
+  (genome
+  or
+  phenotype
+  features)</span> </p></td>
+</tr><tr id="TBL-26-47-"><td class="td01" id="TBL-26-47-1" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmtt-9">convergence_speed</span> </p></td><td class="td11" id="TBL-26-47-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-47-3" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmr-9">Distance
+  (unit
+  cube)
+  between
+  the
+  centroids
+  of
+  consecutive
+  queries</span> </p></td>
+</tr><tr id="TBL-26-48-"><td class="td01" id="TBL-26-48-1" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmtt-9">run_summary</span> </p></td><td class="td11" id="TBL-26-48-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-48-3" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmr-9">One
+  row
+  per
+  result:
+  final
+  best
+  utility,
+  effort,
+  AUC
+  and
+  effort-to-threshold</span> </p></td>
+</tr><tr id="TBL-26-49-"><td class="td01" id="TBL-26-49-1" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmtt-9">bootstrap_ci</span> </p></td><td class="td11" id="TBL-26-49-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-49-3" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-9">Point
+  estimate
+  and
+  percentile
+  bootstrap
+  interval
+  of
+  fn(x)</span> </p></td>
+</tr><tr id="TBL-26-50-"><td class="td01" id="TBL-26-50-1" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmtt-9">a12</span> </p></td><td class="td11" id="TBL-26-50-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-50-3" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmr-9">Vargha–Delaney</span>
+<!-- l. 189 --><math display="inline"><mrow><msub><mrow>A</mrow><mrow>12</mrow></msub> = P(X &gt; Y ) + <mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle>P(X = Y )</mrow></math>
+<span class="ec-lmr-9">(0.5
+  =
+  no
+  effect;
+  0.56/0.64/0.71
+  small/medium/large)</span> </p></td>
+</tr><tr id="TBL-26-51-"><td class="td01" id="TBL-26-51-1" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmtt-9">wilcoxon_paired</span> </p></td><td class="td11" id="TBL-26-51-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-51-3" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmr-9">Two-sided
+  Wilcoxon
+  signed-rank
+  p-value
+  of
+  paired
+  samples
+  (1.0
+  if
+  all
+  differences
+  vanish)</span> </p></td>
+</tr><tr id="TBL-26-52-"><td class="td01" id="TBL-26-52-1" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmtt-9">mann_whitney</span> </p></td><td class="td11" id="TBL-26-52-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-52-3" style="text-align:left;"> <!-- l. 192 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-26-53-"><td class="td01" id="TBL-26-53-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmtt-9">holm</span> </p></td><td class="td11" id="TBL-26-53-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-53-3" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-9">Holm
+  step-down
+  adjusted
+  p-values</span> </p></td>
+</tr><tr id="TBL-26-54-"><td class="td01" id="TBL-26-54-1" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmtt-9">friedman</span> </p></td><td class="td11" id="TBL-26-54-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-54-3" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmr-9">Friedman
+  test
+  on
+  an
+  N
+  blocks</span>
+<!-- l. 193 --><math display="inline">×</math>
+<span class="ec-lmr-9">k
+  algorithms
+  matrix
+  (larger
+  =
+  better);
+  average
+  ranks
+  included</span> </p></td>
+</tr><tr id="TBL-26-55-"><td class="td01" id="TBL-26-55-1" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">nemenyi_cd</span> </p></td><td class="td11" id="TBL-26-55-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-55-3" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">Nemenyi
+  critical
+  difference
+  of
+  average
+  ranks,</span>
+<!-- l. 194 --><math display="inline"><mrow><msub><mrow>q</mrow><mrow>α</mrow></msub><msqrt><mrow>k(k + 1)∕(6N)</mrow></msqrt></mrow></math>
+<span class="ec-lmr-9">(alpha
+  =
+  0.05)</span> </p></td>
+</tr><tr id="TBL-26-56-"><td class="td01" id="TBL-26-56-1" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmtt-9">compare_groups</span> </p></td><td class="td11" id="TBL-26-56-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-56-3" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmr-9">Pairwise
+  comparison
+  table
+  of
+  groups
+  (mean,
+  CI,
+  A12
+  and
+  Holm-adjusted
+  p-values
+  vs.
+  a
+  reference)</span> </p></td>
+</tr><tr id="TBL-26-57-"><td class="td01" id="TBL-26-57-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmtt-9">run_benchmark</span> </p></td><td class="td11" id="TBL-26-57-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-57-3" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmr-9">Run
+  a
+  factorial
+  benchmark</span> </p></td>
+</tr><tr id="TBL-26-58-"><td class="td01" id="TBL-26-58-1" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmtt-9">BenchmarkResult</span> </p></td><td class="td11" id="TBL-26-58-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-26-58-3" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmr-9">BenchmarkResult(results:
+  ’list’,
+  curves:
+  ’object’,
+  summary:
+  ’object’,
+  seconds:
+  ’float’)</span> </p></td>
+</tr><tr id="TBL-26-59-"><td class="td01" id="TBL-26-59-1" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmtt-9">compare_evaluators</span> </p></td><td class="td11" id="TBL-26-59-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-59-3" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmr-9">Ask
+  the
+  same
+  random
+  queries
+  to
+  several
+  evaluators
+  and
+  compare
+  their
+  answers</span> </p></td>
+</tr><tr id="TBL-26-60-"><td class="td01" id="TBL-26-60-1" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmtt-9">EvaluatorComparison</span> </p></td><td class="td11" id="TBL-26-60-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-26-60-3" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmr-9">Outcome
+  of
+  compare_evaluators</span> </p></td>
+</tr><tr id="TBL-26-61-"><td class="td01" id="TBL-26-61-1" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmtt-9">auroc</span> </p></td><td class="td11" id="TBL-26-61-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-61-3" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-9">Area
+  under
+  the
+  ROC
+  curve
+  of
+  scores
+  for
+  binary
+  labels
+  (Mann–Whitney
+  formulation)</span> </p></td>
+</tr>
+<tr id="TBL-26-11-"><td class="td01" colspan="3" id="TBL-26-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecviz"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x14-120000A.7"></a><span class="ec-lmtt-9">easyiec.viz</span><span class="ec-lmr-9">: Visualization</span></h3>
+<!-- l. 204 --><p class="noindent">
+<a id="x14-120001r7"></a></p>
+<!-- l. 205 --><div class="longtable"> <table class="longtable" id="TBL-27"><colgroup id="TBL-27-1g"><col id="TBL-27-1"/><col id="TBL-27-2"/><col id="TBL-27-3"/></colgroup>
+<tr id="TBL-27-1-"><td class="td01" colspan="3" id="TBL-27-1-1" style="text-align:left;"></td></tr><tr id="TBL-27-2-"><td class="td01" id="TBL-27-2-1" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-27-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-27-2-3" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-27-3-"><td class="td01" colspan="3" id="TBL-27-3-1" style="text-align:left;"></td></tr><tr id="TBL-27-5-"><td class="td01" id="TBL-27-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-27-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-27-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-27-14-"><td class="td01" id="TBL-27-14-1" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmtt-9">plot_gallery</span> </p></td><td class="td11" id="TBL-27-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-14-3" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmr-9">Grid
+  of
+  phenotypes;
+  chosen
+  candidates
+  framed
+  in
+  vermilion,
+  kept
+  ones
+  in
+  green,
+  edited
+  ones
+  in
+  purple</span> </p></td>
+</tr><tr id="TBL-27-15-"><td class="td01" id="TBL-27-15-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmtt-9">plot_history</span> </p></td><td class="td11" id="TBL-27-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-15-3" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-9">One
+  row
+  per
+  answered
+  query:
+  the
+  candidates
+  shown,
+  the
+  chosen
+  ones
+  framed
+  (a
+  session
+  ’film
+  strip’)</span> </p></td>
+</tr><tr id="TBL-27-16-"><td class="td01" id="TBL-27-16-1" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmtt-9">plot_genealogy</span> </p></td><td class="td11" id="TBL-27-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-16-3" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmr-9">Genealogy
+  as
+  a
+  layered
+  graph:
+  generations
+  left
+  to
+  right,
+  parent</span>
+<!-- l. 210 --><math display="inline"> →</math>
+<span class="ec-lmr-9">child
+  edges,
+  nodes
+  coloured
+  by
+  the
+  variation
+  operator;
+  chosen
+  individuals
+  enlarged
+  and
+  framed</span> </p></td>
+</tr><tr id="TBL-27-17-"><td class="td01" id="TBL-27-17-1" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmtt-9">plot_lineage</span> </p></td><td class="td11" id="TBL-27-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-17-3" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmr-9">Thumbnails
+  along
+  the
+  ancestry
+  of
+  an
+  individual
+  (default:
+  the
+  session’s
+  best)</span> </p></td>
+</tr><tr id="TBL-27-18-"><td class="td01" id="TBL-27-18-1" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmtt-9">lineage</span> </p></td><td class="td11" id="TBL-27-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-18-3" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmr-9">Ancestry
+  of
+  an
+  individual
+  (first
+  parent
+  chain)
+  from
+  the
+  initial
+  population
+  to
+  ident</span> </p></td>
+</tr><tr id="TBL-27-19-"><td class="td01" id="TBL-27-19-1" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmtt-9">plot_embedding</span> </p></td><td class="td11" id="TBL-27-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-19-3" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-9">2-D
+  map
+  (PCA,
+  MDS
+  or
+  t-SNE)
+  of
+  every
+  shown
+  individual;
+  chosen
+  ones
+  outlined;
+  the
+  path
+  of
+  the
+  chosen
+  centroids
+  shows
+  how
+  the
+  search
+  moved</span> </p></td>
+</tr><tr id="TBL-27-20-"><td class="td01" id="TBL-27-20-1" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmtt-9">plot_anytime</span> </p></td><td class="td11" id="TBL-27-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-20-3" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmr-9">Best-so-far
+  ground-truth
+  utility
+  of
+  one
+  run,
+  with
+  the
+  utilities
+  of
+  all
+  shown
+  candidates</span> </p></td>
+</tr><tr id="TBL-27-21-"><td class="td01" id="TBL-27-21-1" style="text-align:left;">
+<!-- l. 215 --><p class="noindent"><span class="ec-lmtt-9">plot_convergence</span> </p></td><td class="td11" id="TBL-27-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-21-3" style="text-align:left;">
+<!-- l. 215 --><p class="noindent"><span class="ec-lmr-9">Mean
+  best-so-far
+  curves
+  with
+  bootstrap
+  bands
+  of
+  several
+  strategies/evaluators</span> </p></td>
+</tr><tr id="TBL-27-22-"><td class="td01" id="TBL-27-22-1" style="text-align:left;">
+<!-- l. 216 --><p class="noindent"><span class="ec-lmtt-9">plot_gene_trajectories</span> </p></td><td class="td11" id="TBL-27-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-22-3" style="text-align:left;">
+<!-- l. 216 --><p class="noindent"><span class="ec-lmr-9">Normalized
+  gene
+  values
+  of
+  the
+  chosen
+  individuals
+  over
+  the
+  queries
+  (parallel
+  lines
+  over
+  time)</span> </p></td>
+</tr><tr id="TBL-27-23-"><td class="td01" id="TBL-27-23-1" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmtt-9">plot_utility_by_step</span> </p></td><td class="td11" id="TBL-27-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-23-3" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmr-9">Distribution
+  of
+  the
+  ground-truth
+  utility
+  of
+  the
+  shown
+  candidates
+  per
+  query;
+  chosen
+  ones
+  in
+  vermilion</span> </p></td>
+</tr><tr id="TBL-27-24-"><td class="td01" id="TBL-27-24-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmtt-9">plot_diversity</span> </p></td><td class="td11" id="TBL-27-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-24-3" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmr-9">Diversity
+  of
+  the
+  shown
+  candidates
+  per
+  query
+  (mean
+  normalized
+  pairwise
+  distance)</span> </p></td>
+</tr><tr id="TBL-27-25-"><td class="td01" id="TBL-27-25-1" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmtt-9">plot_preference_landscape</span> </p></td><td class="td11" id="TBL-27-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-25-3" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmr-9">2-D
+  slice
+  of
+  a
+  learned
+  utility
+  (mean
+  or
+  std)
+  through
+  base
+  (default:
+  centre),
+  with
+  observed
+  items</span> </p></td>
+</tr><tr id="TBL-27-26-"><td class="td01" id="TBL-27-26-1" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmtt-9">plot_pareto</span> </p></td><td class="td11" id="TBL-27-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-26-3" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmr-9">Objective-space
+  scatter
+  with
+  the
+  non-dominated
+  set
+  highlighted
+  and
+  the
+  chosen
+  candidates
+  framed</span> </p></td>
+</tr><tr id="TBL-27-27-"><td class="td01" id="TBL-27-27-1" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmtt-9">plot_strategy_state</span> </p></td><td class="td11" id="TBL-27-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-27-3" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmr-9">Strategy-specific
+  internal
+  state:
+  CMA-ES
+  step
+  size
+  and
+  mean,
+  ES
+  step
+  sizes,
+  PSO
+  swarm,
+  MAP-Elites
+  archive</span> </p></td>
+</tr><tr id="TBL-27-28-"><td class="td01" id="TBL-27-28-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmtt-9">animate_session</span> </p></td><td class="td11" id="TBL-27-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-28-3" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmr-9">GIF
+  animation:
+  one
+  frame
+  per
+  query,
+  chosen
+  candidates
+  framed
+  (Pillow)</span> </p></td>
+</tr><tr id="TBL-27-29-"><td class="td01" id="TBL-27-29-1" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmtt-9">plot_agreement</span> </p></td><td class="td11" id="TBL-27-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-29-3" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmr-9">Heatmap
+  of
+  a
+  pairwise
+  agreement
+  matrix
+  (pandas
+  DataFrame)</span> </p></td>
+</tr><tr id="TBL-27-30-"><td class="td01" id="TBL-27-30-1" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmtt-9">plot_psychometric</span> </p></td><td class="td11" id="TBL-27-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-30-3" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmr-9">Psychometric
+  curves
+  (proportion
+  correct
+  vs.
+  attribute
+  difference)
+  with
+  fitted
+  functions
+  and
+  75
+  %
+  thresholds</span> </p></td>
+</tr><tr id="TBL-27-31-"><td class="td01" id="TBL-27-31-1" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmtt-9">plot_position_bias</span> </p></td><td class="td11" id="TBL-27-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-31-3" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmr-9">Choice
+  rate
+  by
+  display
+  position
+  (from
+  position_bias)</span> </p></td>
+</tr><tr id="TBL-27-32-"><td class="td01" id="TBL-27-32-1" style="text-align:left;">
+<!-- l. 226 --><p class="noindent"><span class="ec-lmtt-9">plot_escalation</span> </p></td><td class="td11" id="TBL-27-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-32-3" style="text-align:left;">
+<!-- l. 226 --><p class="noindent"><span class="ec-lmr-9">Uncertainty
+  of
+  the
+  AI
+  answers,
+  the
+  escalation
+  threshold</span>
+<!-- l. 226 --><math display="inline">τ</math>
+<span class="ec-lmr-9">and
+  the
+  escalated
+  queries
+  over
+  time</span> </p></td>
+</tr><tr id="TBL-27-33-"><td class="td01" id="TBL-27-33-1" style="text-align:left;">
+<!-- l. 227 --><p class="noindent"><span class="ec-lmtt-9">plot_calibration</span> </p></td><td class="td11" id="TBL-27-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-33-3" style="text-align:left;">
+<!-- l. 227 --><p class="noindent"><span class="ec-lmr-9">Reliability
+  diagram
+  of
+  self-reported
+  confidence
+  (from
+  calibration)</span> </p></td>
+</tr><tr id="TBL-27-34-"><td class="td01" id="TBL-27-34-1" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmtt-9">plot_judge_audit</span> </p></td><td class="td11" id="TBL-27-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-34-3" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmr-9">Dashboard
+  comparing
+  judges:
+  position
+  consistency,
+  first-position
+  win
+  rate,
+  transitivity,
+  self-consistency</span> </p></td>
+</tr><tr id="TBL-27-35-"><td class="td01" id="TBL-27-35-1" style="text-align:left;">
+<!-- l. 229 --><p class="noindent"><span class="ec-lmtt-9">plot_burden</span> </p></td><td class="td11" id="TBL-27-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-35-3" style="text-align:left;">
+<!-- l. 229 --><p class="noindent"><span class="ec-lmr-9">Bar
+  chart
+  of
+  evaluator
+  effort
+  (from
+  a
+  run-summary
+  table)</span> </p></td>
+</tr><tr id="TBL-27-36-"><td class="td01" id="TBL-27-36-1" style="text-align:left;">
+<!-- l. 230 --><p class="noindent"><span class="ec-lmtt-9">plot_critical_difference</span> </p></td><td class="td11" id="TBL-27-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-36-3" style="text-align:left;">
+<!-- l. 230 --><p class="noindent"><span class="ec-lmr-9">Critical-difference
+  diagram
+  (Demšar,
+  2006):
+  average
+  ranks
+  with
+  bars
+  joining
+  groups
+  not
+  significantly
+  different</span> </p></td>
+</tr><tr id="TBL-27-37-"><td class="td01" id="TBL-27-37-1" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmtt-9">plot_member_votes</span> </p></td><td class="td11" id="TBL-27-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-37-3" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmr-9">Vote
+  shares
+  of
+  panel
+  members
+  per
+  candidate
+  for
+  a
+  select
+  answer
+  of
+  a
+  Panel</span> </p></td>
+</tr><tr id="TBL-27-38-"><td class="td01" id="TBL-27-38-1" style="text-align:left;">
+<!-- l. 232 --><p class="noindent"><span class="ec-lmtt-9">session_report</span> </p></td><td class="td11" id="TBL-27-38-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-27-38-3" style="text-align:left;">
+<!-- l. 232 --><p class="noindent"><span class="ec-lmr-9">Write
+  an
+  HTML
+  report
+  of
+  a
+  finished
+  session
+  (Result
+  or
+  Session)
+  and
+  return
+  its
+  path</span> </p></td>
+</tr>
+<tr id="TBL-27-11-"><td class="td01" colspan="3" id="TBL-27-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecui"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x14-121000A.8"></a><span class="ec-lmtt-9">easyiec.ui</span><span class="ec-lmr-9">: User interfaces</span></h3>
+<!-- l. 236 --><p class="noindent">
+<a id="x14-121001r8"></a></p>
+<!-- l. 237 --><div class="longtable"> <table class="longtable" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/></colgroup>
+<tr id="TBL-28-1-"><td class="td01" colspan="3" id="TBL-28-1-1" style="text-align:left;"></td></tr><tr id="TBL-28-2-"><td class="td01" id="TBL-28-2-1" style="text-align:left;">
+<!-- l. 237 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-28-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-28-2-3" style="text-align:left;">
+<!-- l. 237 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-28-3-"><td class="td01" colspan="3" id="TBL-28-3-1" style="text-align:left;"></td></tr><tr id="TBL-28-5-"><td class="td01" id="TBL-28-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-28-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-28-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-28-14-"><td class="td01" id="TBL-28-14-1" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmtt-9">GalleryController</span> </p></td><td class="td11" id="TBL-28-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-28-14-3" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  answer
+  under
+  construction</span> </p></td>
+</tr><tr id="TBL-28-15-"><td class="td01" id="TBL-28-15-1" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmtt-9">MatplotlibGallery</span> </p></td><td class="td11" id="TBL-28-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-28-15-3" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmr-9">Blocking
+  desktop
+  gallery</span> </p></td>
+</tr><tr id="TBL-28-16-"><td class="td01" id="TBL-28-16-1" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmtt-9">edit_handles_dialog</span> </p></td><td class="td11" id="TBL-28-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-28-16-3" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmr-9">Drag
+  the
+  problem’s
+  handles;
+  returns
+  the
+  edited
+  genome
+  (None
+  if
+  cancelled)</span> </p></td>
+</tr><tr id="TBL-28-17-"><td class="td01" id="TBL-28-17-1" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmtt-9">JupyterGallery</span> </p></td><td class="td11" id="TBL-28-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-28-17-3" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmr-9">An
+  event-driven
+  IEC
+  application
+  in
+  a
+  notebook
+  cell</span> </p></td>
+</tr>
+<tr id="TBL-28-11-"><td class="td01" colspan="3" id="TBL-28-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyieccompat"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x14-122000A.9"></a><span class="ec-lmtt-9">easyiec.compat</span><span class="ec-lmr-9">: MATLAB compatibility</span></h3>
+<!-- l. 247 --><p class="noindent">
+<a id="x14-122001r9"></a></p>
+<!-- l. 248 --><div class="longtable"> <table class="longtable" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/><col id="TBL-29-3"/></colgroup>
+<tr id="TBL-29-1-"><td class="td01" colspan="3" id="TBL-29-1-1" style="text-align:left;"></td></tr><tr id="TBL-29-2-"><td class="td01" id="TBL-29-2-1" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-29-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-29-2-3" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-29-3-"><td class="td01" colspan="3" id="TBL-29-3-1" style="text-align:left;"></td></tr><tr id="TBL-29-5-"><td class="td01" id="TBL-29-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-29-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-29-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-29-14-"><td class="td01" id="TBL-29-14-1" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmtt-9">popu_init</span> </p></td><td class="td11" id="TBL-29-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-14-3" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmr-9">Initialize
+  a
+  population
+  structure
+  as
+  in
+  the
+  EASY-IEC
+  help</span> </p></td>
+</tr><tr id="TBL-29-15-"><td class="td01" id="TBL-29-15-1" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmtt-9">ies_main</span> </p></td><td class="td11" id="TBL-29-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-15-3" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmr-9">Run
+  the
+  interactive
+  loop
+  on
+  a
+  popu
+  structure;
+  returns
+  the
+  resulting
+  population</span> </p></td>
+</tr><tr id="TBL-29-16-"><td class="td01" id="TBL-29-16-1" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmtt-9">UserFunctionProblem</span> </p></td><td class="td11" id="TBL-29-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-29-16-3" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmr-9">Wrap
+  a
+  MATLAB-style
+  user
+  function
+  userfun(chrom,
+  axes)
+  as
+  a
+  problem</span> </p></td>
+</tr><tr id="TBL-29-17-"><td class="td01" id="TBL-29-17-1" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmtt-9">popu_from_strategy</span> </p></td><td class="td11" id="TBL-29-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-29-17-3" style="text-align:left;"> <!-- l. 255 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-29-11-"><td class="td01" colspan="3" id="TBL-29-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="easyiecimaging"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x14-123000A.10"></a><span class="ec-lmtt-9">easyiec.imaging</span><span class="ec-lmr-9">: Imaging helpers</span></h3>
+<!-- l. 258 --><p class="noindent">
+<a id="x14-123001r10"></a></p>
+<!-- l. 259 --><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup>
+<tr id="TBL-30-1-"><td class="td01" colspan="3" id="TBL-30-1-1" style="text-align:left;"></td></tr><tr id="TBL-30-2-"><td class="td01" id="TBL-30-2-1" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-30-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-30-2-3" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-30-3-"><td class="td01" colspan="3" id="TBL-30-3-1" style="text-align:left;"></td></tr><tr id="TBL-30-5-"><td class="td01" id="TBL-30-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-30-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-30-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-30-14-"><td class="td01" id="TBL-30-14-1" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmtt-9">fig_to_array</span> </p></td><td class="td11" id="TBL-30-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-14-3" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmr-9">Rasterize
+  a
+  matplotlib
+  figure
+  into
+  a
+  uint8
+  RGB
+  array</span> </p></td>
+</tr><tr id="TBL-30-15-"><td class="td01" id="TBL-30-15-1" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmtt-9">to_uint8</span> </p></td><td class="td11" id="TBL-30-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-15-3" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmr-9">Float
+  image
+  in
+  [0,
+  1]
+  (or
+  uint8)</span>
+<!-- l. 263 --><math display="inline"> →</math>
+<span class="ec-lmr-9">uint8
+  RGB
+  array
+  (H,
+  W,
+  3)</span> </p></td>
+</tr><tr id="TBL-30-16-"><td class="td01" id="TBL-30-16-1" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmtt-9">png_bytes</span> </p></td><td class="td11" id="TBL-30-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-16-3" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmr-9">Encode
+  an
+  image
+  as
+  PNG
+  bytes
+  (Pillow)</span> </p></td>
+</tr><tr id="TBL-30-17-"><td class="td01" id="TBL-30-17-1" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmtt-9">png_base64</span> </p></td><td class="td11" id="TBL-30-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-17-3" style="text-align:left;"> <!-- l. 266 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-18-"><td class="td01" id="TBL-30-18-1" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmtt-9">decode_png</span> </p></td><td class="td11" id="TBL-30-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-18-3" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmr-9">PNG
+  (bytes
+  or
+  base64
+  string)</span>
+<!-- l. 266 --><math display="inline"> →</math>
+<span class="ec-lmr-9">uint8
+  RGB
+  array</span> </p></td>
+</tr><tr id="TBL-30-19-"><td class="td01" id="TBL-30-19-1" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmtt-9">resize</span> </p></td><td class="td11" id="TBL-30-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-19-3" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmr-9">Resize
+  to
+  size
+  (int</span>
+<!-- l. 267 --><math display="inline"> →</math>
+<span class="ec-lmr-9">square,
+  or
+  (w,
+  h))
+  with
+  Lanczos
+  filtering</span> </p></td>
+</tr><tr id="TBL-30-20-"><td class="td01" id="TBL-30-20-1" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmtt-9">compose_grid</span> </p></td><td class="td11" id="TBL-30-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-20-3" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmr-9">Tile
+  images
+  into
+  one
+  labelled
+  gallery
+  image
+  (used
+  for
+  VLM
+  judges
+  and
+  reports)</span> </p></td>
+</tr><tr id="TBL-30-21-"><td class="td01" id="TBL-30-21-1" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmtt-9">image_features</span> </p></td><td class="td11" id="TBL-30-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-21-3" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmr-9">The
+  IMAGE_FEATURES
+  vector
+  of
+  an
+  image
+  (all
+  roughly
+  in
+  [0,
+  1])</span> </p></td>
+</tr><tr id="TBL-30-22-"><td class="td01" id="TBL-30-22-1" style="text-align:left;">
+<!-- l. 270 --><p class="noindent"><span class="ec-lmtt-9">IMAGE_FEATURES</span> </p></td><td class="td11" id="TBL-30-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-30-22-3" style="text-align:left;">
+<!-- l. 270 --><p class="noindent"><span class="ec-lmr-9">list
+  constant</span> </p></td>
+</tr><tr id="TBL-30-23-"><td class="td01" id="TBL-30-23-1" style="text-align:left;">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmtt-9">hsv_to_rgb</span> </p></td><td class="td11" id="TBL-30-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-23-3" style="text-align:left;">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmr-9">Vectorized
+  HSV</span>
+<!-- l. 271 --><math display="inline"> →</math>
+<span class="ec-lmr-9">RGB
+  (all
+  in
+  [0,
+  1]);
+  returns
+  an
+  array
+  (...,
+  3)</span> </p></td>
+</tr><tr id="TBL-30-24-"><td class="td01" id="TBL-30-24-1" style="text-align:left;">
+<!-- l. 272 --><p class="noindent"><span class="ec-lmtt-9">rgb_to_hsv</span> </p></td><td class="td11" id="TBL-30-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-24-3" style="text-align:left;"> <!-- l. 273 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-30-25-"><td class="td01" id="TBL-30-25-1" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmtt-9">luminance</span> </p></td><td class="td11" id="TBL-30-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-25-3" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Relative
+  luminance
+  in
+  [0,
+  1]
+  (BT.709
+  weights
+  on
+  gamma-encoded
+  values)</span> </p></td>
+</tr><tr id="TBL-30-26-"><td class="td01" id="TBL-30-26-1" style="text-align:left;">
+<!-- l. 274 --><p class="noindent"><span class="ec-lmtt-9">text_card</span> </p></td><td class="td11" id="TBL-30-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-30-26-3" style="text-align:left;">
+<!-- l. 274 --><p class="noindent"><span class="ec-lmr-9">Render
+  short
+  text
+  on
+  a
+  card
+  (for
+  text-valued
+  phenotypes
+  in
+  galleries)</span> </p></td>
+</tr>
+<tr id="TBL-30-11-"><td class="td01" colspan="3" id="TBL-30-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='11-claude-as-an-evaluator-a.html'><small>Previous</small>Claude as an evaluator: a validation study</a><a class='next' href='b-from-the-matlab-toolbox-to.html'><small>Next</small>From the MATLAB toolbox to easyiec</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-114000A.1'>A.1 easyiec.core : Core: spaces, queries, feedback, sessions</a></li><li><a href='#x14-115000A.2'>A.2 easyiec.strategies : Interactive strategies</a></li><li><a href='#x14-116000A.3'>A.3 easyiec.preference : Preference learning</a></li><li><a href='#x14-117000A.4'>A.4 easyiec.evaluators : Evaluators</a></li><li><a href='#x14-118000A.5'>A.5 easyiec.problems : Problems</a></li><li><a href='#x14-119000A.6'>A.6 easyiec.validation : Evaluation and validation</a></li><li><a href='#x14-120000A.7'>A.7 easyiec.viz : Visualization</a></li><li><a href='#x14-121000A.8'>A.8 easyiec.ui : User interfaces</a></li><li><a href='#x14-122000A.9'>A.9 easyiec.compat : MATLAB compatibility</a></li><li><a href='#x14-123000A.10'>A.10 easyiec.imaging : Imaging helpers</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

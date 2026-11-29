@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Visualizing interactive search · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/07-visualizing-interactive-search.html" />
+<meta property="og:title" content="7 Visualizing interactive search · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/07-visualizing-interactive-search.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li class='current'><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="visualizing-interactive-search"><span class="titlemark">Chapter 7</span><br/> <a id="x9-620007"></a>Visualizing interactive search</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   An interactive session is short, noisy and shaped by a person, so its course is
+worth seeing: what was shown, what was chosen, where the population went, how
+fast it improved and at what cost. This chapter presents the views of
+<span class="ec-lmtt-10x-x-109">easyiec.viz </span>grouped by the question they answer — what the evaluator saw,
+how the population moved, how fast and at what effort the search progressed,
+and what the strategy and the evaluator did — and the reports and animations
+that summarize a session.
+</p>
+</div>
+<h3 class="sectionHead" id="what-the-evaluator-saw"><span class="titlemark">7.1   </span> <a id="x9-630007.1"></a>What the evaluator saw</h3>
+<!-- l. 8 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_gallery </span>draws a list of candidates with optional labels and frames
+for chosen and kept ones; <span class="ec-lmtt-10x-x-109">plot_history </span>stacks selected galleries of a
+session into a film strip (fig. <a href="01-introduction.html#four-galleries-of-an-interactive-ga-on-julia-sets">1.2</a>), and <span class="ec-lmtt-10x-x-109">animate_session </span>writes all galleries
+into an animated GIF. These are the views to show a person who did
+not attend the session, and the first to check when a curve looks odd:
+a gallery full of near-copies explains a stalled search better than any
+statistic.
+   
+</p>
+<h3 class="sectionHead" id="how-the-population-moved"><span class="titlemark">7.2   </span> <a id="x9-640007.2"></a>How the population moved</h3>
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="genealogy-and-lineage"> <a id="x9-65000"></a><span class="ec-lmbx-10x-x-109">Genealogy and lineage.</span></span>
+   Every individual records its parents and its origin — initial, crossover,
+mutation, recombination, edit, immigrant — so a session is a directed acyclic
+graph. <span class="ec-lmtt-10x-x-109">plot_genealogy </span>places the shown individuals by generation and draws
+the parent links; chosen individuals are filled and the line of descent
+                                                                     
+
+                                                                     
+of the best individual is drawn thick (fig. <a href="#the-genealogy-of-an-easyiec-session">7.1</a>). <span class="ec-lmtt-10x-x-109">plot_lineage </span>shows
+the phenotypes along that line, from the initial population to the final
+best.
+</p>
+<figure class="figure">
+<!-- l. 14 --><p class="noindent" id="the-genealogy-of-an-easyiec-session"><img alt="Figure 7.1" class="exfig" src="figures/01_basics/plot_04_session_log_1.png"/> <a id="x9-65001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">The genealogy of an EASY-IEC session on superformula logos: shown
+individuals by generation, parent links, chosen individuals circled, and the line of
+descent of the best individual.</span> </span></figcaption><!-- tex4ht:label?: x9-65001r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/01_basics/plot_04_session_log.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_04_session_log.html" target="_blank" rel="noopener">Example <code>plot_04_session_log.py</code> in the gallery</a></p></figure>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="maps"> <a id="x9-66000"></a><span class="ec-lmbx-10x-x-109">Maps.</span></span>
+<span class="ec-lmtt-10x-x-109">plot_embedding </span>projects the shown genomes — or their phenotype features
+— into the plane by principal component analysis, classical multidimensional
+scaling [<a id="x9-66001"></a><a id="page.135"></a><a href="#X0-borg_2005_mds">63</a>] or t-SNE [<a id="x9-66002"></a><a href="#X0-vandermaaten_2008_tsne">64</a>], coloured by generation or by true utility, with the
+chosen individuals circled and the best lineage drawn as a path. The
+map shows whether the search converged, wandered or jumped between
+regions.
+   
+</p>
+<!-- l. 18 --><p class="noindent"><span class="paragraphHead" id="gene-trajectories-and-diversity"> <a id="x9-67000"></a><span class="ec-lmbx-10x-x-109">Gene trajectories and diversity.</span></span>
+<span class="ec-lmtt-10x-x-109">plot_gene_trajectories </span>plots the normalized genes of the chosen
+individuals over the queries (fig. <a href="#gene-trajectories-of-the-chosen-individuals">7.2</a>): genes that settle early are those the
+evaluator cares about; genes that keep wandering are irrelevant to the evaluator
+— or decided last. <span class="ec-lmtt-10x-x-109">plot_diversity </span>plots the mean normalized distance between
+the shown candidates per query; a fast drop warns of premature convergence
+(fig. <a href="03-interactive-algorithms.html#gallery-diversity-of-the-watchmaker-ga-and-noveltyiec">3.1</a>).
+</p>
+<figure class="figure">
+<!-- l. 20 --><p class="noindent" id="gene-trajectories-of-the-chosen-individuals"><img alt="Figure 7.2" class="exfig" src="figures/02_algorithms/plot_01_easyiec_es_2.png"/> <a id="x9-67001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">Normalized genes of the chosen individuals over the queries of an
+EASY-IEC session on a six-dimensional landscape; lines: means per query.</span> </span></figcaption><!-- tex4ht:label?: x9-67001r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_01_easyiec_es.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_01_easyiec_es.html" target="_blank" rel="noopener">Example <code>plot_01_easyiec_es.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="how-fast-and-at-what-effort"><span class="titlemark">7.3   </span> <a id="x9-680007.3"></a>How fast, and at what effort</h3>
+<!-- l. 24 --><p class="noindent">The <span class="ec-lmri-10x-x-109">anytime curve </span>(<span class="ec-lmtt-10x-x-109">plot_anytime</span>) plots the best true utility of the shown
+candidates against an effort measure, with the utilities of all shown and chosen
+candidates as dots (fig. <a href="01-introduction.html#best-groundtruth-utility-against-images-shown">1.3</a>); <span class="ec-lmtt-10x-x-109">plot_convergence </span>averages the curves of many
+runs on a common effort grid, with bootstrap confidence bands. The choice of the
+effort axis matters. Items shown is the classical IEC measure; queries count
+interruptions; elementary decisions count judgements and make galleries, duels
+and sliders comparable (fig. <a href="#the-burden-of-four-protocols">7.4</a>); human answers and dollars count what a
+hybrid evaluator spends. <span class="ec-lmtt-10x-x-109">plot_utility_by_step </span>shows the distribution of the
+true utilities in each gallery, with the chosen ones marked: it reveals whether the
+evaluator chose the best candidates, and whether a surrogate filled the gallery
+with good ones (fig. <a href="#true-utilities-per-gallery-under-surrogate-screening">7.3</a>).
+</p>
+<figure class="figure">
+<!-- l. 26 --><p class="noindent" id="true-utilities-per-gallery-under-surrogate-screening"><img alt="Figure 7.3" class="exfig" src="figures/02_algorithms/plot_06_surrogate_2.png"/> <a id="x9-68001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Ground-truth utility of the shown candidates per query (boxes) and
+of the chosen ones (dots) in a session of a surrogate-screened GA: after a few queries
+the galleries consist of better-than-average offspring.</span> </span></figcaption><!-- tex4ht:label?: x9-68001r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_06_surrogate.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_06_surrogate.html" target="_blank" rel="noopener">Example <code>plot_06_surrogate.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 28 --><p class="noindent" id="the-burden-of-four-protocols"><img alt="Figure 7.4" class="exfig" src="figures/04_validation/plot_06_reports_2.png"/> <a id="x9-68002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">The same budget of 150 shown items spent by a GA with selections,
+CMA-ES with rankings, preferential BO with duels and the sequential gallery:
+questions asked, elementary decisions and the information bound of the answers.</span> </span></figcaption><!-- tex4ht:label?: x9-68002r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/04_validation/plot_06_reports.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_validation/plot_06_reports.html" target="_blank" rel="noopener">Example <code>plot_06_reports.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="what-the-strategy-and-the-evaluator-did"><span class="titlemark">7.4   </span> <a id="x9-690007.4"></a>What the strategy and the evaluator did</h3>
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_strategy_state </span>draws the internal state of a strategy: the principal axes
+of the CMA-ES search distribution, the swarm of the PSO with its velocities, the
+step sizes of an evolution strategy, the archive of MAP-Elites (fig. <a href="03-interactive-algorithms.html#inside-cmaes-and-the-interactive-pso">3.3</a>).
+<span class="ec-lmtt-10x-x-109">plot_preference_landscape </span>draws a two-dimensional slice of a learned utility
+with the observed points (fig. <a href="04-learning-preferences.html#learned-utilities-of-pbo-line-search-and-gallery">4.2</a>); <span class="ec-lmtt-10x-x-109">plot_pareto </span>the objective space of a
+multi-objective problem (fig. <a href="03-interactive-algorithms.html#referencepoint-nsgaii-for-pid-tuning">3.5</a>). The evaluator has its own views, used
+throughout chapters <a href="05-evaluators.html#evaluators">5</a> and <a href="06-validating-evaluators.html#validating-evaluators">6</a>: agreement heatmaps, psychometric curves,
+position-bias bars, judge-audit dashboards, escalation timelines with the
+threshold and the human share, calibration diagrams, panel vote shares and
+critical-difference diagrams.
+   
+</p>
+<h3 class="sectionHead" id="reports"><span class="titlemark">7.5   </span> <a id="x9-700007.5"></a>Reports</h3>
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10x-x-109">session_report </span>writes a self-contained HTML file: the settings of the session, a
+summary table (queries, items, decisions, human answers, cost, best true utility),
+the film strip, the anytime curve, the genealogy, the map, the gene trajectories
+and, for AI and hybrid evaluators, the escalation timeline and the position-bias
+diagnostic. A report is the natural attachment of an experiment log or of a design
+decision made with IEC.
+</p>
+<!-- l. 38 --><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x9-70001r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ei</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">viz</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">session_report</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cppn_report</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">html</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">evaluator=user, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CPPN</span></span><span style="color:#008662"> <span class="ec-lmtt-9">art with a simulated user"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-70002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ei</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">viz</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">animate_session</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">problem,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cppn_session</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">gif</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_items=9, tile=96)</span> 
+</span><span class="label"><a id="x9-70003r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">burden</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="box summarybox">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Visualizing interactive search</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Galleries, film strips and animations show what the evaluator saw.
+     </li>
+<li class="itemize">Genealogies,  lineages,  maps,  gene  trajectories  and  diversity  curves
+     show how the population moved.
+     </li>
+<li class="itemize">Anytime  and  convergence  curves  against  items,  queries,  decisions,
+     human answers or dollars show progress at a stated effort.
+     </li>
+<li class="itemize">Strategy  states,  preference  landscapes,  Pareto  plots  and  evaluator
+     diagnostics show what happened inside; HTML reports collect it all.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-validating-evaluators.html'><small>Previous</small>Validating evaluators</a><a class='next' href='08-engineering-applications.html'><small>Next</small>Engineering applications</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-630007.1'>7.1 What the evaluator saw</a></li><li><a href='#x9-640007.2'>7.2 How the population moved</a></li><li><a href='#x9-680007.3'>7.3 How fast, and at what effort</a></li><li><a href='#x9-690007.4'>7.4 What the strategy and the evaluator did</a></li><li><a href='#x9-700007.5'>7.5 Reports</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

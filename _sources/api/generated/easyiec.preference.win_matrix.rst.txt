@@ -1,0 +1,12 @@
+﻿easyiec.preference.win\_matrix
+==============================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: win_matrix
+
+.. include:: easyiec.preference.win_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

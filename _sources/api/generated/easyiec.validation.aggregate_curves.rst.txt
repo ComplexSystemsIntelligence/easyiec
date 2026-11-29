@@ -1,0 +1,12 @@
+﻿easyiec.validation.aggregate\_curves
+====================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: aggregate_curves
+
+.. include:: easyiec.validation.aggregate_curves.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

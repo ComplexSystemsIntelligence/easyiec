@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_judge\_audit
+==============================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_judge_audit
+
+.. include:: easyiec.viz.plot_judge_audit.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

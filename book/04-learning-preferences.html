@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Learning preferences · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/04-learning-preferences.html" />
+<meta property="og:title" content="4 Learning preferences · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/04-learning-preferences.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li class='current'><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesalgorithmsplotbayesianpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="learning-preferences"><span class="titlemark">Chapter 4</span><br/> <a id="x6-320004"></a>Learning preferences</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Evolutionary strategies forget most of what the evaluator said: only the latest
+choices shape the next gallery. This chapter shows how the answers can be
+accumulated in a statistical model of the evaluator’s utility, and what such a
+model buys: preferential Bayesian optimization, sequential line search and gallery,
+which ask the most informative questions; surrogates that spare the evaluator
+from obviously poor candidates; and rank aggregation for panels. The
+models are the Bradley–Terry family and Gaussian-process preference
+learning.
+</p>
+</div>
+<h3 class="sectionHead" id="from-comparisons-to-a-utility"><span class="titlemark">4.1   </span> <a id="x6-330004.1"></a>From comparisons to a utility</h3>
+<!-- l. 8 --><p class="noindent">All answers reduce to weighted pairwise preferences
+<!-- l. 8 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒞</mtext></mstyle> = {(a,b,w)}</mrow></math>
+(section <a href="02-foundations.html#seven-ways-to-answer">2.3</a>). A preference model postulates a latent utility
+<!-- l. 8 --><math display="inline">f</math> and a
+link between utility differences and choice probabilities. Thurstone’s law of
+comparative judgement [<a id="x6-33001"></a><a id="page.65"></a><a href="#X0-thurstone_1927_law">39</a>] assumes Gaussian perceptual noise, which gives the
+probit link; the Bradley–Terry–Luce model [<a id="x6-33002"></a><a href="#X0-bradley_1952_bt">40</a>, <a id="x6-33003"></a><a href="#X0-luce_1959_choice">41</a>] assumes Gumbel noise, which
+gives the logistic link: </p><table class="equation"><tr><td>
+<!-- l. 9 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x6-33004r1"></mstyle><!-- endlabel --><msub><mrow>ℙ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">T</mtext></mstyle></mrow></msub>(a ≻b) = <mi mathvariant="normal">Φ</mi>(<mfrac><mrow>f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>a</mrow></msub>) −f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>b</mrow></msub>)</mrow>
+<mrow><msqrt><mrow>2</mrow></msqrt><mspace class="thinspace" width="0.17em"></mspace>σ</mrow></mfrac>     ),<mspace class="qquad" width="2em"></mspace><msub><mrow>ℙ</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">BTL</mtext></mstyle></mrow></msub>(a ≻b) =            <mfrac><mrow>1</mrow>
+<mrow>1 + <msup><mrow>e</mrow><mrow>−(f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>a</mrow></msub>)−f(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow>b</mrow></msub>))</mrow></msup></mrow></mfrac>.
+</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 12 --><p class="noindent">The package fits three models with a common interface, <span class="ec-lmtt-10x-x-109">fit(X, pairs) </span>and
+                                                                     
+
+                                                                     
+<span class="ec-lmtt-10x-x-109">predict(X)</span>, which returns the posterior mean and standard deviation of the
+utility.
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmtt-10x-x-109">LinearBT</span>: <!-- l. 16 --><math display="inline"><mrow>f(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) =<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>,
+     logistic regression on feature differences with a Gaussian prior; the
+     Laplace approximation gives a predictive variance. Fast and robust,
+     but it cannot represent a peak.
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">KernelBT</span>: the same model on <!-- l. 17 --><math display="inline">D = 200</math>
+     random Fourier features <!-- l. 17 --><math display="inline"><mrow>φ(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle>) = <msqrt><mrow>2∕D</mrow></msqrt><mi class="loglike">cos</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(<mstyle mathvariant="bold"><mi mathvariant="bold">Ω</mi></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle> + <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle>)</mrow></math>,
+     which approximate an RBF kernel [<a id="x6-33005"></a><a id="page.66"></a><a href="#X0-rahimi_2007_rff">42</a>]; nonlinear at the cost of a
+     linear model.
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">GPPreference</span>: Gaussian-process preference learning [<a id="x6-33006"></a><a href="#X0-chu_2005_gppref">43</a>]. The utilities
+     of  the  compared  items  have  a  GP  prior  with  an  RBF  kernel,  the
+     likelihood is the probit of eq. (<a href="#x6-33004r1">4.1</a>), and the posterior is approximated
+     by  Laplace’s  method:  Newton  iterations  find  the  MAP  utilities
+     <!-- l. 18 --><math display="inline"><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mo accent="true">^</mo></mover></math>,
+     and the predictive distribution at new points is Gaussian with mean
+     <!-- l. 18 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow>∗</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow>−1</mrow></msup><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐟</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow></math>
+     and variance <!-- l. 18 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow>∗∗</mrow></msub>−<msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow>∗</mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msup><mrow>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle> +<msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></mrow><mrow>−1</mrow></msup>)</mrow><mrow>−1</mrow></msup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow>∗</mrow></msub></mrow></math>,
+     where <!-- l. 18 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐖</mtext></mstyle></math>
+     is  the  negative  Hessian  of  the  log-likelihood  [<a id="x6-33007"></a><a href="#X0-rasmussen_2006_gp">44</a>].  The  length-scale
+     is  chosen  from  a  small  grid  by  the  Laplace  approximation  of  the
+     evidence; warm starts from the previous solution keep refitting cheap
+     during a session.</li></ul>
+<!-- l. 21 --><p class="noindent">Figure <a href="#three-preference-models-fitted-to-the-same-comparisons">4.1</a> compares the three models on a multimodal landscape after 120
+comparisons by a simulated user: the linear model sees only a tilt; the kernel
+model and the GP recover the peaks. The learning curves of the gallery example
+show that the GP is the most data-efficient below a hundred comparisons, which
+is the regime of interactive search.
+</p>
+<!-- l. 23 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x6-33008r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pairs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= comparisons(120, rng)</span> 
+</span><span class="label"><a id="x6-33009r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"> <span class="ec-lmtt-9">BT"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearBT(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kernel</span></span><span style="color:#008662"> <span class="ec-lmtt-9">BT (RFF)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">KernelBT(lengthscale=0.2),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">GP</span></span><span style="color:#008662"> <span class="ec-lmtt-9">preference"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">GPPreference()}</span> 
+</span><span class="label"><a id="x6-33010r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.values():</span> 
+</span><span class="label"><a id="x6-33011r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">m.fit(X, pairs)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 25 --><p class="noindent" id="three-preference-models-fitted-to-the-same-comparisons"><img alt="Figure 4.1" class="exfig" src="figures/03_evaluators/plot_06_preference_models_1.png"/> <a id="x6-33014r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.   </span></span><span class="content"><span class="ec-lmr-10">Utilities   learned   from   120   noisy   comparisons   of   60   items
+(white  dots)  by  a  simulated  user,  compared  with  the  hidden  utility  (left);</span>
+<!-- l. 25 --><math display="inline">ρ</math>
+<span class="ec-lmr-10">is the Spearman correlation with the hidden utility on the grid.</span> </span></figcaption><!-- tex4ht:label?: x6-33014r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/03_evaluators/plot_06_preference_models.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_evaluators/plot_06_preference_models.html" target="_blank" rel="noopener">Example <code>plot_06_preference_models.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="preferential-bayesian-optimization"><span class="titlemark">4.2   </span> <a id="x6-340004.2"></a>Preferential Bayesian optimization</h3>
+<!-- l. 29 --><p class="noindent">Bayesian optimization chooses each evaluation where a statistical model promises
+the most; preferential Bayesian optimization does so with duels [<a id="x6-34001"></a><a id="page.70"></a><a href="#X0-brochu_2007_pref">14</a>, <a id="x6-34002"></a><a href="#X0-gonzalez_2017_pbo">15</a>].
+<span class="ec-lmtt-10x-x-109">PreferentialBO </span>keeps the incumbent — the compared item with the highest
+posterior mean — and duels it against a challenger chosen by an acquisition
+function over random candidates and perturbations of the incumbent. Three
+acquisitions are offered: expected improvement over the incumbent’s mean, an
+upper confidence bound, and, by default, an approximate Thompson
+sample that draws one independent sample of the posterior marginal
+at each candidate [<a id="x6-34003"></a><a href="#X0-russo_2018_thompson">45</a>]. In our experiments the latter explored better
+and was cheaper than expected improvement, whose optimization on a
+fitted preference GP tends to stay close to the incumbent. Batches of
+duels are possible; each question remains as simple as possible for the
+evaluator.
+   
+</p>
+<h3 class="sectionHead" id="sequential-line-search-and-gallery"><span class="titlemark">4.3   </span> <a id="x6-350004.3"></a>Sequential line search and gallery</h3>
+<!-- l. 33 --><p class="noindent">A duel carries at most <!-- l. 33 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>3</mrow></math>
+bits. Koyama and co-workers asked richer questions of the same model. In
+<span class="ec-lmri-10x-x-109">sequential line search </span>[<a id="x6-35001"></a><a href="#X0-koyama_2017_sls">16</a>] the evaluator moves a slider along the line between the
+incumbent and the acquisition maximizer and points at the best position; the
+answer says that the chosen point is better than all other points on the
+line. In the <span class="ec-lmri-10x-x-109">sequential gallery </span>[<a id="x6-35002"></a><a href="#X0-koyama_2020_gallery">17</a>] the evaluator picks the best cell of a
+<!-- l. 33 --><math display="inline">3 ×3</math> grid
+spanned by two directions through the incumbent; the next plane is built from
+the winner and a new acquisition maximizer. <span class="ec-lmtt-10x-x-109">SequentialLineSearch </span>and
+<span class="ec-lmtt-10x-x-109">SequentialGallery </span>implement both on the GP model. Figure <a href="#learned-utilities-of-pbo-line-search-and-gallery">4.2</a> shows the
+learned utilities of the three strategies after 15 questions on a two-dimensional
+landscape; in this run the gallery came close to the optimum after three questions
+and the duels after eleven, while the slider learned a good local model but
+explored least.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 35 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x6-35003r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x6-35004r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, strategy</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PBO</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(pairs)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">PreferentialBO(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">line</span></span><span style="color:#008662"> <span class="ec-lmtt-9">search (slider)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SequentialLineSearch(n_samples=7),</span> 
+</span><span class="label"><a id="x6-35005r29"></a></span><span style="color:#000000">                       </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gallery</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(3</span><!-- l. 29 --><math display="inline">×</math><span class="ec-lmtt-9">3 grid)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SequentialGallery(grid=3)}.items():</span> 
+</span><span class="label"><a id="x6-35006r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">user = ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.03, seed=8)</span> 
+</span><span class="label"><a id="x6-35007r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">runs[name] = (strategy, user, ei.run(problem, strategy, user, generations=15, seed=8))</span> 
+</span><span class="label"><a id="x6-35008r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:22</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">best utility {runs[name][2].best_true:.3f} after {runs[name][2].summary()[’queries’]} questions"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 37 --><p class="noindent" id="learned-utilities-of-pbo-line-search-and-gallery"><img alt="Figure 4.2" class="exfig" src="figures/02_algorithms/plot_03_bayesian_1.png"/> <a id="x6-35011r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2. </span></span><span class="content"><span class="ec-lmr-10">The hidden utility of a simulated user (top left) and the GP posterior
+means of preferential BO, sequential line search and sequential gallery after 15
+questions each; white: shown points, circles: chosen points.</span> </span></figcaption><!-- tex4ht:label?: x6-35011r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_03_bayesian.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_03_bayesian.html" target="_blank" rel="noopener">Example <code>plot_03_bayesian.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="surrogates-against-fatigue"><span class="titlemark">4.4   </span> <a id="x6-360004.4"></a>Surrogates against fatigue</h3>
+<!-- l. 41 --><p class="noindent">A preference model can also stand between the strategy and the evaluator.
+Llorà et al. [<a id="x6-36001"></a><a id="page.74"></a><a href="#X0-llora_2005_fatigue">18</a>] trained a model on the user’s partial orderings and let the GA
+run on a <span class="ec-lmri-10x-x-109">synthetic fitness </span>between interactions; Loshchilov, Schoenauer and
+Sebag argued that comparison-based optimizers need comparison-based
+surrogates [<a id="x6-36002"></a><a href="#X0-loshchilov_2010_surrogate">46</a>]; pre-selection of offspring by a metamodel is a standard device of
+evolution strategies [<a id="x6-36003"></a><a href="#X0-emmerich_2002_metamodel">47</a>]. <span class="ec-lmtt-10x-x-109">SurrogateAssisted </span>wraps any strategy in one
+of two modes. In <span class="ec-lmri-10x-x-109">screening </span>mode the inner strategy’s population is a
+pool; the model, refitted after every answer, ranks the pool by an upper
+confidence bound, the evaluator sees only the top candidates, and the
+unshown ones receive synthetic answers from the model. In <span class="ec-lmri-10x-x-109">pre-selection</span>
+mode the inner strategy keeps its gallery size, but every new offspring
+competes with three mutants of itself and only the best-predicted one
+is shown. Pairwise strategies get a third service: duels whose outcome
+the model predicts with more than 90 % confidence are decided without
+asking.
+</p><!-- l. 43 --><p class="indent">   How much a surrogate helps depends on the landscape. On a multimodal
+landscape both modes found the global peak more often than the plain
+GA at the same number of images (fig. <a href="#a-ga-with-and-without-a-surrogate">4.3</a>); on a unimodal sphere a
+well-tuned GA already produces good offspring, and a model fitted to a
+few dozen comparisons adds little. Chapter <a href="10-benchmarking-with-simulated-users.html#benchmarking-with-simulated-users">10</a> quantifies this on three
+landscapes.
+</p>
+<figure class="figure">
+<!-- l. 45 --><p class="noindent" id="a-ga-with-and-without-a-surrogate"><img alt="Figure 4.3" class="exfig" src="figures/02_algorithms/plot_06_surrogate_1.png"/> <a id="x6-36004r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3. </span></span><span class="content"><span class="ec-lmr-10">Best ground-truth utility of an interactive GA, the same GA with
+surrogate screening (6 of 27 offspring shown) and with pre-selection (best of four),
+on an eight-dimensional multimodal landscape with a tiring simulated user; twelve
+seeds.</span> </span></figcaption><!-- tex4ht:label?: x6-36004r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_06_surrogate.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_06_surrogate.html" target="_blank" rel="noopener">Example <code>plot_06_surrogate.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="merging-rankings"><span class="titlemark">4.5   </span> <a id="x6-370004.5"></a>Merging rankings</h3>
+<!-- l. 49 --><p class="noindent">Panels of evaluators (section <a href="05-evaluators.html#panels">5.4</a>) need a consensus. The package implements the
+classical rules of social choice [<a id="x6-37001"></a><a id="page.77"></a><a href="#X0-brandt_2016_socialchoice">48</a>]: Borda counts, Copeland scores (pairwise wins
+minus losses), the Kemeny ranking that minimizes the total number of pairwise
+disagreements (exact for up to eight items, otherwise a local search from the Borda
+order), Bradley–Terry scores fitted by Hunter’s minorization–maximization
+algorithm [<a id="x6-37002"></a><a href="#X0-hunter_2004_mm">49</a>], and Elo ratings [<a id="x6-37003"></a><a href="#X0-elo_1978_rating">50</a>]. Intransitivity is measured by Kendall and
+Babington Smith’s count of cyclic triads and their coefficient of consistency
+<!-- l. 49 --><math display="inline">ζ</math>,
+which equals 1 for a transitive set of comparisons [<a id="x6-37004"></a><a href="#X0-kendall_1940_triads">51</a>]; the same statistic
+diagnoses inconsistent AI judges in section <a href="06-validating-evaluators.html#diagnostics-of-a-judge">6.2</a>.
+</p>
+<div class="box summarybox">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Learning preferences</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Thurstone and Bradley–Terry links turn utility differences into choice
+     probabilities; linear, random-feature and GP models learn the utility
+     from comparisons.
+     </li>
+<li class="itemize">Preferential BO asks the most informative duel; sequential line search
+     and gallery ask richer questions of the same GP and need fewer of
+     them.
+     </li>
+<li class="itemize">Surrogates screen or pre-select offspring and decide confident duels;
+     their benefit depends on the landscape and is measured, not assumed.
+     </li>
+<li class="itemize">Borda, Copeland, Kemeny, Bradley–Terry and Elo merge rankings;
+                                                                     
+
+                                                                     
+     cyclic triads reveal intransitive evaluators.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<nav class='pager'><a class='prev' href='03-interactive-algorithms.html'><small>Previous</small>Interactive algorithms</a><a class='next' href='05-evaluators.html'><small>Next</small>Evaluators</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-330004.1'>4.1 From comparisons to a utility</a></li><li><a href='#x6-340004.2'>4.2 Preferential Bayesian optimization</a></li><li><a href='#x6-350004.3'>4.3 Sequential line search and gallery</a></li><li><a href='#x6-360004.4'>4.4 Surrogates against fatigue</a></li><li><a href='#x6-370004.5'>4.5 Merging rankings</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

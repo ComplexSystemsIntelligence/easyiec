@@ -1,0 +1,12 @@
+﻿easyiec.validation.benjamini\_yekutieli
+=======================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: benjamini_yekutieli
+
+.. include:: easyiec.validation.benjamini_yekutieli.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.validation.make\_individuals
+====================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: make_individuals
+
+.. include:: easyiec.validation.make_individuals.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

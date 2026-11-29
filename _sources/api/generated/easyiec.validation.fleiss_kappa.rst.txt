@@ -1,0 +1,12 @@
+﻿easyiec.validation.fleiss\_kappa
+================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: fleiss_kappa
+
+.. include:: easyiec.validation.fleiss_kappa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

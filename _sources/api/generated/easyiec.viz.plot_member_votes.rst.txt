@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_member\_votes
+===============================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_member_votes
+
+.. include:: easyiec.viz.plot_member_votes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

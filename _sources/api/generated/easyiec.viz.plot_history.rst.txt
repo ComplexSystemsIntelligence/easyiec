@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_history
+=========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_history
+
+.. include:: easyiec.viz.plot_history.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

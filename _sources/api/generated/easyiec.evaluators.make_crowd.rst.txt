@@ -1,0 +1,12 @@
+﻿easyiec.evaluators.make\_crowd
+==============================
+
+.. currentmodule:: easyiec.evaluators
+
+.. autofunction:: make_crowd
+
+.. include:: easyiec.evaluators.make_crowd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

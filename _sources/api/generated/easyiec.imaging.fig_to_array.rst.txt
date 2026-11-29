@@ -1,0 +1,12 @@
+﻿easyiec.imaging.fig\_to\_array
+==============================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: fig_to_array
+
+.. include:: easyiec.imaging.fig_to_array.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

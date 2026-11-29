@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B From the MATLAB toolbox to easyiec · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/b-from-the-matlab-toolbox-to.html" />
+<meta property="og:title" content="B From the MATLAB toolbox to easyiec · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/b-from-the-matlab-toolbox-to.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="from-the-matlab-toolbox-to-easyiec"><span class="titlemark">Appendix B</span><br/> <a id="x15-124000B"></a>From the MATLAB toolbox to easyiec</h2>
+<!-- l. 2 --><p class="noindent">EASY-IEC users wrote a <span class="ec-lmri-10x-x-109">user function </span>that draws one individual into a column
+of subplots, created a population with <span class="ec-lmtt-10x-x-109">popu_init </span>and started the interactive
+loop with <span class="ec-lmtt-10x-x-109">ies_main</span>; parents were marked by one click, offspring to keep by
+two, and the <span class="ec-lmri-10x-x-109">Exit </span>button ended the session [<a id="x15-124001"></a><a id="page.311"></a><a href="#X0-madar_2005_iec">2</a>]. <span class="ec-lmtt-10x-x-109">easyiec.compat </span>keeps
+this workflow, so that old examples port line by line; the gallery script
+<span class="ec-lmtt-10x-x-109">plot_05_matlab_workflow.py </span>shows a complete example.
+   
+</p>
+<h3 class="likesectionHead" id="the-workflow"> <a id="x15-125000"></a>The workflow</h3>
+<p id="the-workflow1"><a id="Q1-15-207"></a>
+<!-- l. 6 --></p><p class="noindent">
+<a id="x15-125001r1"></a></p> <!-- l. 7 --><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/></colgroup>
+<tr id="TBL-31-1-"><td class="td01" colspan="2" id="TBL-31-1-1" style="text-align:left;"></td></tr><tr id="TBL-31-2-"><td class="td01" id="TBL-31-2-1" style="text-align:left;">
+<!-- l. 7 --><p class="noindent">EASY-IEC
+(MATLAB)                            </p></td><td class="td10" id="TBL-31-2-2" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmtt-10x-x-109">easyiec</span> </p></td>
+</tr><tr id="TBL-31-3-"><td class="td01" colspan="2" id="TBL-31-3-1" style="text-align:left;"></td></tr><tr id="TBL-31-5-"><td class="td01" id="TBL-31-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-31-5-2" style="text-align:left;"></td></tr>
+<tr id="TBL-31-6-"><td class="td01" id="TBL-31-6-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmtt-10x-x-109">popu
+=
+popu_init(LB,
+UB,
+nind,
+initchrom)</span> </p></td><td class="td10" id="TBL-31-6-2" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmtt-10x-x-109">popu
+ =
+ easyiec.compat.popu_init(LB,
+ UB,
+ nind,
+ init_chrom)</span> </p></td>
+</tr><tr id="TBL-31-7-"><td class="td01" id="TBL-31-7-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10x-x-109">function
+userfun(chrom,
+axhandles)</span> </p></td><td class="td10" id="TBL-31-7-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10x-x-109">def
+ userfun(chrom,
+ axes):
+ ...</span>
+ with
+  a
+  list
+  of
+  Matplotlib
+  axes                                                </p></td>
+</tr><tr id="TBL-31-8-"><td class="td01" id="TBL-31-8-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10x-x-109">popu
+=
+ies_main(popu,
+subfigrows,
+’userfun’)</span> </p></td><td class="td10" id="TBL-31-8-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10x-x-109">popu
+ =
+ easyiec.compat.ies_main(popu,
+ subfigrows,
+ userfun)</span> </p></td>
+</tr><tr id="TBL-31-9-"><td class="td01" id="TBL-31-9-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent">click
+once
+/
+twice
+on
+a
+subplot                                 </p></td><td class="td10" id="TBL-31-9-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent">the
+  same
+  in
+  <span class="ec-lmtt-10x-x-109">MatplotlibGallery</span>
+ (parent
+  /
+  kept)                                              </p></td>
+</tr><tr id="TBL-31-10-"><td class="td01" id="TBL-31-10-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmri-10x-x-109">Exit</span>
+button                                  </p></td><td class="td10" id="TBL-31-10-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmri-10x-x-109">Stop</span>
+  button,
+  or
+  a
+  budget
+  (<span class="ec-lmtt-10x-x-109">generations=...</span>)                           </p></td>
+</tr><tr id="TBL-31-11-"><td class="td01" id="TBL-31-11-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent">the
+<span class="ec-lmtt-10x-x-109">popu</span>
+structure
+(<span class="ec-lmtt-10x-x-109">chrom</span>,
+<span class="ec-lmtt-10x-x-109">devi</span>,
+<span class="ec-lmtt-10x-x-109">LB</span>,
+<span class="ec-lmtt-10x-x-109">UB</span>,
+<span class="ec-lmtt-10x-x-109">nvar</span>,
+<span class="ec-lmtt-10x-x-109">nind</span>)                                    </p></td><td class="td10" id="TBL-31-11-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent">the
+  same
+  keys
+  of
+  a
+  dictionary                                        </p></td>
+</tr><tr id="TBL-31-12-"><td class="td01" id="TBL-31-12-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent">dragging
+the
+knots
+of
+a
+profile                                   </p></td><td class="td10" id="TBL-31-12-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10x-x-109">edit_handles</span>/<span class="ec-lmtt-10x-x-109">apply_edit</span>
+ of
+  editable
+  problems;
+  draggable
+  in
+  <span class="ec-lmtt-10x-x-109">MatplotlibGallery</span>,
+  gene
+  editor
+  in
+  <span class="ec-lmtt-10x-x-109">JupyterGallery</span> </p></td>
+</tr><tr id="TBL-31-13-"><td class="td01" id="TBL-31-13-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent">IPSO
+toolbox                                 </p></td><td class="td10" id="TBL-31-13-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10x-x-109">InteractivePSO</span> </p></td>
+</tr><tr id="TBL-31-14-"><td class="td01" colspan="2" id="TBL-31-14-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="likesectionHead" id="beyond-the-workflow"> <a id="x15-126000"></a>Beyond the workflow</h3>
+<p id="beyond-the-workflow1"><a id="Q1-15-209"></a>
+<!-- l. 20 --></p><p class="noindent">The same loop runs unattended with any evaluator, for example a metric
+or a simulated user, <span class="ec-lmtt-10x-x-109">ies_main(popu, 1, userfun, evaluator=...,
+generations=20)</span>. New code is better written with <span class="ec-lmtt-10x-x-109">Session </span>and <span class="ec-lmtt-10x-x-109">EasyIEC</span>, which
+                                                                     
+
+                                                                     
+add logging, budgets, all protocols, AI judges, hybrid evaluation and every
+visualization and validation tool of the package:
+</p>
+<!-- l. 22 -->
+<pre class="lstlisting" id="listing-22"><span class="label"><a id="x15-126001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">easyiec</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">as</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei</span> 
+</span><span class="label"><a id="x15-126002r2"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">easyiec.compat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">UserFunctionProblem</span> 
+</span><span class="label"><a id="x15-126003r3"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">easyiec.strategies</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">EasyIEC</span> 
+</span><span class="label"><a id="x15-126004r4"></a></span> 
+<span class="label"><a id="x15-126005r5"></a></span><span style="color:#000000"><span class="ec-lmtt-9">problem</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= UserFunctionProblem(LB, UB, userfun)</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the old user function as a problem</span> 
+</span><span class="label"><a id="x15-126006r6"></a></span><span style="color:#000000"><span class="ec-lmtt-9">session</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.Session(problem, EasyIEC(pop_size=9), ei.ui.MatplotlibGallery(problem))</span> 
+</span><span class="label"><a id="x15-126007r7"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= session.run(20)</span> 
+</span><span class="label"><a id="x15-126008r8"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ei</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">viz</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">session_report</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">report</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">html</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span></pre>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x15-125000'>The workflow</a></li><li><a href='#x15-126000'>Beyond the workflow</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

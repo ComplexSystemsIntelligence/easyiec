@@ -1,0 +1,12 @@
+﻿easyiec.validation.mann\_whitney
+================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: mann_whitney
+
+.. include:: easyiec.validation.mann_whitney.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

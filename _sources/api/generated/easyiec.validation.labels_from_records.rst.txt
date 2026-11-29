@@ -1,0 +1,12 @@
+﻿easyiec.validation.labels\_from\_records
+========================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: labels_from_records
+
+.. include:: easyiec.validation.labels_from_records.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

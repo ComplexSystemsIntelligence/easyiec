@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_position\_bias
+================================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_position_bias
+
+.. include:: easyiec.viz.plot_position_bias.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

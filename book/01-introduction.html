@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Introduction · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/01-introduction.html" />
+<meta property="og:title" content="1 Introduction · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/01-introduction.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="introduction"><span class="titlemark">Chapter 1</span><br/> <a id="x3-80001"></a>Introduction</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter explains what interactive evolutionary computation is good for,
+why its old bottleneck — the tired human evaluator — is changing with
+vision–language models, and why that change calls for a science of evaluators
+rather than a simple replacement. It introduces the <span class="ec-lmtt-10x-x-109">easyiec </span>package and
+a first session with it. The notation and the building blocks follow in
+chapter <a href="02-foundations.html#foundations">2</a>.
+</p>
+</div>
+<h3 class="sectionHead" id="optimizing-what-is-judged"><span class="titlemark">1.1   </span> <a id="x3-90001.1"></a>Optimizing what is judged</h3>
+<!-- l. 8 --><p class="noindent">An optimization problem needs a search space, a way to generate candidates and
+a way to tell good candidates from bad ones. In most of engineering the third
+ingredient is a computable objective. In many problems, however, quality is a
+matter of judgement. The response of a control loop is “good” when it is fast,
+well damped, gentle on the actuator and robust, and the weight of each property
+depends on the plant and on the engineer [<a id="x3-9001"></a><a id="page.11"></a><a href="#X0-madar_2005_iec">2</a>]. A fermentation profile is good
+when the beer is ready soon, strong and free of off-flavours, and the trade-off is
+the brewer’s [<a id="x3-9002"></a><a href="#X0-deandres_1998_beer">9</a>]. An image grading, a colour palette, a logo, a melody or a
+slogan is good when people like it. In all of these cases one can write
+a weighted sum of criteria, but the weights are unknown, the criteria
+incomplete, and the optimum of the formula is often a caricature of what was
+wanted.
+</p><!-- l. 10 --><p class="indent">   Interactive evolutionary computation replaces the objective by an evaluator
+[<a id="x3-9003"></a><a href="#X0-takagi_2001_iec">1</a>]. An evolutionary algorithm proposes a gallery of candidates; the evaluator
+looks at them and answers — chooses the good ones, ranks them, compares
+two, points at the best on a slider; the algorithm learns from the answer
+and proposes the next gallery. Dawkins’ biomorphs [<a id="x3-9004"></a><a href="#X0-dawkins_1986_watchmaker">10</a>], Sims’ evolved
+images [<a id="x3-9005"></a><a href="#X0-sims_1991_graphics">11</a>] and Picbreeder [<a id="x3-9006"></a><a href="#X0-secretan_2011_picbreeder">12</a>] showed how far the idea carries in art and
+design; Takagi’s review [<a href="#X0-takagi_2001_iec">1</a>] counted applications from hearing-aid fitting to
+geophysics; the EASY-IEC toolbox brought it to controller tuning and
+fermentation design [<a href="#X0-madar_2005_iec">2</a>]. Figure <a href="#the-interactive-evolutionary-loop-of-easyiec">1.1</a> shows the loop as it is implemented in this
+book.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 13 --><p class="noindent" id="the-interactive-evolutionary-loop-of-easyiec"><img alt="Figure 1.1" src="main_web0x.svg"/>
+<a id="x3-9007r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1.  </span></span><span class="content"><span class="ec-lmr-10">The  interactive  evolutionary  loop  of  </span><span class="ec-lmtt-10">easyiec</span><span class="ec-lmr-10">.  A  strategy  asks  a
+query, the evaluator answers in one of seven protocols, the answer is converted into
+weighted pairwise preferences from which every strategy can learn, and the session
+log records everything for analysis and validation.</span>
+</span></figcaption><!-- tex4ht:label?: x3-9007r1  -->
+</figure>
+<h3 class="sectionHead" id="the-tired-evaluator-and-the-ai-judge"><span class="titlemark">1.2   </span> <a id="x3-100001.2"></a>The tired evaluator and the AI judge</h3>
+<!-- l. 35 --><p class="noindent">The weak point of IEC has always been the evaluator. A person can make a few
+hundred careful judgements before attention drops; answers become noisy, the
+gallery is skimmed rather than examined, and the first images get chosen
+more often than the last [<a id="x3-10001"></a><a id="page.15"></a><a href="#X0-takagi_2001_iec">1</a>]. Three lines of research have fought this
+limitation. Better algorithms need fewer answers: evolution strategies
+with self-adaptation [<a id="x3-10002"></a><a href="#X0-breukelaar_2006_ies">13</a>], preferential Bayesian optimization [<a id="x3-10003"></a><a href="#X0-brochu_2007_pref">14</a>, <a id="x3-10004"></a><a href="#X0-gonzalez_2017_pbo">15</a>],
+and protocols that ask more informative questions, such as a slider or a
+two-dimensional gallery [<a id="x3-10005"></a><a href="#X0-koyama_2017_sls">16</a>, <a id="x3-10006"></a><a href="#X0-koyama_2020_gallery">17</a>]. Surrogate models of the evaluator pre-screen the
+candidates so that people see only the promising ones [<a id="x3-10007"></a><a href="#X0-llora_2005_fatigue">18</a>]. And simulated
+users with a known taste let algorithms be compared without volunteers
+[<a href="#X0-breukelaar_2006_ies">13</a>].
+</p><!-- l. 37 --><p class="indent">   Since 2023 a fourth possibility exists. Large language models judge texts
+[<a id="x3-10008"></a><a href="#X0-zheng_2023_judge">4</a>], and vision–language models judge images; quality-diversity search
+guided by AI feedback has produced diverse, high-quality creative texts
+[<a id="x3-10009"></a><a href="#X0-bradley_2024_qdaif">19</a>], evolution guided purely by LLM judges has been demonstrated
+on open-ended tasks [<a id="x3-10010"></a><a href="#X0-zhao_2025_oracle">20</a>], and vision–language models have been used
+to select virtual creatures by subjective terms such as “adorably” [<a id="x3-10011"></a><a href="#X0-miyazaki_2026_animats">21</a>].
+An AI judge does not tire and costs little. It is, however, a measuring
+instrument of unknown quality. It may prefer the first option shown [<a href="#X0-zheng_2023_judge">4</a>,
+<a id="x3-10012"></a><a href="#X0-shi_2024_position">5</a>]; it may be inconsistent between repetitions or intransitive across a
+round robin; its threshold for noticing a difference may be coarse; and its
+taste may simply not be the taste of the person it replaces. Whether it
+may replace people is an empirical question with a statistical answer
+[<a id="x3-10013"></a><a href="#X0-calderon_2025_alttest">6</a>].
+   
+</p>
+<h3 class="sectionHead" id="what-this-book-adds"><span class="titlemark">1.3   </span> <a id="x3-110001.3"></a>What this book adds</h3>
+<!-- l. 41 --><p class="noindent">The book and its package take the evaluator seriously, in four ways.
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">One loop for every evaluator. </span>People,  simulated  users,  metrics,  AI
+     judges,  panels  and  hybrids  answer  the  same  queries  through  the
+     same  interface,  so  an  experiment  designed  with  a  simulated  user
+     runs unchanged with Claude or with a person in a notebook gallery
+     (chapters <a href="02-foundations.html#foundations">2</a> and <a href="05-evaluators.html#evaluators">5</a>).
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">One currency for every answer. </span>Seven protocols — select, rank, rate,
+     pairs, best–worst, slider and direct edits — are converted into weighted
+     pairwise preferences, so that every strategy and every preference model
+     can learn from every kind of answer (chapters <a href="02-foundations.html#foundations">2</a> and <a href="04-learning-preferences.html#learning-preferences">4</a>).
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">A science of evaluators. </span>Agreement statistics, swap and transitivity
+     tests, psychometric audits that measure an evaluator’s just-noticeable
+     difference  and  lapse  rate  [<a id="x3-11001"></a><a id="page.16"></a><a href="#X0-wichmann_2001_psychometric">22</a>],  the  alternative  annotator  test  and
+     prediction-powered inference turn the question “can the AI judge?”
+     into measurements (chapter <a href="06-validating-evaluators.html#validating-evaluators">6</a>).
+     </li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">Hybrid evaluation with risk control. </span>An escalation evaluator lets the
+     AI  answer  and  asks  a  person  when  the  AI  is  unsure;  a  calibrated
+     risk-control  rule  chooses  how  unsure  is  too  unsure  so  that  the
+     disagreement of the AI-only answers stays within a stated tolerance
+     (chapter <a href="05-evaluators.html#evaluators">5</a>).</li></ul>
+<!-- l. 50 --><p class="noindent">Around these, the package implements the strategies of the IEC and
+preference-learning literature in a common ask–tell form (chapters <a href="03-interactive-algorithms.html#interactive-algorithms">3</a> and <a href="04-learning-preferences.html#learning-preferences">4</a>),
+visualizations of interactive search (chapter <a href="07-visualizing-interactive-search.html#visualizing-interactive-search">7</a>), applications from engineering
+(chapter <a href="08-engineering-applications.html#engineering-applications">8</a>) and the visual and creative domains (chapter <a href="09-visual-and-creative-applications.html#visual-and-creative-applications">9</a>), a factorial
+benchmark with simulated users (chapter <a href="10-benchmarking-with-simulated-users.html#benchmarking-with-simulated-users">10</a>) and a validation study with Claude
+(chapter <a href="11-claude-as-an-evaluator-a.html#claude-as-an-evaluator-a-validation-study">11</a>).
+   
+</p>
+<h3 class="sectionHead" id="the-toolbox"><span class="titlemark">1.4   </span> <a id="x3-120001.4"></a>The toolbox</h3>
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10x-x-109">easyiec </span>is a pure Python package built on NumPy, SciPy, pandas and
+Matplotlib [<a id="x3-12001"></a><a href="#X0-harris_2020_numpy">23</a>, <a id="x3-12002"></a><a href="#X0-virtanen_2020_scipy">24</a>, <a id="x3-12003"></a><a href="#X0-hunter_2007_matplotlib">25</a>]. The language-model clients use the HTTP APIs of the
+providers through the standard library. The modules follow the loop of
+fig. <a href="#the-interactive-evolutionary-loop-of-easyiec">1.1</a>:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmtt-10x-x-109">easyiec.core</span>: search spaces, individuals, queries and answers, the
+     problem interface, sessions with budgets and complete logs;
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">easyiec.strategies</span>:         fifteen         interactive         strategies;
+     <span class="ec-lmtt-10x-x-109">easyiec.preference</span>: preference models and rank aggregation;
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">easyiec.evaluators</span>: simulated users, metric evaluators, AI judges
+     and their clients, panels, verbal steering, hybrid escalation, people;
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">easyiec.problems</span>:   twenty-five   problems;   <span class="ec-lmtt-10x-x-109">easyiec.validation</span>:
+     agreement, audits, inference, run measures, statistics and experiment
+     drivers;
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">easyiec.viz </span>and  <span class="ec-lmtt-10x-x-109">easyiec.ui</span>:  plots,  animations,  HTML  reports,
+     notebook and desktop galleries; <span class="ec-lmtt-10x-x-109">easyiec.compat</span>: the workflow of the
+     MATLAB toolbox.</li></ul>
+<h3 class="sectionHead" id="a-first-session"><span class="titlemark">1.5   </span> <a id="x3-130001.5"></a>A first session</h3>
+<!-- l. 66 --><p class="noindent">A Julia set has ten genes: the complex constant in polar form, zoom, centre, four
+colour genes and the shade of the interior. In the first example of the gallery a
+simulated user who secretly prefers one particular Julia set evaluates nine images
+per generation with an interactive genetic algorithm:
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 68 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x3-13001r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">problem</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= JuliaSet()</span> 
+</span><span class="label"><a id="x3-13002r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">user</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.05, seed=3)</span> 
+</span><span class="label"><a id="x3-13003r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.run(problem, InteractiveGA(pop_size=9), user, generations=12, seed=3)</span> 
+</span><span class="label"><a id="x3-13004r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-13005r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">problem</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">describe</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">genome</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   Because the simulated user’s taste is known, every shown image has a ground-truth
+utility in <!-- l. 70 --><math display="inline">[0,1]</math>,
+and the session can be judged by how close it came. Figure <a href="#four-galleries-of-an-interactive-ga-on-julia-sets">1.2</a> shows four of the
+twelve galleries with the chosen images framed, and fig. <a href="#best-groundtruth-utility-against-images-shown">1.3</a> the best utility found
+against the number of images shown — the classical measure of evaluator effort
+in IEC. With a person in front of a notebook the same loop is one line,
+<span class="ec-lmtt-10x-x-109">ei.ui.JupyterGallery(JuliaSet(), InteractiveGA())</span>; with Claude as the
+evaluator it is the judge of section <a href="05-evaluators.html#ai-judges">5.3</a>.
+   </p><figure class="figure">
+<!-- l. 72 --><p class="noindent" id="four-galleries-of-an-interactive-ga-on-julia-sets"><img alt="Figure 1.2" class="exfig" src="figures/01_basics/plot_01_first_session_1.png"/> <a id="x3-13008r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">Four galleries (queries 0, 3, 7 and 11) of an interactive GA on Julia
+sets with a simulated user. Framed: the images the user chose. The population drifts
+towards the user’s hidden target within a few generations.</span> </span></figcaption><!-- tex4ht:label?: x3-13008r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_first_session.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_first_session.html" target="_blank" rel="noopener">Example <code>plot_01_first_session.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 74 --><p class="noindent" id="best-groundtruth-utility-against-images-shown"><img alt="Figure 1.3" class="exfig" src="figures/01_basics/plot_01_first_session_3.png"/> <a id="x3-13009r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.3. </span></span><span class="content"><span class="ec-lmr-10">Best ground-truth utility of the shown images against the number of
+images shown (line), with the utilities of all shown (grey) and chosen (vermilion)
+images.</span> </span></figcaption><!-- tex4ht:label?: x3-13009r3  -->
+</figure>
+<div class="box summarybox">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Interactive evolutionary computation</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">IEC optimizes what is judged: an algorithm proposes, an evaluator
+     chooses, the choices replace the fitness function.
+     </li>
+<li class="itemize">The  evaluator  is  the  bottleneck:  people  tire  after  a  few  hundred
+     judgements; AI judges do not tire but have biases and thresholds of
+     their own.
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">easyiec </span>runs one loop for every evaluator and converts every answer
+     into weighted pairwise preferences; its validation tools decide whether
+     an AI judge may replace people.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-foundations.html'><small>Next</small>Foundations</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-90001.1'>1.1 Optimizing what is judged</a></li><li><a href='#x3-100001.2'>1.2 The tired evaluator and the AI judge</a></li><li><a href='#x3-110001.3'>1.3 What this book adds</a></li><li><a href='#x3-120001.4'>1.4 The toolbox</a></li><li><a href='#x3-130001.5'>1.5 A first session</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

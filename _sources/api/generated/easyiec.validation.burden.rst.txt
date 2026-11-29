@@ -1,0 +1,12 @@
+﻿easyiec.validation.burden
+=========================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: burden
+
+.. include:: easyiec.validation.burden.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_diversity
+===========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_diversity
+
+.. include:: easyiec.viz.plot_diversity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

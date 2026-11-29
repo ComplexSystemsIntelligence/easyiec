@@ -1,0 +1,12 @@
+﻿easyiec.validation.convergence\_speed
+=====================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: convergence_speed
+
+.. include:: easyiec.validation.convergence_speed.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

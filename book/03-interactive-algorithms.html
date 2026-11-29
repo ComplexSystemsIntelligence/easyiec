@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 Interactive algorithms · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/03-interactive-algorithms.html" />
+<meta property="og:title" content="3 Interactive algorithms · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/03-interactive-algorithms.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li class='current'><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesalgorithmsplotnsgareferencepy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="interactive-algorithms"><span class="titlemark">Chapter 3</span><br/> <a id="x5-220003"></a>Interactive algorithms</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter presents the evolutionary strategies of the package as
+variations of one ask–tell loop: what each strategy shows, which answers it
+can use, and how it turns them into the next gallery. It starts with the
+interactive genetic algorithm and the Blind Watchmaker, continues with the
+EASY-IEC evolution strategy and the continuous optimizers CMA-ES, PSO
+and differential evolution, and ends with strategies that seek diversity
+(MAP-Elites, novelty) or trade-offs (reference-point NSGA-II). Model-based
+strategies follow in chapter <a href="04-learning-preferences.html#learning-preferences">4</a>; their comparison with simulated users in
+chapter <a href="10-benchmarking-with-simulated-users.html#benchmarking-with-simulated-users">10</a>.
+</p>
+</div>
+<h3 class="sectionHead" id="one-loop-many-strategies"><span class="titlemark">3.1   </span> <a id="x5-230003.1"></a>One loop, many strategies</h3>
+<!-- l. 8 --><p class="noindent">Every strategy implements two methods. <span class="ec-lmtt-10x-x-109">ask </span>returns a query: a gallery for
+selection, ranking or rating, a set of duels, or the samples of a slider. <span class="ec-lmtt-10x-x-109">tell</span>
+receives the answer and updates the strategy’s state: a population, a search
+distribution, a swarm, an archive or a statistical model. A strategy declares the
+protocols it understands; the select protocol is the default, as in EASY-IEC.
+Strategies work in the unit cube (section <a href="02-foundations.html#search-spaces">2.2</a>) and see the problem only through
+its search space, so the same strategy evolves Julia sets, PID controllers and
+colour palettes. Two further hooks are shared: <span class="ec-lmtt-10x-x-109">steer </span>receives a direction in the
+unit cube from verbal steering (section <a href="05-evaluators.html#verbal-steering">5.5</a>) and biases the next offspring towards
+it, the bias decaying geometrically; and edits by the evaluator arrive as
+new individuals that the strategy treats like chosen ones (Lamarckian
+inheritance).
+   
+</p>
+<h3 class="sectionHead" id="the-interactive-genetic-algorithm-and-the-blind-watchmaker"><span class="titlemark">3.2   </span> <a id="x5-240003.2"></a>The interactive genetic algorithm and the Blind Watchmaker</h3>
+<!-- l. 12 --><p class="noindent">The interactive genetic algorithm (IGA) is the workhorse of IEC [<a id="x5-24001"></a><a id="page.45"></a><a href="#X0-takagi_2001_iec">1</a>].
+                                                                     
+
+                                                                     
+The evaluator chooses (or ranks, rates, compares) the candidates;
+parents are drawn with probability proportional to their utility in
+<!-- l. 12 --><math display="inline">[0,1]</math> plus a small floor,
+recombined by BLX-<!-- l. 12 --><math display="inline">α</math>
+[<a id="x5-24002"></a><a href="#X0-eshelman_1993_blx">28</a>], simulated binary [<a id="x5-24003"></a><a href="#X0-deb_1995_sbx">29</a>], arithmetic or uniform crossover, and mutated by a
+Gaussian step in the unit cube whose size is annealed from generation to
+generation. Chosen and explicitly kept candidates, and the best one in any case,
+survive unchanged, as in Picbreeder [<a id="x5-24004"></a><a href="#X0-secretan_2011_picbreeder">12</a>], so that a good design is never lost
+because of an unlucky offspring. A fraction of random immigrants can be added
+to keep the gallery varied.
+</p><!-- l. 14 --><p class="indent">   Dawkins’ <span class="ec-lmri-10x-x-109">Blind Watchmaker </span>[<a id="x5-24005"></a><a id="page.46"></a><a href="#X0-dawkins_1986_watchmaker">10</a>] shows one parent surrounded by
+its mutants; the evaluator picks one, which becomes the next parent
+(<span class="ec-lmtt-10x-x-109">Watchmaker</span>). The package adapts the mutation step with a one-fifth-rule
+analogue: the step shrinks when the parent itself is chosen again — no
+mutant was better — and grows when a mutant wins. The scheme is
+intuitive and fast but greedy: the gallery soon consists of near-copies
+(fig. <a href="#gallery-diversity-of-the-watchmaker-ga-and-noveltyiec">3.1</a>). NoveltyIEC counters this: it breeds a pool four times larger than
+the gallery and shows the candidates that are both close to the parents
+and far, in feature space, from everything shown so far — the novelty
+measure of Lehman and Stanley [<a id="x5-24006"></a><a href="#X0-lehman_2011_novelty">30</a>], used here as a filter rather than as the
+objective.
+</p>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent" id="gallery-diversity-of-the-watchmaker-ga-and-noveltyiec"><img alt="Figure 3.1" class="exfig" src="figures/02_algorithms/plot_07_watchmaker_novelty_2.png"/> <a id="x5-24007r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1. </span></span><span class="content"><span class="ec-lmr-10">Left: mean normalized distance between the shown genomes per query
+for the Blind Watchmaker, the interactive GA and NoveltyIEC, breeding biomorphs
+for the same simulated user. Right: best ground-truth utility. The novelty filter
+keeps the galleries varied without slowing the progress.</span> </span></figcaption><!-- tex4ht:label?: x5-24007r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_07_watchmaker_novelty.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_07_watchmaker_novelty.html" target="_blank" rel="noopener">Example <code>plot_07_watchmaker_novelty.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="the-easyiec-evolution-strategy"><span class="titlemark">3.3   </span> <a id="x5-250003.3"></a>The EASY-IEC evolution strategy</h3>
+<!-- l. 20 --><p class="noindent">EASY-IEC [<a id="x5-25001"></a><a id="page.49"></a><a href="#X0-madar_2005_iec">2</a>] is an evolution strategy in which the evaluator’s
+clicks define the selection. Each individual carries a genome
+<!-- l. 20 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></math> and its own vector
+of step sizes <!-- l. 20 --><math display="inline"><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛔</mtext></mstyle></mstyle></math>
+(<span class="ec-lmtt-10x-x-109">devi </span>in the MATLAB toolbox), initialized to
+<!-- l. 20 --><math display="inline"><mrow>1∕(2<msqrt><mrow>d</mrow></msqrt>)</mrow></math>
+around an initial chromosome. A candidate clicked once becomes a parent;
+clicked twice it is also copied unchanged into the next gallery. The rest of the
+gallery consists of offspring: two parents are recombined intermediately (the
+mean of the genomes, the geometric mean of the step sizes), and the offspring is
+mutated by log-normal self-adaptation [<a id="x5-25002"></a><a href="#X0-beyer_2002_es">31</a>], </p><table class="equation"><tr><td>
+<!-- l. 21 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x5-25003r1"></mstyle><!-- endlabel --><mtable class="gathered" displaystyle="true" rowlines="" style=""><mtr>
+<mtd><msubsup><mrow>σ</mrow><mrow>i</mrow><mrow>′</mrow></msubsup> = <msub><mrow>σ</mrow><mrow>
+i</mrow></msub> <mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(<msup><mrow>τ</mrow><mrow>′</mrow></msup><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle>(0,1) + τ<msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle></mrow><mrow>
+i</mrow></msub>(0,1)),<mspace class="qquad" width="2em"></mspace><msubsup><mrow>z</mrow><mrow>i</mrow><mrow>′</mrow></msubsup> = <msub><mrow>z</mrow><mrow>
+i</mrow></msub> + <msubsup><mrow>σ</mrow><mrow>i</mrow><mrow>′</mrow></msubsup><msub><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle></mrow><mrow>
+i</mrow></msub>(0,1),</mtd>
+</mtr><mtr>
+<mtd>τ           =                <mfrac><mrow>1</mrow>
+<mrow><msqrt><mrow>2<msqrt><mrow>d</mrow></msqrt></mrow></msqrt></mrow></mfrac>,<mspace class="qquad" width="2em"></mspace><msup><mrow>τ</mrow><mrow>′</mrow></msup>         =               <mfrac><mrow>1</mrow>
+<mrow><msqrt><mrow>2d</mrow></msqrt></mrow></mfrac>.</mtd>
+</mtr> </mtable>
+</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 27 --><p class="noindent">The step sizes are inherited with the genome, so they are selected together with it:
+when the evaluator keeps choosing similar candidates, offspring with small steps
+survive and the search contracts automatically; when the evaluator jumps to a
+distant candidate, large steps come back. <span class="ec-lmtt-10x-x-109">InteractiveES </span>generalizes the scheme
+to <!-- l. 28 --><math display="inline">(μ∕ρ,λ)</math>
+and <!-- l. 28 --><math display="inline">(μ∕ρ + λ)</math>
+selection with intermediate or discrete recombination; Breukelaar, Emmerich and
+Bäck studied this family with simulated users [<a id="x5-25004"></a><a href="#X0-breukelaar_2006_ies">13</a>].
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web1x.svg"/><a id="x5-25005r1"></a><a id="x5-25006r1"></a><a id="x5-25007r1"></a><a id="x5-25008r2"></a><a id="x5-25009r3"></a><a id="x5-25010r4"></a><a id="x5-25011r5"></a><a id="x5-25012r6"></a><a id="x5-25013r7"></a><a id="x5-25014r8"></a>
+<!-- l. 45 --></p><pre class="lstinputlisting" id="listing-5"><span class="label"><a id="x5-25015r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bench</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= run_benchmark(</span> 
+</span><span class="label"><a id="x5-25016r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">problems={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ellipsoid</span></span><span style="color:#008662"><span class="ec-lmtt-9">-6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SyntheticPreference(dim=6, kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ellipsoid</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seed=2)},</span> 
+</span><span class="label"><a id="x5-25017r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">strategies={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EASY</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">IEC</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">EasyIEC(pop_size=9),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><!-- l. 28 --><math display="inline">μ</math></span><span style="color:#008662"><span class="ec-lmtt-9">+</span></span><span style="color:#008662"><!-- l. 28 --><math display="inline">λ</math></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">ES</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">InteractiveES(pop_size=9),</span> 
+</span><span class="label"><a id="x5-25018r29"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">GA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">InteractiveGA(pop_size=9)},</span> 
+</span><span class="label"><a id="x5-25019r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">users={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">user</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p, s: ei.SimulatedUser(p, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.05, seed=s)},</span> 
+</span><span class="label"><a id="x5-25020r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">seeds=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(10)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">generations=20)</span> 
+</span><span class="label"><a id="x5-25021r32"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">bench</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">summary</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">groupby</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">strategy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best_true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 47 --><p class="noindent" id="easyiec-es-and-ga-on-an-ellipsoid-landscape"><img alt="Figure 3.2" class="exfig" src="figures/02_algorithms/plot_01_easyiec_es_1.png"/> <a id="x5-25024r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2.         </span></span><span class="content"><span class="ec-lmr-10">Mean        best        ground-truth        utility        (bands:
+bootstrap     95 %     intervals     over     ten     seeds)     of     EASY-IEC,     a</span>
+<!-- l. 47 --><math display="inline">(μ + λ)</math><span class="ec-lmr-10">-ES
+and the interactive GA on a six-dimensional ellipsoid landscape with a simulated
+user.</span> </span></figcaption><!-- tex4ht:label?: x5-25024r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_01_easyiec_es.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_01_easyiec_es.html" target="_blank" rel="noopener">Example <code>plot_01_easyiec_es.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="cmaes-particle-swarms-and-pairwise-differential-evolution"><span class="titlemark">3.4   </span> <a id="x5-260003.4"></a>CMA-ES, particle swarms and pairwise differential evolution</h3>
+<!-- l. 51 --><p class="noindent"><span class="paragraphHead" id="cmaes"> <a id="x5-27000"></a><span class="ec-lmbx-10x-x-109">CMA-ES.</span></span>
+   The covariance matrix adaptation evolution strategy [<a id="x5-27001"></a><a id="page.53"></a><a href="#X0-hansen_2016_cma">32</a>] samples a gallery
+from <!-- l. 51 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒩</mtext></mstyle>(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐦</mtext></mstyle>,<msup><mrow>σ</mrow><mrow>2</mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle>)</mrow></math>
+and updates the mean, the step size and the covariance from the <span class="ec-lmri-10x-x-109">ranks </span>of the
+candidates only. This makes it a natural interactive optimizer: a ranking,
+or even a selection, is all it needs. <span class="ec-lmtt-10x-x-109">InteractiveCMAES </span>implements the
+standard update equations of the tutorial with weighted recombination
+of the better half, cumulative step-size adaptation and rank-one and
+rank-<!-- l. 51 --><math display="inline">μ</math>
+covariance updates; the order of the candidates comes from <span class="ec-lmtt-10x-x-109">Feedback.order</span>, so
+it runs with every protocol. After a few generations the covariance has
+learned the correlations between genes that the evaluator’s choices reveal
+(fig. <a href="#inside-cmaes-and-the-interactive-pso">3.3</a>).
+   
+</p>
+<!-- l. 53 --><p class="noindent"><span class="paragraphHead" id="interactive-pso"> <a id="x5-28000"></a><span class="ec-lmbx-10x-x-109">Interactive PSO.</span></span>
+   Madár, Abonyi and Szeifert [<a id="x5-28001"></a><a href="#X0-madar_2005_ipso">3</a>] replaced the fitness of particle swarm
+optimization [<a id="x5-28002"></a><a href="#X0-kennedy_1995_pso">33</a>] by the evaluator: the particle chosen in a generation becomes
+the global best, chosen particles update their personal bests, and the velocities
+follow the constriction form </p><table class="equation"><tr><td>
+<!-- l. 54 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x5-28003r2"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow>k</mrow></msub> ←w<mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow>k</mrow></msub> + <msub><mrow>c</mrow><mrow>1</mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle></mrow><mrow>1</mrow></msub> ⊙(<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow>k</mrow></msub> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>k</mrow></msub>) + <msub><mrow>c</mrow><mrow>2</mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle></mrow><mrow>2</mrow></msub> ⊙(<mstyle mathvariant="bold"><mtext mathvariant="bold">𝐠</mtext></mstyle> −<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>k</mrow></msub>),<mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>k</mrow></msub> ←<msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow><mrow>k</mrow></msub> +<msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐯</mtext></mstyle></mrow><mrow>k</mrow></msub>,
+</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<!-- l. 57 --><p class="noindent">with <!-- l. 58 --><math display="inline">w = 0.7298</math>
+and <!-- l. 58 --><math display="inline"><mrow><msub><mrow>c</mrow><mrow>1</mrow></msub> = <msub><mrow>c</mrow><mrow>2</mrow></msub> = 1.49618</mrow></math>
+[<a id="x5-28004"></a><a id="page.54"></a><a href="#X0-clerc_2002_pso">34</a>], velocity clipping and reflection at the cube’s faces.
+   
+</p>
+<!-- l. 60 --><p class="noindent"><span class="paragraphHead" id="pairwise-differential-evolution"> <a id="x5-29000"></a><span class="ec-lmbx-10x-x-109">Pairwise differential evolution.</span></span>
+   Differential evolution [<a id="x5-29001"></a><a href="#X0-storn_1997_de">35</a>] builds a trial vector for every
+member of the population from the scaled difference of two others
+(<!-- l. 60 --><math display="inline">F = 0.6</math>, binomial
+crossover with <!-- l. 60 --><math display="inline">CR = 0.9</math>)
+and keeps whichever of trial and target is better. The selection step is a single
+question — <span class="ec-lmri-10x-x-109">is the trial better than its parent? </span>— so <span class="ec-lmtt-10x-x-109">InteractiveDE </span>asks it as a
+duel. A query contains several duels side by side, which suits AI judges
+and the escalation of section <a href="05-evaluators.html#hybrid-evaluation-with-risk-control">5.6</a>, where a duel is the natural unit of
+disagreement.
+</p>
+<figure class="figure">
+<!-- l. 62 --><p class="noindent" id="inside-cmaes-and-the-interactive-pso"><img alt="Figure 3.3" class="exfig" src="figures/02_algorithms/plot_02_cmaes_pso_de_2.png"/> <a id="x5-29002r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3. </span></span><span class="content"><span class="ec-lmr-10">The state of two strategies after 20 generations on a five-dimensional
+ellipsoid:                 the                 principal                 axis                 lengths</span>
+<!-- l. 62 --><math display="inline"><mrow>σ<msqrt><mrow><msub><mrow>λ</mrow><mrow>i</mrow></msub></mrow></msqrt></mrow></math>
+<span class="ec-lmr-10">of the CMA-ES search distribution (left) and the swarm of the interactive PSO in
+the first two genes, with velocities and the global best (right).</span> </span></figcaption><!-- tex4ht:label?: x5-29002r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_02_cmaes_pso_de.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_02_cmaes_pso_de.html" target="_blank" rel="noopener">Example <code>plot_02_cmaes_pso_de.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="diversity-interactive-mapelites"><span class="titlemark">3.5   </span> <a id="x5-300003.5"></a>Diversity: interactive MAP-Elites</h3>
+<!-- l. 66 --><p class="noindent">Designers often want a repertoire of good, different solutions rather than one
+winner. MAP-Elites [<a id="x5-30001"></a><a id="page.57"></a><a href="#X0-mouret_2015_mapelites">36</a>] divides a two-dimensional behaviour space into cells and
+keeps the best individual found in each. <span class="ec-lmtt-10x-x-109">InteractiveMAPElites </span>uses two
+phenotype features as behaviour descriptors (for images, by default, the entropy
+and the colourfulness) and asks the evaluator only where a decision is needed: a
+newcomer that falls into an empty cell is stored without a question; a newcomer
+that falls into an occupied cell is shown in a duel with the incumbent elite,
+and the winner keeps the cell. A gallery of elites is shown now and then
+for parent selection. The effort thus concentrates on contested niches,
+and the archive offers a map of the possible rather than a single answer
+(fig. <a href="#a-repertoire-of-julia-sets-from-interactive-mapelites">3.4</a>).
+</p>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="a-repertoire-of-julia-sets-from-interactive-mapelites"><img alt="Figure 3.4" class="exfig" src="figures/02_algorithms/plot_04_map_elites_2.png"/> <a id="x5-30002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">The elites of an interactive MAP-Elites archive of Julia sets after 25
+queries, labelled by their cell (entropy bin, colourfulness bin). Each elite is the best
+image the simulated user has seen in its niche.</span> </span></figcaption><!-- tex4ht:label?: x5-30002r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_04_map_elites.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_04_map_elites.html" target="_blank" rel="noopener">Example <code>plot_04_map_elites.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="tradeoffs-referencepoint-nsgaii"><span class="titlemark">3.6   </span> <a id="x5-310003.6"></a>Trade-offs: reference-point NSGA-II</h3>
+<!-- l. 72 --><p class="noindent">Engineering problems often have several computable objectives — integral error,
+overshoot, control effort, settling time — whose trade-off only the engineer can
+settle. <span class="ec-lmtt-10x-x-109">InteractiveNSGA2 </span>combines Pareto-based evolution with interaction.
+Between two queries, a silent population of 40 individuals evolves for five
+generations under non-dominated sorting and crowding [<a id="x5-31001"></a><a id="page.60"></a><a href="#X0-deb_2002_nsga2">37</a>]; then a gallery of
+representatives of the first front is shown, and the chosen candidates act as
+reference points: their normalized objective vectors bias the crowding distance of
+the next silent phase towards the chosen region of the front [<a id="x5-31002"></a><a href="#X0-deb_2006_rnsga2">38</a>]. The
+evaluator never sees a Pareto front, only step responses, yet the population
+concentrates on the part of the front that matches the evaluator’s taste
+(fig. <a href="#referencepoint-nsgaii-for-pid-tuning">3.5</a>).
+</p>
+<!-- l. 74 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x5-31003r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">strategy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= InteractiveNSGA2(pop_size=8, inner_size=40, inner_generations=5)</span> 
+</span><span class="label"><a id="x5-31004r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">user</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">default</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.05, seed=1)</span> 
+</span><span class="label"><a id="x5-31005r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.run(problem, strategy, user, generations=10, seed=1)</span> 
+</span><span class="label"><a id="x5-31006r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">problem</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">describe</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">genome</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 76 --><p class="noindent" id="referencepoint-nsgaii-for-pid-tuning"><img alt="Figure 3.5" class="exfig" src="figures/02_algorithms/plot_05_nsga2_reference_1.png"/> <a id="x5-31009r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.5.   </span></span><span class="content"><span class="ec-lmr-10">The   silent   population   of   reference-point   NSGA-II   after   ten
+interactions in the plane of integral absolute error and control effort (total variation
+of the controller output). Blue: its non-dominated front; circles: the candidates the
+simulated engineer chose last.</span> </span></figcaption><!-- tex4ht:label?: x5-31009r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/02_algorithms/plot_05_nsga2_reference.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_algorithms/plot_05_nsga2_reference.html" target="_blank" rel="noopener">Example <code>plot_05_nsga2_reference.py</code> in the gallery</a></p></figure>
+<div class="box summarybox">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Interactive algorithms</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">All  strategies  share  the  ask–tell  loop,  the  unit  cube,  steering  and
+     Lamarckian edits; each declares the protocols it understands.
+     </li>
+<li class="itemize">The  interactive  GA  and  the  Watchmaker  are  simple  and  greedy;
+     NoveltyIEC keeps galleries varied.
+     </li>
+<li class="itemize">EASY-IEC is a self-adaptive evolution strategy: step sizes are selected
+     with  the  genomes,  so  the  search  contracts  and  expands  with  the
+     evaluator’s choices.
+     </li>
+<li class="itemize">CMA-ES  needs  only  ranks;  the  interactive  PSO  turns  choices  into
+     personal and global bests; DE asks one duel per trial vector.
+     </li>
+<li class="itemize">Interactive    MAP-Elites    asks    only    about    contested    niches;
+     reference-point NSGA-II lets choices steer a silent Pareto search.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-foundations.html'><small>Previous</small>Foundations</a><a class='next' href='04-learning-preferences.html'><small>Next</small>Learning preferences</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-230003.1'>3.1 One loop, many strategies</a></li><li><a href='#x5-240003.2'>3.2 The interactive genetic algorithm and the Blind Watchmaker</a></li><li><a href='#x5-250003.3'>3.3 The EASY-IEC evolution strategy</a></li><li><a href='#x5-260003.4'>3.4 CMA-ES, particle swarms and pairwise differential evolution</a></li><li><a href='#x5-300003.5'>3.5 Diversity: interactive MAP-Elites</a></li><li><a href='#x5-310003.6'>3.6 Trade-offs: reference-point NSGA-II</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

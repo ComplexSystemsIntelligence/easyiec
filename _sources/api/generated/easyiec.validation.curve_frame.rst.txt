@@ -1,0 +1,12 @@
+﻿easyiec.validation.curve\_frame
+===============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: curve_frame
+
+.. include:: easyiec.validation.curve_frame.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

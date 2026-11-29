@@ -1,0 +1,12 @@
+﻿easyiec.imaging.luminance
+=========================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: luminance
+
+.. include:: easyiec.imaging.luminance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

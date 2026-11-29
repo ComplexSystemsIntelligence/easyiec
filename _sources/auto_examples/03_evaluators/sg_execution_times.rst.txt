@@ -1,0 +1,52 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_03_evaluators_sg_execution_times:
+
+
+Computation times
+=================
+**02:02.592** total execution time for 6 files **from auto_examples/03_evaluators**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_03_evaluators_plot_04_escalation.py` (``plot_04_escalation.py``)
+     - 01:05.184
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_evaluators_plot_03_panels.py` (``plot_03_panels.py``)
+     - 00:19.833
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_evaluators_plot_05_verbal_steering.py` (``plot_05_verbal_steering.py``)
+     - 00:17.233
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_evaluators_plot_02_llm_judge.py` (``plot_02_llm_judge.py``)
+     - 00:12.897
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_evaluators_plot_06_preference_models.py` (``plot_06_preference_models.py``)
+     - 00:06.148
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_evaluators_plot_01_simulated_users.py` (``plot_01_simulated_users.py``)
+     - 00:01.298
+     - 0.0

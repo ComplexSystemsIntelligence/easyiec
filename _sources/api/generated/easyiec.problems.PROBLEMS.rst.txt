@@ -1,0 +1,6 @@
+﻿easyiec.problems.PROBLEMS
+=========================
+
+.. currentmodule:: easyiec.problems
+
+.. autodata:: PROBLEMS

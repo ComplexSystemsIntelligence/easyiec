@@ -1,0 +1,12 @@
+﻿easyiec.validation.calibration
+==============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: calibration
+
+.. include:: easyiec.validation.calibration.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

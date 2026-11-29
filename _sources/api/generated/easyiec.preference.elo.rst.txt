@@ -1,0 +1,12 @@
+﻿easyiec.preference.elo
+======================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: elo
+
+.. include:: easyiec.preference.elo.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

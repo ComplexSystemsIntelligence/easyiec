@@ -1,0 +1,12 @@
+﻿easyiec.ui.edit\_handles\_dialog
+================================
+
+.. currentmodule:: easyiec.ui
+
+.. autofunction:: edit_handles_dialog
+
+.. include:: easyiec.ui.edit_handles_dialog.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

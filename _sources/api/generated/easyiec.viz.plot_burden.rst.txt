@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_burden
+========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_burden
+
+.. include:: easyiec.viz.plot_burden.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.imaging.text\_card
+==========================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: text_card
+
+.. include:: easyiec.imaging.text_card.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

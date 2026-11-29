@@ -1,0 +1,12 @@
+﻿easyiec.problems.make
+=====================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: make
+
+.. include:: easyiec.problems.make.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

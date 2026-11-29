@@ -1,0 +1,12 @@
+﻿easyiec.preference.kemeny
+=========================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: kemeny
+
+.. include:: easyiec.preference.kemeny.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

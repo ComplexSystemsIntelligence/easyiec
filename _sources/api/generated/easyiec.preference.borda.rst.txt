@@ -1,0 +1,12 @@
+﻿easyiec.preference.borda
+========================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: borda
+
+.. include:: easyiec.preference.borda.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

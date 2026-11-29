@@ -1,0 +1,12 @@
+﻿easyiec.validation.feedback\_agreement
+======================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: feedback_agreement
+
+.. include:: easyiec.validation.feedback_agreement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

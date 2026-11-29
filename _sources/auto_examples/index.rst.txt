@@ -1,0 +1,857 @@
+:orphan:
+
+Example gallery
+===============
+
+Every example builds its own problem, runs an interactive evolutionary process
+with a simulated, metric or AI evaluator, explains what happens and ends with a
+picture of the process. The examples run without a network connection: the AI
+judges are replaced by the offline ``MockJudgeClient``, and the last section shows
+the same code with Claude. Replace the evaluator by ``easyiec.ui.JupyterGallery``
+and you become the evaluator yourself. The same scripts produce the figures of
+the book.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+First steps: sessions, protocols, spaces and logs
+-------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An interactive evolutionary algorithm shows a gallery of candidates, the evaluator picks the ones they like, and the algorithm breeds the next gallery from the picks. Here the evaluator is a simulated user who secretly prefers one particular Julia set; because its taste is known, we can measure how close each gallery came to it — the ground truth that a real person cannot give us.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_session_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_session`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first interactive session: evolving a Julia set</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="IEC systems ask very different questions. EASY-IEC asks the user to select the good candidates; Picbreeder-like systems ask for one favourite; Bayesian methods ask for pairwise comparisons or for the best point on a line; questionnaires ask for ratings. easyiec supports seven protocols and converts every answer into weighted pairwise preferences, so that every strategy and every preference model can learn from every kind of answer.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_protocols_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_protocols`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seven ways to answer: feedback protocols</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An IEC problem has three parts: a search space (a Box of real, integer, log-scaled and categorical genes), a rendering that turns a genome into something a person can judge, and optionally a ground-truth utility that simulated users and benchmarks use. easyiec ships 25 problems from engineering, image processing, generative art, design, music and text.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_problem_zoo_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_problem_zoo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Search spaces and the problem zoo</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A Session records every individual ever created (shown or not), every query and every answer with cumulative counters of items, decisions, human answers and API cost. The log is the raw material of every analysis and plot in the package and can be saved to JSON and reloaded.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_04_session_log_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_04_session_log`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Everything is logged: genealogy, lineage and the map of a session</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="EASY-IEC users wrote a user function that draws one individual into a column of subplots, created a population with popu_init and started the loop with ies_main. easyiec.compat keeps this workflow so that old MATLAB examples port line by line. Without an evaluator ies_main opens the clickable matplotlib gallery; here a metric replaces the person so that the example runs unattended.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_05_matlab_workflow_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_05_matlab_workflow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From the MATLAB toolbox: the popu workflow</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Interactive algorithms
+----------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="EASY-IEC (Madár, Abonyi and Szeifert, 2005) is a (μ+λ) evolution strategy in which the user&#x27;s clicks define the parents: a candidate clicked once becomes a parent, clicked twice it is also copied unchanged into the next gallery. Every individual carries its own step sizes, mutated log-normally before the genes (Schwefel&#x27;s self-adaptation), so the search contracts automatically once the user keeps choosing similar images.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_01_easyiec_es_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_01_easyiec_es`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The EASY-IEC algorithm: a self-adaptive evolution strategy driven by clicks</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three continuous optimizers adapted to judged fitness. The interactive CMA-ES needs only the order of the candidates, so a ranking or a selection suffices (Hansen, 2016). The interactive PSO of Madár, Abonyi and Szeifert (2005) moves the swarm towards the candidates the user picks as personal and global bests. Differential evolution asks a single question per trial vector — is the offspring better than its parent? — which makes it a natural pairwise method.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_02_cmaes_pso_de_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_02_cmaes_pso_de`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CMA-ES, interactive PSO and pairwise differential evolution</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When every answer is expensive, a statistical model of the evaluator&#x27;s preferences pays off. A Gaussian process is fitted to pairwise answers with the probit likelihood of Chu and Ghahramani (2005); the next comparison is chosen by an acquisition function (González et al., 2017). Sequential line search (Koyama et al., 2017) asks for the best point on a slider through the incumbent, and the sequential gallery (Koyama et al., 2020) for the best cell of a 2-D grid — far more information per question than a single pair.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_03_bayesian_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_03_bayesian`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Preferential Bayesian optimization, line search and gallery</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Designers often want a repertoire of good, different solutions rather than a single optimum. MAP-Elites (Mouret and Clune, 2015) keeps one elite per cell of a behaviour grid. In the interactive version the evaluator only decides duels between a newcomer and the incumbent elite of its cell; empty cells are filled without asking, so effort concentrates where a decision is really needed.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_04_map_elites_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_04_map_elites`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interactive MAP-Elites: a diverse archive instead of one winner</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Controller tuning has several computable objectives (integral error, overshoot, control effort, settling time) whose trade-off only a person can settle. In the interactive NSGA-II the population evolves for a few silent generations under Pareto dominance and crowding (Deb et al., 2002); then the evaluator picks the responses they like, and the picks act as reference points that bias the next silent phase (Deb and Sundar, 2006).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_05_nsga2_reference_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_05_nsga2_reference`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Many objectives, one person: reference-point NSGA-II</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="User fatigue is the central limitation of IEC (Takagi, 2001): people tire after a few hundred judgments. A surrogate model trained on the answers so far can pre-screen the offspring so that the evaluator sees only the most promising ones — the synthetic-fitness idea of Llorà et al. (2005) and the comparison-based surrogates of Loshchilov et al. (2010). A Bradley–Terry model on random Fourier features is refitted after every answer. In screen mode it chooses 6 of 27 offspring to show; in pre-selection mode every offspring of a nine-image GA competes with three of its mutants and only the best-predicted one is shown.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_06_surrogate_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_06_surrogate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fighting fatigue with a surrogate of the evaluator</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Dawkins&#x27; Blind Watchmaker (1986) showed one parent surrounded by its mutants; the user picks one, which becomes the next parent. The scheme is fast and intuitive but greedy, and galleries soon look alike. NoveltyIEC breeds a larger pool and shows the candidates that are both promising and far from what the user has already seen (novelty search of Lehman and Stanley, 2011), keeping the gallery diverse.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_algorithms/images/thumb/sphx_glr_plot_07_watchmaker_novelty_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_algorithms/plot_07_watchmaker_novelty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Blind Watchmaker and novelty-filtered galleries</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Evaluators: simulated users, AI judges, panels and people
+---------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A person cannot tell us how far a gallery is from what they &quot;really&quot; want, so IEC algorithms have been compared with simulated users since the early days (Takagi, 2001; Breukelaar et al., 2006). The SimulatedUser holds a hidden target and answers every protocol through a Thurstonian (or Bradley–Terry–Luce) choice model, with optional fatigue, lapses, position bias, limited attention, drift of taste and satisficing.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_01_simulated_users_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_01_simulated_users`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simulated users: benchmarking with a known ground truth</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LLMJudge turns a query into a prompt for a language or vision–language model: the goal, the protocol, the candidates as labelled images (or text), and a JSON schema for the answer. Because LLM judges prefer the first or the second option more often than chance (Zheng et al., 2023; Shi et al., 2024), the judge can ask several times with the candidates in reversed or permuted order and aggregate the answers. Here the model is the offline MockJudgeClient, whose taste and biases we control; with an API key the same code runs with Claude (see the last section of the gallery).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_02_llm_judge_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_02_llm_judge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An AI judge in the loop: prompts, images and debiasing</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Design decisions are often taken by groups, and a single LLM can be asked to speak with several personas. A Panel asks every member and aggregates: vote shares for selections, Borda, Copeland, Kemeny or Bradley–Terry consensus for rankings. The disagreement of the members — one minus Kendall&#x27;s coefficient of concordance W for rankings, one minus the mean Jaccard overlap for selections — is reported as the panel&#x27;s uncertainty.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_03_panels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_03_panels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Panels: several evaluators, one decision</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An AI judge is cheap but sometimes wrong; a person is reliable but tires. The EscalationEvaluator lets the AI answer and passes a query to the person when the AI&#x27;s uncertainty (disagreement of its views, low stated confidence) exceeds a threshold τ. Three policies set τ: a fixed value; a Robbins–Monro rule that holds a target share of human answers; and a risk-control rule. The last one is calibrated, like split conformal methods (Angelopoulos et al., 2024), on labels from a short calibration session in which the person answered every query, keeps auditing a random fraction of the AI&#x27;s answers, and chooses the largest τ for which a Hoeffding upper bound on the AI–person disagreement among non-escalated queries stays below a tolerance ε.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_04_escalation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_04_escalation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hybrid evaluation: the AI answers, people decide the hard cases</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="People comment while they choose. easyiec turns comments into search directions: each problem names semantic axes (``brighter``, more contrast, warmer ...) and linguistic hedges scale the step in the manner of Zadeh&#x27;s (1972) hedges as operators on fuzzy sets — very and much concentrate (stronger move), slightly and a bit dilate, less and not negate. With a language model connected, free comments outside the vocabulary are mapped to parameter changes as well.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_05_verbal_steering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_05_verbal_steering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Verbal steering: "much brighter, slightly less saturated"</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every answer of every protocol becomes weighted pairwise preferences, and a preference model turns them into a latent utility over the search space. The package offers a linear Bradley–Terry model (Bradley and Terry, 1952) with a Laplace posterior, a kernelized one on random Fourier features (Rahimi and Recht, 2007), and Gaussian-process preference learning with the probit likelihood (Chu and Ghahramani, 2005). For merging the answers of several evaluators it offers Borda, Copeland, Kemeny, Bradley–Terry (Hunter&#x27;s MM algorithm, 2004) and Elo aggregation, and Kendall&#x27;s count of cyclic triads to detect intransitive judges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_06_preference_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_06_preference_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning a utility from comparisons</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Validation and benchmarking
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before an AI judge replaces people, its answers should pass basic checks of measurement quality. audit_judge runs four of them: the swap test (does the verdict survive reversing the presentation order?), the share of wins of the first-shown option, transitivity of a full round robin (Kendall and Babington Smith&#x27;s coefficient of consistency ζ, computed from the number of cyclic triads) and self-consistency of repeated answers.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_01_judge_audit_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_01_judge_audit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Auditing a judge before trusting it</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Psychophysics measures a sensory system by its psychometric function: the probability of a correct answer in a two-alternative forced choice as a function of the stimulus difference. easyiec applies the method to evaluators. Pairs of candidates are drawn so that a controlled attribute (here the brightness of a Julia set image) differs by graded amounts; the evaluator is asked which candidate has more of it, and a logistic function with lapse rate is fitted (Wichmann and Hill, 2001). The threshold — the difference at which the judge is right 75 % of the time — is the judge&#x27;s just-noticeable difference; the lapse rate measures its careless errors.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_02_psychometric_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_02_psychometric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Psychometric audit: how small a difference can the judge see?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two statistical tools answer the questions a reviewer asks about an AI judge. The alternative annotator test of Calderon et al. (2025) asks whether the AI aligns with a group of people at least as well as a member of the group does (with a cost–benefit margin ε): for each annotator, leave them out, and test whether the AI agrees with the others more often than the left-out person, with a Benjamini–Yekutieli correction over annotators. Prediction-powered inference (Angelopoulos et al., 2023) uses many cheap AI labels and a few human labels to estimate a population quantity — here the share of candidates people prefer to a reference design — with a valid confidence interval.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_03_alt_test_ppi_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_03_alt_test_ppi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">May the AI replace the annotators? The alt-test and prediction-powered inference</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Claims about IEC algorithms should rest on many runs, several problems and an honest statistical comparison. run_benchmark runs every combination of problems, strategies, simulated users and seeds and returns curves and a summary table; the Friedman test with the Nemenyi critical difference (Demšar, 2006) compares the strategies over the problem–seed blocks, and Vargha and Delaney&#x27;s A12 effect size quantifies pairwise differences.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_04_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_04_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A factorial benchmark with simulated users</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before an AI judge replaces people in a session, the same queries should be answered by both, and four questions answered: How often do they agree? How often is each right (where a ground truth exists)? Does the AI&#x27;s reported uncertainty predict its errors — the property hybrid escalation relies on? What does each answer cost? compare_evaluators runs such a study.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_05_compare_evaluators_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_05_compare_evaluators`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A judge-substitution study</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A finished session can be written to a self-contained HTML report (settings, summary, galleries, curves, genealogy, map, evaluator diagnostics) and to an animated GIF of its galleries. Burden measures — images shown, elementary decisions, the information-theoretic upper bound of what the answers could convey, human answers, API cost — make sessions with different protocols comparable.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_06_reports_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_06_reports`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reports, animations and the burden of a session</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Engineering applications
+------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Control engineers judge a loop by its step response — rise, overshoot, oscillation, the effort of the actuator, the recovery after a load disturbance — and weigh these properties differently from plant to plant. This was the first application of EASY-IEC (Madár, Abonyi and Szeifert, 2005). The plant is a first-order process with dead time, G(s)=Ke^{-\theta s}/(\tau s+1); the controller is a two-degree-of-freedom PID with setpoint weight b and derivative filter N. The SIMC rules of Skogestad (2003) give a well-known reference tuning.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_01_pid_tuning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_01_pid_tuning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PID tuning by looking at step responses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A continuous stirred tank reactor with an exothermic first-order reaction has three steady states; the middle one is open-loop unstable (Seborg et al., 2016). The controller must move the reactor temperature from 350 K to 355 K and reject a 3 K rise of the feed temperature without a dangerous temperature excursion. Two controller families are tuned interactively: a PID with setpoint weighting, and a dynamic matrix controller (DMC; Cutler and Ramaker, 1980) supervising a stabilizing inner proportional loop.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_02_cstr_control_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_02_cstr_control`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Controlling an exothermic reactor at its unstable steady state</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The temperature profile of a lager fermentation trades batch time against flavour: warm fermentation is fast but produces diacetyl and esters, cold fermentation is clean but slow (de Andrés-Toro et al., 1998). The model of the Simulink library used in the EASY-IEC paper describes sugar, ethanol, biomass, diacetyl and ethyl acetate. The profile is a piecewise-linear curve through six knots between 9 and 16 °C; the evaluator sees the profile and the predicted concentrations and can drag the knots directly (the Lamarckian edit protocol of EASY-IEC).">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_03_beer_fermentation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_03_beer_fermentation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Designing a beer fermentation temperature profile</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two design problems whose quality is easy to see and hard to write down. A fuzzy partition of an input variable should be ordered, cover the domain, and not overlap too much — the interpretability criteria of fuzzy modelling (Setnes et al., 1998; Gacto et al., 2011). A robot path should be short, smooth and keep a safe distance from obstacles. Both problems are editable: a person may drag a peak of a membership function or a via point of the path.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_04_fuzzy_and_paths_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_04_fuzzy_and_paths`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fuzzy partitions and robot paths: geometry an expert can judge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Segmentation pipelines (smoothing, background removal, thresholding, morphology, size filtering) have many interacting parameters, and their quality is usually judged by looking at the outlines. The synthetic microscopy scene of ImageSegmentation comes with the true mask, so the Dice coefficient tells how good each judgment-driven tuning really is — the setting used in the Claude case study of the book.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_05_segmentation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_05_segmentation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tuning an image-segmentation pipeline with a ground truth</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Visual, creative and design applications
+----------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fractals are the classical playground of interactive evolution (Sims, 1991; Ventrella&#x27;s and Draves&#x27; electric sheep): small genomes, endless variety, and a quality — beauty — that only a viewer can judge. easyiec has four families: Julia sets of z\mapsto z^2+c with smooth colouring, Clifford and de Jong attractors, iterated function systems (Barnsley, 1988) and fractal flames with nonlinear variations (Draves and Reckase, 2003).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_01_fractals_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_01_fractals`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fractals: Julia sets, strange attractors, IFS and flames</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compositional pattern-producing networks (Stanley, 2007) paint by evaluating a small network at every pixel and gave rise to Picbreeder (Secretan et al., 2011). Harmonographs draw the trace of damped pendulums; the superformula of Gielis (2003) generalizes the superellipse to natural shapes; elementary and totalistic cellular automata (Wolfram, 1983) grow textures from local rules.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_02_generative_art_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_02_generative_art`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generative art: CPPNs, harmonographs, superformula and cellular automata</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Richard Dawkins&#x27; biomorphs (1986) — recursive trees whose genes set branch lengths and angles — started interactive evolution; the user acts as the selective environment. Lindenmayer systems (Prusinkiewicz and Lindenmayer, 1990) rewrite strings into plant architectures; here the genes set the branching angle, the rewriting rules and the colours.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_03_artificial_life_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_03_artificial_life`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Artificial life: biomorphs and L-system plants</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Interactive evolution has served graphic design since the 1990s (Takagi, 2001). The design problems here mix judged qualities with computable constraints: a colour palette must keep text legible (WCAG contrast ratio of at least 4.5 : 1); a chart style should be clean and readable; Chernoff faces (Chernoff, 1973) map ten numbers to facial features that people read instantly; a network drawing should show the structure of Zachary&#x27;s karate club without clutter.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_04_design_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_04_design`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Design: palettes, chart styles, faces and network drawings</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Image enhancement was one of the earliest IEC applications in image processing (Takagi, 2001; Poli and Cagnoni, 1997). Eleven genes — exposure, contrast, saturation, white balance, gamma, highlights, shadows, vignette, sharpening and hue — process a photograph. The simulated user&#x27;s ideal grade is hidden; it compares the image features of each candidate with those of its ideal.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_05_photo_enhancement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_05_photo_enhancement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Photo enhancement: grading an image by eye</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The evaluator of a melody listens; the evaluator of a slogan reads. Melody evolves 16-step melodies in a chosen scale (GenJam of Biles, 1994, evolved jazz solos interactively); a gallery shows them as piano rolls and wav_bytes renders them as sound for a notebook player. TextDesign evolves slogans from templates or, with a language model connected, lets the model propose variations of the chosen ones — an LLM acting as the variation operator while the person (or another model) judges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visual/images/thumb/sphx_glr_plot_06_music_and_text_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visual/plot_06_music_and_text`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond images: melodies and slogans</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Working with Claude (needs an API key, not executed in the gallery)
+-------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The examples of the previous sections used the offline mock judge. This one calls Claude through the Anthropic Messages API (an API key is needed, so the gallery shows the code without running it). Set the key once:">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_claude/images/thumb/sphx_glr_claude_01_judge_session_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_claude/claude_01_judge_session`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Claude as the evaluator of a session</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The study reported in the case-study chapter of the book: psychometric audits of brightness, facial expression and segmentation quality, swap and transitivity tests, a judge-substitution comparison with simulated people, closed-loop sessions and risk-controlled escalation — for two Claude models. tools/claude_validation.py runs all of it and writes results.json; the call below runs a smaller version (``scale=0.5``). Expected cost at full scale: a few US dollars.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_claude/images/thumb/sphx_glr_claude_02_validation_study_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_claude/claude_02_validation_study`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Validating Claude as a judge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In Jupyter or Colab the JupyterGallery shows the images with buttons. With an escalation evaluator Claude answers the easy queries; when it is unsure the gallery stops, shows Claude&#x27;s suggestion pre-selected, and waits for your clicks. Ask AI fills in Claude&#x27;s answer on demand; the comment box accepts phrases such as &quot;much brighter, slightly less contrast&quot;.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_claude/images/thumb/sphx_glr_claude_03_hybrid_gallery_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_claude/claude_03_hybrid_gallery`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">You and Claude together in a notebook gallery</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_basics/index.rst
+   /auto_examples/02_algorithms/index.rst
+   /auto_examples/03_evaluators/index.rst
+   /auto_examples/04_validation/index.rst
+   /auto_examples/05_engineering/index.rst
+   /auto_examples/06_visual/index.rst
+   /auto_examples/07_claude/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

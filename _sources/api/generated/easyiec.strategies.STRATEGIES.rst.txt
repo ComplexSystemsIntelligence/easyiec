@@ -1,0 +1,6 @@
+﻿easyiec.strategies.STRATEGIES
+=============================
+
+.. currentmodule:: easyiec.strategies
+
+.. autodata:: STRATEGIES

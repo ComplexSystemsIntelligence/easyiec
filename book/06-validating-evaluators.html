@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Validating evaluators · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/06-validating-evaluators.html" />
+<meta property="og:title" content="6 Validating evaluators · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/06-validating-evaluators.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li class='current'><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesvalidationplotcompareevaluatorspy"></span><span id="examplesvalidationplotalttestppipy"></span><span id="examplesvalidationplotpsychometricpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="validating-evaluators"><span class="titlemark">Chapter 6</span><br/> <a id="x8-500006"></a>Validating evaluators</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   An evaluator is a measuring instrument, and an instrument is calibrated
+before it is trusted. This chapter collects the measurements that decide whether
+an evaluator — above all an AI judge — can stand in for people: agreement
+statistics, diagnostics of position bias, consistency and transitivity, psychometric
+audits of discrimination, calibration of stated confidence, the alternative
+annotator test, prediction-powered inference and the judge-substitution study
+that combines them. It ends with a protocol for introducing an AI judge into an
+IEC application.
+</p>
+</div>
+<h3 class="sectionHead" id="agreement"><span class="titlemark">6.1   </span> <a id="x8-510006.1"></a>Agreement</h3>
+<!-- l. 8 --><p class="noindent">The simplest question is how often two evaluators answer alike. For rankings the package
+offers Kendall’s <!-- l. 8 --><math display="inline">τ</math>,
+Spearman’s <!-- l. 8 --><math display="inline">ρ</math>,
+rank-biased overlap, which weights the top of two rankings more than the bottom [<a id="x8-51001"></a><a id="page.105"></a><a href="#X0-webber_2010_rbo">57</a>], and the
+overlap of the top-<!-- l. 8 --><math display="inline">k</math>
+sets. For categorical labels — chosen or not, A or B — it offers Cohen’s
+<!-- l. 8 --><math display="inline">κ</math> for two raters [<a id="x8-51002"></a><a href="#X0-cohen_1960_kappa">58</a>],
+Fleiss’ <!-- l. 8 --><math display="inline">κ</math> for several [<a id="x8-51003"></a><a href="#X0-fleiss_1971_kappa">59</a>]
+and Krippendorff’s <!-- l. 8 --><math display="inline">α</math>,
+which tolerates missing labels and any level of measurement [<a id="x8-51004"></a><a href="#X0-krippendorff_2018_content">60</a>]; for ratings the
+intraclass correlation [<a id="x8-51005"></a><a href="#X0-shrout_1979_icc">61</a>]; and for a panel Kendall’s coefficient of concordance
+<!-- l. 8 --><math display="inline">W</math>
+[<a id="x8-51006"></a><a href="#X0-kendall_1939_w">52</a>]. <span class="ec-lmtt-10x-x-109">feedback_agreement </span>compares two answers to the same query in a
+protocol-aware way, and <span class="ec-lmtt-10x-x-109">pairwise_agreement_matrix </span>tabulates all pairs of
+evaluators of a study.
+</p><!-- l. 10 --><p class="indent">   Agreement is necessary but not sufficient. Two evaluators can agree because
+both follow a superficial cue, and an evaluator can disagree with a person who is
+himself inconsistent. The following diagnostics look at an evaluator in
+isolation.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="diagnostics-of-a-judge"><span class="titlemark">6.2   </span> <a id="x8-520006.2"></a>Diagnostics of a judge</h3>
+<!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="the-swap-test"> <a id="x8-53000"></a><span class="ec-lmbx-10x-x-109">The swap test.</span></span>
+   Each of <!-- l. 14 --><math display="inline">n</math>
+random pairs is asked twice, as (A, B) and as (B, A), of a judge without
+debiasing. A consistent judge names the same winner in both orders;
+<span class="ec-lmtt-10x-x-109">position_consistency </span>reports the share of consistent pairs and the share of
+decided duels won by the first-shown candidate, which should be one half
+[<a id="x8-53001"></a><a id="page.106"></a><a href="#X0-shi_2024_position">5</a>].
+   
+</p>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="position-bias-in-a-log"> <a id="x8-54000"></a><span class="ec-lmbx-10x-x-109">Position bias in a log.</span></span>
+<span class="ec-lmtt-10x-x-109">position_bias </span>needs no extra queries: it counts, over a logged session, how
+often each display position was chosen and tests the counts against uniformity with
+a <!-- l. 16 --><math display="inline"><msup><mrow>χ</mrow><mrow>2</mrow></msup></math>
+test. The galleries must not be ordered by the strategy — most strategies show
+the survivors first — so the diagnostic is applied to random galleries or to
+sessions with shuffled display order (fig. <a href="#position-bias-in-session-logs">6.2</a>).
+   
+</p>
+<!-- l. 18 --><p class="noindent"><span class="paragraphHead" id="selfconsistency-and-transitivity"> <a id="x8-55000"></a><span class="ec-lmbx-10x-x-109">Self-consistency and transitivity.</span></span>
+<span class="ec-lmtt-10x-x-109">self_consistency </span>repeats the same queries and measures the
+agreement of the repetitions; <span class="ec-lmtt-10x-x-109">transitivity </span>asks a full round robin of
+<!-- l. 18 --><math display="inline">m</math> candidates and counts
+the cyclic triads <!-- l. 18 --><math display="inline">a ≻b ≻c ≻a</math>.
+Kendall and Babington Smith’s coefficient of consistency [<a id="x8-55001"></a><a href="#X0-kendall_1940_triads">51</a>], </p><table class="equation"><tr><td>
+<!-- l. 19 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-55002r1"></mstyle><!-- endlabel -->ζ = 1− <mfrac><mrow>c</mrow>
+<mrow><msub><mrow>c</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></mfrac>,<mspace class="qquad" width="2em"></mspace><msub><mrow>c</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub> = <mrow class="cases"> <mrow><mo fence="true" form="prefix">{</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" rowlines="" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left">(<msup><mrow>m</mrow><mrow>3</mrow></msup> −m)∕24 <mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left">m<mstyle class="text"><mtext> odd</mtext></mstyle>, </mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left">(<msup><mrow>m</mrow><mrow>3</mrow></msup> −4m)∕24<mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left">m<mstyle class="text"><mtext> even</mtext></mstyle>,</mtd></mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
+</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 22 --><p class="noindent">equals 1 for a transitive judge and 0 for the most intransitive one. <span class="ec-lmtt-10x-x-109">audit_judge</span>
+runs the three diagnostics in one call and <span class="ec-lmtt-10x-x-109">plot_judge_audit </span>draws them side by
+side (fig. <a href="#an-audit-of-four-judges">6.1</a>).
+</p>
+<!-- l. 25 --><pre class="lstinputlisting" id="listing-12"><span class="label"><a id="x8-55003r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">audits</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [audit_judge(j, problem, goal=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Choose</span></span><span style="color:#008662"> <span class="ec-lmtt-9">the image you find more beautiful."</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_pairs=20, n_items=7)</span> 
+</span><span class="label"><a id="x8-55004r41"></a></span><span style="color:#000000">          </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">j</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">judges.values()]</span> 
+</span><span class="label"><a id="x8-55005r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">audits:</span> 
+</span><span class="label"><a id="x8-55006r43"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">({</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">isinstance</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a.summary().items()})</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 27 --><p class="noindent" id="an-audit-of-four-judges"><img alt="Figure 6.1" class="exfig" src="figures/04_validation/plot_01_judge_audit_1.png"/> <a id="x8-55009r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1.  </span></span><span class="content"><span class="ec-lmr-10">Diagnostics  of  a  careful,  a  position-biased  and  a  noisy  mock  AI
+judge  and  of  a  simulated  person:  position  consistency  in  the  swap  test,  share
+of duels won by the first-shown candidate (ideal 0.5), coefficient of consistency</span>
+<!-- l. 27 --><math display="inline">ζ</math>
+<span class="ec-lmr-10">of a seven-candidate round robin, and self-consistency of repeated answers.</span> </span></figcaption><!-- tex4ht:label?: x8-55009r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/04_validation/plot_01_judge_audit.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_validation/plot_01_judge_audit.html" target="_blank" rel="noopener">Example <code>plot_01_judge_audit.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 29 --><p class="noindent" id="position-bias-in-session-logs"><img alt="Figure 6.2" class="exfig" src="figures/04_validation/plot_01_judge_audit_2.png"/> <a id="x8-55010r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2.     </span></span><span class="content"><span class="ec-lmr-10">Choice     rate     by     display     position     in     20     random
+galleries    for    a    careful    and    a    position-biased    judge,    with    the</span>
+<!-- l. 29 --><math display="inline">p</math><span class="ec-lmr-10">-value
+of the </span><!-- l. 29 --><math display="inline"><msup><mrow>χ</mrow><mrow>2</mrow></msup></math>
+<span class="ec-lmr-10">test of uniformity.</span> </span></figcaption><!-- tex4ht:label?: x8-55010r2  -->
+</figure>
+<h3 class="sectionHead" id="psychometric-audits"><span class="titlemark">6.3   </span> <a id="x8-560006.3"></a>Psychometric audits</h3>
+<!-- l. 33 --><p class="noindent">Psychophysics characterizes a sensory system by its <span class="ec-lmri-10x-x-109">psychometric function</span>, the
+probability of a correct answer in a two-alternative forced choice as a
+function of the stimulus difference [<a id="x8-56001"></a><a id="page.113"></a><a href="#X0-wichmann_2001_psychometric">22</a>]. The idea transfers to evaluators.
+<span class="ec-lmtt-10x-x-109">psychometric_audit </span>draws pairs of candidates so that a controlled attribute —
+the brightness of an image, the smile of a face, the Dice coefficient of a
+segmentation — differs by graded amounts, with most levels at small
+differences, asks the evaluator which candidate has more of the attribute,
+and fits a Weibull function with a lapse rate by maximum likelihood,
+</p><table class="equation"><tr><td>
+<!-- l. 34 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-56002r2"></mstyle><!-- endlabel -->P(<mi mathvariant="normal">Δ</mi>) = <mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle> +(<mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle> −λ)(1 −<mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->( −<msup><mrow>(<mi mathvariant="normal">Δ</mi>∕α)</mrow><mrow>β</mrow></msup>)),
+</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 37 --><p class="noindent">where <!-- l. 38 --><math display="inline"><mrow><mi mathvariant="normal">Δ</mi> ≥0</mrow></math> is the attribute
+difference, <!-- l. 38 --><math display="inline">α</math> a scale,
+<!-- l. 38 --><math display="inline">β</math> the steepness and
+<!-- l. 38 --><math display="inline">λ ∈[0,0.1]</math> the lapse rate:
+guessing gives <!-- l. 38 --><math display="inline"><mrow>P(0) = <mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle></mrow></math>,
+and even a large difference is missed with probability
+<!-- l. 38 --><math display="inline">λ</math>.
+Two numbers summarize the evaluator. The <span class="ec-lmri-10x-x-109">threshold</span>
+<!-- l. 38 --><math display="inline"><msub><mrow><mi mathvariant="normal">Δ</mi></mrow><mrow>75</mrow></msub></math>
+at which the evaluator is right 75 % of the time is its just-noticeable
+difference: an AI judge with a threshold larger than the differences between
+the candidates of a late gallery cannot steer the search there. The lapse
+rate measures careless errors that no difference cures. When the 75 %
+                                                                     
+
+                                                                     
+level is not reached within the tested range, the threshold is reported as
+infinite.
+</p><!-- l. 40 --><p class="indent">   The audit separates two questions that a single accuracy figure mixes: <span class="ec-lmri-10x-x-109">can </span>the
+judge see the attribute, and <span class="ec-lmri-10x-x-109">does </span>it use it when asked about something more
+vague. Asking “choose the brighter image” measures the first; comparing the
+judge’s answers to “choose the more beautiful image” with the attribute
+measures the second.
+</p>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x8-56003r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[0.01, 0.03, 0.08]:</span> 
+</span><span class="label"><a id="x8-56004r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">judge = LLMJudge(MockJudgeClient(brightness, score_on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">image</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=noise, seed=1), problem, image_size=96,</span> 
+</span><span class="label"><a id="x8-56005r36"></a></span><span style="color:#000000">                     <span class="ec-lmtt-9">debias=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-56006r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">res = psychometric_audit(judge, problem,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">brightness</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">goal=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Choose</span></span><span style="color:#008662"> <span class="ec-lmtt-9">the brighter image."</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_levels=6,</span> 
+</span><span class="label"><a id="x8-56007r38"></a></span><span style="color:#000000">                             <span class="ec-lmtt-9">per_level=12, name=f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">judge</span></span><span style="color:#008662"> <span class="ec-lmtt-9">noise {noise}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-56008r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">results.append(res)</span> 
+</span><span class="label"><a id="x8-56009r40"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">res</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">attribute</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">threshold {res.threshold75:.3f}, lapse {res.lapse:.2f}, accuracy {res.accuracy:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 44 --><p class="noindent" id="psychometric-functions-of-three-judges"><img alt="Figure 6.3" class="exfig" src="figures/04_validation/plot_02_psychometric_1.png"/> <a id="x8-56012r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Psychometric functions of three mock judges that score the brightness
+of Julia-set images with noise 0.01, 0.03 and 0.08: proportion correct (dots, 95 %
+intervals)  against  the  brightness  difference,  fitted  Weibull  functions  and  75 %
+thresholds (dotted).</span> </span></figcaption><!-- tex4ht:label?: x8-56012r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/04_validation/plot_02_psychometric.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_validation/plot_02_psychometric.html" target="_blank" rel="noopener">Example <code>plot_02_psychometric.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="calibration-and-scale-use"><span class="titlemark">6.4   </span> <a id="x8-570006.4"></a>Calibration and scale use</h3>
+<!-- l. 48 --><p class="noindent">AI judges can be asked for a confidence. <span class="ec-lmtt-10x-x-109">calibration </span>bins the stated confidences
+and compares them with the observed accuracy; the expected calibration error is
+the weighted mean absolute gap. A well-calibrated confidence is valuable for
+escalation, but the uncertainty that the judge derives from the disagreement
+of its own views (section <a href="05-evaluators.html#ai-judges">5.3</a>) is usually the more reliable signal; the
+judge-substitution study below measures how well each predicts errors.
+<span class="ec-lmtt-10x-x-109">scale_usage </span>examines ratings: the share of each level, the entropy of the
+distribution and the compression towards the middle, a common rating bias of
+people and models alike.
+   
+</p>
+<h3 class="sectionHead" id="may-the-ai-replace-the-annotators"><span class="titlemark">6.5   </span> <a id="x8-580006.5"></a>May the AI replace the annotators?</h3>
+<!-- l. 52 --><p class="noindent">Calderon, Reichart and Dror [<a id="x8-58001"></a><a id="page.117"></a><a href="#X0-calderon_2025_alttest">6</a>] turned the question into a test. With
+<!-- l. 52 --><math display="inline">m ≥3</math>
+human annotators who labelled the same items, each annotator
+<!-- l. 52 --><math display="inline">j</math>
+is left out in turn. For every item, the AI’s label and annotator
+<!-- l. 52 --><math display="inline">j</math>’s
+label are both scored by their alignment with the remaining
+annotators (for categorical labels the share of matching labels);
+<!-- l. 52 --><math display="inline"><mrow><msubsup><mrow>W</mrow><mrow>ij</mrow><mrow>f</mrow></msubsup> = ⊮[<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>f</mrow></msubsup> ≥<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>j</mrow></msubsup>]</mrow></math> records whether the
+AI did at least as well, <!-- l. 52 --><math display="inline"><mrow><msubsup><mrow>W</mrow><mrow>ij</mrow><mrow>h</mrow></msubsup> = ⊮[<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>j</mrow></msubsup> ≥<msubsup><mrow>s</mrow><mrow>i</mrow><mrow>f</mrow></msubsup>]</mrow></math>
+whether the annotator did. The null hypothesis that the AI’s advantage
+<!-- l. 52 --><math display="inline"><mrow><msubsup><mrow>ρ</mrow><mrow>j</mrow><mrow>f</mrow></msubsup> −<msubsup><mrow>ρ</mrow><mrow>j</mrow><mrow>h</mrow></msubsup></mrow></math> falls short of a cost–benefit
+margin <!-- l. 52 --><math display="inline"> −𝜀</math> is tested
+with a paired <!-- l. 52 --><math display="inline">t</math>-test or
+Wilcoxon test for each <!-- l. 52 --><math display="inline">j</math>,
+and the Benjamini–Yekutieli procedure [<a id="x8-58002"></a><a href="#X0-benjamini_2001_by">62</a>] controls the false discovery rate across annotators.
+The <span class="ec-lmri-10x-x-109">winning rate </span><!-- l. 52 --><math display="inline">ω</math>
+is the share of annotators the AI beats; the AI passes if
+                                                                     
+
+                                                                     
+<!-- l. 52 --><math display="inline"><mrow>ω ≥<mstyle displaystyle="false"><mfrac><mrow>1
+</mrow><mrow>2</mrow></mfrac></mstyle></mrow></math>.
+The margin expresses how much worse than a person the AI may be
+given its lower cost; the authors suggest 0.2 for experts, 0.15 for skilled
+annotators and 0.1 for crowd workers. <span class="ec-lmtt-10x-x-109">alt_test </span>implements the procedure
+(fig. <a href="#x8-59003r1">6.3a</a>).
+</p>
+<!-- l. 54 --><pre class="lstinputlisting" id="listing-14"><span class="label"><a id="x8-58003r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[0.02, 0.05, 0.1, 0.3]:</span> 
+</span><span class="label"><a id="x8-58004r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ai = LLMJudge(MockJudgeClient(group, score_on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">genome</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=noise, seed=1), problem, image_size=48)</span> 
+</span><span class="label"><a id="x8-58005r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">res = alt_test(humans, labels(ai), epsilon=0.15)</span> 
+</span><span class="label"><a id="x8-58006r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((noise, res.omega, res.rho, res.passed))</span> 
+</span><span class="label"><a id="x8-58007r46"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AI</span></span><span style="color:#008662"> <span class="ec-lmtt-9">noise {noise}: winning rate</span> <!-- l. 46 --><math display="inline">ω</math> <span class="ec-lmtt-9">= {res.omega:.2f}, advantage</span> <!-- l. 46 --><math display="inline">ρ</math> <span class="ec-lmtt-9">= {res.rho:.2f}, passed = {res.passed}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<h3 class="sectionHead" id="predictionpowered-inference"><span class="titlemark">6.6   </span> <a id="x8-590006.6"></a>Prediction-powered inference</h3>
+<!-- l. 58 --><p class="noindent">Sometimes the goal is not to replace people but to estimate a population
+quantity — the share of generated designs people prefer to a reference, the mean
+rating of a batch — from many cheap AI labels and a few human ones. Using the
+AI labels alone is biased by the AI’s errors; using the human labels alone is
+unbiased but imprecise. Prediction-powered inference [<a id="x8-59001"></a><a id="page.118"></a><a href="#X0-angelopoulos_2023_ppi">7</a>] combines them: with
+<!-- l. 58 --><math display="inline">N</math> unlabelled items
+scored by the AI (<!-- l. 58 --><math display="inline">ŷ</math>)
+and <!-- l. 58 --><math display="inline">n</math>
+items scored by both, </p><table class="equation"><tr><td>
+<!-- l. 59 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-59002r3"></mstyle><!-- endlabel --><msub><mrow><mover accent="true"><mrow>𝜃</mrow><mo accent="true">^</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">PP</mtext></mstyle></mrow></msub> =  <mfrac><mrow>1</mrow>
+<mrow>N</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
+  </mrow><mrow>i=1</mrow><mrow>N</mrow></munderover><msub><mrow>ŷ</mrow><mrow>
+i</mrow></msub> − <mfrac><mrow>1</mrow>
+<mrow>n</mrow></mfrac><munderover accent="false" accentunder="false"><mrow>∑
+</mrow><mrow>j=1</mrow><mrow>n</mrow></munderover>(<msub><mrow>ŷ</mrow><mrow>
+j</mrow></msub> −<msub><mrow>y</mrow><mrow>j</mrow></msub>),<mspace class="qquad" width="2em"></mspace><msup><mrow><mover accent="true"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">se</mtext></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow>2</mrow></msup> = <mfrac><mrow><msubsup><mrow><mover accent="true"><mrow>σ</mrow><mo accent="true">^</mo></mover></mrow><mrow>ŷ</mrow><mrow>2</mrow></msubsup></mrow>
+<mrow>N</mrow></mfrac>   + <mfrac><mrow><msubsup><mrow><mover accent="true"><mrow>σ</mrow><mo accent="true">^</mo></mover></mrow><mrow>ŷ−y</mrow><mrow>2</mrow></msubsup></mrow>
+<mrow>n</mrow></mfrac>    ,
+</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 63 --><p class="noindent">the AI’s mean corrected by its average error on the labelled items, with a valid
+confidence interval that is narrower than the classical one whenever the AI’s
+errors vary less than the labels themselves. <span class="ec-lmtt-10x-x-109">ppi_mean </span>returns both intervals and
+                                                                     
+
+                                                                     
+the naive AI-only estimate (fig. <a href="#x8-59004r2">6.3b</a>).
+</p>
+<figure class="figure" id="x8-59005r4"><span id="the-alttest-and-predictionpowered-inference"></span>
+<div class="subfigure">
+<!-- l. 67 --><p class="noindent"></p><!-- l. 68 --><p class="noindent"><img alt="(a)" class="exfig" src="figures/04_validation/plot_03_alt_test_ppi_1.png"/> <a id="x8-59003r1"></a>
+</p>
+<div class="caption"><span class="id"><span class="ec-lmbx-9">(a)</span> </span><span class="content"><span class="ec-lmr-9">Alternative annotator test</span> </span></div></div> <div class="subfigure">
+<!-- l. 71 --><p class="noindent"></p><!-- l. 72 --><p class="noindent"><img alt="(a)" class="exfig" src="figures/04_validation/plot_03_alt_test_ppi_2.png"/> <a id="x8-59004r2"></a>
+</p>
+<div class="caption"><span class="id"><span class="ec-lmbx-9">(b)</span> </span><span class="content"><span class="ec-lmr-9">Prediction-powered inference</span> </span></div></div>
+<div class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">(a) Winning rate </span><!-- l. 75 --><math display="inline">ω</math>
+<span class="ec-lmr-10">of        four        mock        AI        judges        against        five        simulated
+annotators         labelling         60         duels         of         Chernoff         faces
+(</span><!-- l. 75 --><math display="inline">𝜀 = 0.15</math><span class="ec-lmr-10">;
+green: passed). (b) Twenty repetitions of estimating the share of 600 generated
+faces a person prefers to a reference face: 95 % intervals from 40 human labels and
+from PPI with the AI’s 600 labels; the AI’s labels alone are biased.</span>
+</span></div>
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/04_validation/plot_03_alt_test_ppi.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_validation/plot_03_alt_test_ppi.html" target="_blank" rel="noopener">Example <code>plot_03_alt_test_ppi.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="the-judgesubstitution-study"><span class="titlemark">6.7   </span> <a id="x8-600006.7"></a>The judge-substitution study</h3>
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-10x-x-109">compare_evaluators </span>combines the measurements in one experiment:
+the same random queries are answered by every evaluator of interest
+— a person or a simulated stand-in, several AI judges, a panel — and,
+where a ground truth exists, by a noise-free oracle. The study reports the
+agreement matrix, each evaluator’s accuracy against the oracle, the area under
+the ROC curve of each evaluator’s uncertainty for predicting its own
+errors (0.5: uninformative), and the cost of each evaluator in seconds,
+calls, tokens and dollars. Figure <a href="#a-judgesubstitution-study">6.5</a> shows such a study on segmentation
+tuning, where the true mask makes the Dice coefficient an objective oracle.
+The AUROC column is the one a hybrid evaluator depends on: an AI
+whose uncertainty predicts its errors can be complemented efficiently by a
+person.
+</p>
+<!-- l. 83 --><pre class="lstinputlisting" id="listing-15"><span class="label"><a id="x8-60001r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">evaluators</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x8-60002r30"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">careful</span></span><span style="color:#008662"> <span class="ec-lmtt-9">person"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">default</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.03, seed=1),</span> 
+</span><span class="label"><a id="x8-60003r31"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hurried</span></span><span style="color:#008662"> <span class="ec-lmtt-9">person"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">default</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.12, lapse=0.1, seed=2),</span> 
+</span><span class="label"><a id="x8-60004r32"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">good</span></span><span style="color:#008662"> <span class="ec-lmtt-9">AI"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LLMJudge(MockJudgeClient(dice, score_on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">genome</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.05, seed=3), problem, image_size=48),</span> 
+</span><span class="label"><a id="x8-60005r33"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">weak</span></span><span style="color:#008662"> <span class="ec-lmtt-9">AI"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LLMJudge(MockJudgeClient(dice, score_on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">genome</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.2, seed=4), problem, image_size=48),</span> 
+</span><span class="label"><a id="x8-60006r34"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AI</span></span><span style="color:#008662"> <span class="ec-lmtt-9">panel (3)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Panel([LLMJudge(MockJudgeClient(dice, score_on=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">genome</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.2, seed=10 + k), problem,</span> 
+</span><span class="label"><a id="x8-60007r35"></a></span><span style="color:#000000">                                    <span class="ec-lmtt-9">image_size=48)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x8-60008r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x8-60009r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">study</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= compare_evaluators(problem, evaluators, n_queries=40, kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pairs</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_items=4, reference=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">careful</span></span><span style="color:#008662"> <span class="ec-lmtt-9">person"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x8-60010r38"></a></span><span style="color:#000000">                           <span class="ec-lmtt-9">oracle=dice, seed=0)</span> 
+</span><span class="label"><a id="x8-60011r39"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">study</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 85 --><p class="noindent" id="a-judgesubstitution-study"><img alt="Figure 6.5" class="exfig" src="figures/04_validation/plot_05_compare_evaluators_2.png"/> <a id="x8-60014r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5. </span></span><span class="content"><span class="ec-lmr-10">Accuracy against the Dice oracle (left) and AUROC of the reported
+uncertainty for predicting errors (right) of two simulated people, two mock AI
+judges and a three-member AI panel, on 40 queries of two duels each.</span> </span></figcaption><!-- tex4ht:label?: x8-60014r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/04_validation/plot_05_compare_evaluators.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_validation/plot_05_compare_evaluators.html" target="_blank" rel="noopener">Example <code>plot_05_compare_evaluators.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="a-protocol-for-introducing-an-ai-judge"><span class="titlemark">6.8   </span> <a id="x8-610006.8"></a>A protocol for introducing an AI judge</h3>
+<!-- l. 89 --><p class="noindent">The measurements suggest an order of work, summarized in fig. <a href="#introducing-an-ai-judge-into-an-iec-application">6.6</a>.
+</p><!-- l. 92 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Audit   the   instrument.   </span>Run   the   swap   test,   transitivity   and
+     self-consistency on random candidates of the problem; reject or debias
+     a judge with strong position bias or many cyclic triads.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Measure what it can see. </span>Run psychometric audits for the attributes
+     that matter (brightness, overshoot, the Dice coefficient); compare the
+     thresholds with the differences between candidates late in a session.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Compare with people. </span>Let a few people and the judge answer the same
+     queries; compute agreement, the alt-test and, if a ground truth exists,
+     accuracy and the AUROC of uncertainty.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Decide the role. </span>If the judge passes, let it evaluate alone and audit
+     it occasionally; if it is informative but not good enough, use it in a
+     hybrid with calibrated risk control, starting from the labels of step 3;
+     if it is uninformative, use it only to pre-select or not at all.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Report.  </span>Publish  the  audits,  the  alt-test,  the  escalation  share  and
+     the  cost  with  the  results,  and  estimate  population  quantities  with
+     prediction-powered inference rather than from AI labels alone.</dd></dl>
+<figure class="figure">
+<!-- l. 100 --><p class="noindent" id="introducing-an-ai-judge-into-an-iec-application"><img alt="Figure 6.6" src="main_web3x.svg"/>
+<a id="x8-61006r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6. </span></span><span class="content"><span class="ec-lmr-10">Introducing an AI judge into an IEC application: audit, measure,
+compare, decide, report. The labels of the comparison with people calibrate the
+risk-controlled hybrid.</span>
+</span></figcaption><!-- tex4ht:label?: x8-61006r6  -->
+</figure>
+<div class="box summarybox">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Validating evaluators</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Agreement statistics compare evaluators; swap tests, <!-- l. 122 --><math display="inline"><msup><mrow>χ</mrow><mrow>2</mrow></msup></math>
+     tests on logs, self-consistency and cyclic triads diagnose a judge in
+     isolation.
+     </li>
+<li class="itemize">Psychometric audits measure what a judge can see: its just-noticeable
+     difference and its lapse rate.
+     </li>
+<li class="itemize">The alt-test decides with a statistical guarantee whether an AI may
+     replace annotators; PPI estimates population quantities from many AI
+     and few human labels.
+     </li>
+<li class="itemize">A judge-substitution study reports agreement, accuracy, the AUROC
+     of uncertainty and cost, and its labels calibrate hybrid escalation.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-evaluators.html'><small>Previous</small>Evaluators</a><a class='next' href='07-visualizing-interactive-search.html'><small>Next</small>Visualizing interactive search</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-510006.1'>6.1 Agreement</a></li><li><a href='#x8-520006.2'>6.2 Diagnostics of a judge</a></li><li><a href='#x8-560006.3'>6.3 Psychometric audits</a></li><li><a href='#x8-570006.4'>6.4 Calibration and scale use</a></li><li><a href='#x8-580006.5'>6.5 May the AI replace the annotators?</a></li><li><a href='#x8-590006.6'>6.6 Prediction-powered inference</a></li><li><a href='#x8-600006.7'>6.7 The judge-substitution study</a></li><li><a href='#x8-610006.8'>6.8 A protocol for introducing an AI judge</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

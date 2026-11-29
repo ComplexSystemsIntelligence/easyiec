@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Engineering applications · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/08-engineering-applications.html" />
+<meta property="og:title" content="8 Engineering applications · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/08-engineering-applications.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li class='current'><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesengineeringplotbeerfermentationpy"></span><span id="examplesengineeringplotcstrcontrolpy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="engineering-applications"><span class="titlemark">Chapter 8</span><br/> <a id="x10-710008"></a>Engineering applications</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Engineering problems were the first home of the EASY-IEC toolbox, and they
+show the strength of IEC most clearly: several computable objectives whose
+trade-off is a matter of experience. This chapter presents six of them — PID
+tuning, control of an exothermic reactor at its unstable steady state, the
+temperature profile of a beer fermentation, interpretable fuzzy partitions, robot
+paths and an image-segmentation pipeline — with their models, their objectives
+and the ground-truth utilities that let simulated engineers evaluate them. Their
+benchmark follows in chapter <a href="10-benchmarking-with-simulated-users.html#benchmarking-with-simulated-users">10</a>, an AI judge on the segmentation problem in
+chapter <a href="11-claude-as-an-evaluator-a.html#claude-as-an-evaluator-a-validation-study">11</a>.
+</p>
+</div>
+<h3 class="sectionHead" id="why-iec-in-engineering"><span class="titlemark">8.1   </span> <a id="x10-720008.1"></a>Why IEC in engineering</h3>
+<!-- l. 8 --><p class="noindent">A controller, a recipe or a pipeline is judged by several objectives at once —
+speed against robustness, yield against quality, accuracy against simplicity —
+and by criteria that experienced engineers recognize but rarely formalize: a
+response that “rings”, a profile that “stresses the yeast”. Multi-objective
+optimization can compute the Pareto front, but the engineer still has to choose
+on it, and a front of a five-objective problem is hard to read. IEC lets the
+engineer judge what they understand best — the simulated behaviour
+— and lets the algorithm handle the parameters [<a id="x10-72001"></a><a id="page.147"></a><a href="#X0-madar_2005_iec">2</a>]. Every engineering
+problem of the package therefore renders the behaviour that engineers
+look at, reports its key performance indicators through <span class="ec-lmtt-10x-x-109">objectives</span>,
+and defines a target-free utility from them that serves as the hidden
+taste of simulated engineers. The utilities are hypotheses about good
+engineering practice, chosen so that random parameters score low and
+good tunings close to 1; they make benchmarks possible, not engineering
+decisions.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="pid-tuning"><span class="titlemark">8.2   </span> <a id="x10-730008.2"></a>PID tuning</h3>
+<!-- l. 12 --><p class="noindent">The plant is a first-order process with dead time,
+<!-- l. 12 --><math display="inline"><mrow>G(s) = K<msup><mrow>e</mrow><mrow>−𝜃s</mrow></msup>∕(τs + 1)</mrow></math> with
+<!-- l. 12 --><math display="inline">K = 1</math>,
+<!-- l. 12 --><math display="inline">τ = 10</math> s and
+<!-- l. 12 --><math display="inline">𝜃 = 3</math> s,
+controlled by a two-degree-of-freedom PID with proportional gain
+<!-- l. 12 --><math display="inline"><msub><mrow>K</mrow><mrow>c</mrow></msub></math>, integral time
+<!-- l. 12 --><math display="inline"><msub><mrow>T</mrow><mrow>i</mrow></msub></math>, derivative
+time <!-- l. 12 --><math display="inline"><msub><mrow>T</mrow><mrow>d</mrow></msub></math>, setpoint
+weight <!-- l. 12 --><math display="inline">b</math> and
+derivative filter <!-- l. 12 --><math display="inline">N</math>,
+an actuator limit and anti-windup by conditional integration. Each candidate
+shows the response to a setpoint step at 2 s and a load disturbance at 50 s, with
+the controller output below. The objectives are the integral absolute error
+(IAE) of the setpoint response, the overshoot, the settling time, the total
+variation of the controller output and the IAE of the disturbance response.
+The SIMC rules of Skogestad [<a id="x10-73001"></a><a id="page.148"></a><a href="#X0-skogestad_2003_simc">65</a>] give a well-known reference tuning
+(<!-- l. 12 --><math display="inline"><mrow><msub><mrow>K</mrow><mrow>c</mrow></msub> = τ∕(K(<msub><mrow>τ</mrow><mrow>c</mrow></msub> + 𝜃)) = 1.67</mrow></math>,
+<!-- l. 12 --><math display="inline"><mrow><msub><mrow>T</mrow><mrow>i</mrow></msub> = min(τ,4(<msub><mrow>τ</mrow><mrow>c</mrow></msub> + 𝜃)) = 10</mrow></math> s with
+<!-- l. 12 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>c</mrow></msub> = 𝜃</mrow></math>);
+the ground-truth utility rewards an IAE close to that of SIMC, little
+overshoot and moderate control effort. A simulated engineer whose taste is
+the SIMC response reaches it within a dozen galleries with EASY-IEC
+(fig. <a href="#pid-tuning-sluggish-simc-and-iec">8.1</a>).
+</p>
+<!-- l. 14 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x10-73002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">user</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SIMC</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.04, seed=3)</span> 
+</span><span class="label"><a id="x10-73003r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.run(problem, EasyIEC(pop_size=9), user, generations=12, seed=3)</span> 
+</span><span class="label"><a id="x10-73004r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">problem</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">describe</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">best</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">genome</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent" id="pid-tuning-sluggish-simc-and-iec"><img alt="Figure 8.1" class="exfig" src="figures/05_engineering/plot_01_pid_tuning_2.png"/> <a id="x10-73007r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1.  </span></span><span class="content"><span class="ec-lmr-10">Setpoint  and  disturbance  responses  (top)  and  controller  outputs
+(bottom) of a sluggish preset, the SIMC tuning and the best tuning found by
+EASY-IEC with a simulated engineer who prefers the SIMC response.</span> </span></figcaption><!-- tex4ht:label?: x10-73007r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/05_engineering/plot_01_pid_tuning.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_engineering/plot_01_pid_tuning.html" target="_blank" rel="noopener">Example <code>plot_01_pid_tuning.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="an-exothermic-reactor-at-its-unstable-steady-state"><span class="titlemark">8.3   </span> <a id="x10-740008.3"></a>An exothermic reactor at its unstable steady state</h3>
+<!-- l. 20 --><p class="noindent">The continuous stirred tank reactor with an exothermic first-order reaction
+A<!-- l. 20 --><math display="inline"> →</math>B
+and jacket cooling is the classical benchmark of nonlinear process control [<a id="x10-74001"></a><a id="page.151"></a><a href="#X0-henson_1997_npc">66</a>, <a id="x10-74002"></a><a href="#X0-seborg_2016_pdc">67</a>].
+With the standard parameter values the reactor has three steady states;
+the operating point at about 350 K and 0.5 mol/L is the middle one,
+which is open-loop unstable (the eigenvalues of the Jacobian are about
+<!-- l. 20 --><math display="inline"> −0.45</math> and
+<!-- l. 20 --><math display="inline"> + 2.83</math> per
+minute), so a poor tuning leads to runaway or extinction. The coolant
+temperature, limited to 250–350 K and to a slew rate of 600 K/min, is the
+manipulated variable. The scenario raises the setpoint from 350 to 355 K after
+one minute and the feed temperature by 3 K after eight minutes; temperatures
+above 380 K count as a safety violation and give zero utility. Two controller
+families are tuned: a PID with setpoint weighting, written in deviation variables,
+and a dynamic matrix controller [<a id="x10-74003"></a><a href="#X0-cutler_1980_dmc">68</a>] with prediction and control horizons, move
+suppression and a reference filter. As DMC is designed for stable plants, it
+supervises a fixed proportional temperature loop, the usual arrangement of model
+predictive control on top of regulatory control; DMC tuning was the MPC
+example of the original EASY-IEC paper [<a id="x10-74004"></a><a href="#X0-madar_2005_iec">2</a>]. Each candidate shows the reactor
+temperature with its setpoint, the coolant temperature and the concentration
+(fig. <a href="#the-best-pid-and-dmc-tunings-of-the-reactor">8.2</a>).
+</p>
+<!-- l. 22 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x10-74005r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">controller</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pid</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dmc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x10-74006r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">problem = CSTRControl(controller=controller)</span> 
+</span><span class="label"><a id="x10-74007r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">user = ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">default</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.04, seed=2)</span> 
+</span><span class="label"><a id="x10-74008r28"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">results[controller] = (problem, ei.run(problem, InteractiveCMAES(pop_size=8), user, generations=12, seed=2))</span> 
+</span><span class="label"><a id="x10-74009r29"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">controller</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">problem.describe(results[controller][1].best.genome))</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 24 --><p class="noindent" id="the-best-pid-and-dmc-tunings-of-the-reactor"><img alt="Figure 8.2" class="exfig" src="figures/05_engineering/plot_02_cstr_control_1.png"/> <a id="x10-74012r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">The best PID (left) and DMC (right) tunings found by an interactive
+CMA-ES with a simulated engineer: reactor temperature and setpoint (top; dotted:
+the 380 K safety limit), coolant temperature (middle) and reactant concentration
+(bottom).</span> </span></figcaption><!-- tex4ht:label?: x10-74012r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/05_engineering/plot_02_cstr_control.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_engineering/plot_02_cstr_control.html" target="_blank" rel="noopener">Example <code>plot_02_cstr_control.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="the-temperature-profile-of-a-beer-fermentation"><span class="titlemark">8.4   </span> <a id="x10-750008.4"></a>The temperature profile of a beer fermentation</h3>
+<!-- l. 28 --><p class="noindent">The temperature profile of a lager fermentation trades batch time against flavour:
+warm fermentation is fast but produces diacetyl, which tastes of butter, and
+esters such as ethyl acetate; cold fermentation is clean but slow. The kinetic
+model of de Andrés-Toro et al. [<a id="x10-75001"></a><a id="page.154"></a><a href="#X0-deandres_1998_beer">9</a>] describes latent, active and dead
+biomass, sugar, ethanol, diacetyl and ethyl acetate with Arrhenius-type
+temperature dependence under industrial conditions; the package uses it in the
+corrected form of Rodman and Gerogiorgis [<a id="x10-75002"></a><a href="#X0-rodman_2016_beer">69</a>]. A beer fermentation was the
+profile-design example of EASY-IEC and of the interactive PSO [<a id="x10-75003"></a><a href="#X0-madar_2005_iec">2</a>, <a id="x10-75004"></a><a href="#X0-madar_2005_ipso">3</a>].
+The profile is a piecewise-linear curve through six knots between 9 and
+16 <span class="ts1-lmr10-x-x-109">°</span>C over 150 hours, integrated by a fourth-order Runge–Kutta method.
+The objectives are the final ethanol, the batch time (when the sugar is
+consumed), the diacetyl concentration with a taste limit and the ethyl
+acetate concentration with an acceptable band (illustrative specifications of
+0.5 and 0.5–1.5 in the model’s concentration units, to be set for a given
+beer), and the total variation of the profile. Held above about 15 <span class="ts1-lmr10-x-x-109">°</span>C, the
+death of active cells stalls the fermentation with residual sugar — a stuck
+fermentation, which the utility penalizes through the batch time and the
+ethanol. The problem is <span class="ec-lmri-10x-x-109">editable</span>: a brewer can drag the knots of the chosen
+profile, and the edited profile enters the population as a new individual
+(fig. <a href="#galleries-of-beer-fermentation-profiles">8.3</a>).
+</p>
+<!-- l. 30 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x10-75005r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">user</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.SimulatedUser(problem, target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">industrial</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">like</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">noise=0.04, edit_prob=0.3, edit_step=0.4, seed=5)</span> 
+</span><span class="label"><a id="x10-75006r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">result</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ei.run(problem, InteractiveGA(pop_size=8), user, generations=12, seed=5)</span> 
+</span><span class="label"><a id="x10-75007r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">edits</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">result.log.individuals.values()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i.origin ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-75008r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">edits</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edited</span></span><span style="color:#008662"> <span class="ec-lmtt-9">profiles;"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">problem.describe(result.best.genome))</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent" id="galleries-of-beer-fermentation-profiles"><img alt="Figure 8.3" class="exfig" src="figures/05_engineering/plot_03_beer_fermentation_1.png"/> <a id="x10-75011r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3.  </span></span><span class="content"><span class="ec-lmr-10">Three  galleries  of  an  interactive  GA  designing  a  fermentation
+temperature profile with a simulated brewer who also drags knots: temperature
+profile (top), sugar and ethanol (middle), diacetyl and ethyl acetate (bottom) of
+each candidate; framed: chosen profiles.</span> </span></figcaption><!-- tex4ht:label?: x10-75011r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/05_engineering/plot_03_beer_fermentation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_engineering/plot_03_beer_fermentation.html" target="_blank" rel="noopener">Example <code>plot_03_beer_fermentation.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="interpretable-fuzzy-partitions-and-robot-paths"><span class="titlemark">8.5   </span> <a id="x10-760008.5"></a>Interpretable fuzzy partitions and robot paths</h3>
+<!-- l. 36 --><p class="noindent">A fuzzy partition of an input variable is interpretable when its terms are
+ordered, cover the domain, overlap moderately and sum to about one — the
+interpretability criteria of fuzzy modelling [<a id="x10-76001"></a><a id="page.157"></a><a href="#X0-setnes_1998_similarity">70</a>, <a id="x10-76002"></a><a href="#X0-gacto_2011_interpretability">71</a>]. <span class="ec-lmtt-10x-x-109">FuzzyPartitionDesign</span>
+evolves the peaks and widths of five triangular terms; a canonical repair sorts
+the peaks with their widths, and the objectives measure coverage, the
+maximal similarity of neighbouring terms and the deviation from a Ruspini
+partition. A robot path from the lower-left to the upper-right corner of a field
+with eight obstacles is given by five via-points; the objectives are length,
+clearance, collision and curvature, and the utility penalizes collisions
+strongly. Both problems are editable — a person may drag a peak or a
+via-point — and both show the value of seeing the phenotype: a path
+that grazes an obstacle is obvious in the picture and invisible in a table
+of coordinates. The path landscape is rugged, since a small move of a
+via-point can cut through an obstacle; an offline optimizer with the same
+utility reaches about 0.8, the interactive GA of the example 0.68 after 25
+galleries.
+</p>
+<figure class="figure">
+<!-- l. 38 --><p class="noindent" id="galleries-of-fuzzy-partitions"><img alt="Figure 8.4" class="exfig" src="figures/05_engineering/plot_04_fuzzy_and_paths_1.png"/> <a id="x10-76003r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4.  </span></span><span class="content"><span class="ec-lmr-10">Three  galleries  of  an  interactive  ES  designing  a  five-term  fuzzy
+partition with a simulated expert who prefers a uniform Ruspini partition.</span> </span></figcaption><!-- tex4ht:label?: x10-76003r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/05_engineering/plot_04_fuzzy_and_paths.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_engineering/plot_04_fuzzy_and_paths.html" target="_blank" rel="noopener">Example <code>plot_04_fuzzy_and_paths.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="an-imagesegmentation-pipeline-with-a-ground-truth"><span class="titlemark">8.6   </span> <a id="x10-770008.6"></a>An image-segmentation pipeline with a ground truth</h3>
+<!-- l. 42 --><p class="noindent">Segmentation pipelines — smoothing, background subtraction, thresholding,
+morphological opening and closing, removal of small objects — have interacting
+parameters, and their quality is usually judged by looking at the outlines.
+<span class="ec-lmtt-10x-x-109">ImageSegmentation </span>applies such a seven-parameter pipeline to a synthetic
+microscopy scene of 20 cells of different contrast on an uneven, noisy background
+(fig. <a href="#the-synthetic-segmentation-scene">8.5</a>). Because the scene is synthetic, the true mask is known, and the Dice
+coefficient of each candidate is an objective measure of its quality; the
+ground-truth utility multiplies the Dice coefficient by a penalty on the error in
+the number of cells. Random pipelines score between 0 and 0.2; good ones above
+0.85. The problem is therefore a test bed for evaluators: a person or an AI
+judge looks at red outlines, and the Dice coefficient tells how good the
+judgement-driven tuning really is. It is the main problem of the Claude study in
+chapter <a href="11-claude-as-an-evaluator-a.html#claude-as-an-evaluator-a-validation-study">11</a>.
+</p>
+<figure class="figure">
+<!-- l. 44 --><p class="noindent" id="the-synthetic-segmentation-scene"><img alt="Figure 8.5" class="exfig" src="figures/05_engineering/plot_05_segmentation_1.png"/> <a id="x10-77001r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5. </span></span><span class="content"><span class="ec-lmr-10">The synthetic microscopy scene (left) and three random segmentation
+pipelines with their Dice coefficients.</span> </span></figcaption><!-- tex4ht:label?: x10-77001r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/easyiec/blob/gh-pages/notebooks/auto_examples/05_engineering/plot_05_segmentation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_engineering/plot_05_segmentation.html" target="_blank" rel="noopener">Example <code>plot_05_segmentation.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 46 --><p class="noindent" id="segmentation-tuning-with-three-strategies"><img alt="Figure 8.6" class="exfig" src="figures/05_engineering/plot_05_segmentation_2.png"/> <a id="x10-77002r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.6. </span></span><span class="content"><span class="ec-lmr-10">Best ground-truth utility of segmentation tuning by an interactive
+GA, CMA-ES and random search with a careful simulated observer; five seeds.</span> </span></figcaption><!-- tex4ht:label?: x10-77002r6  -->
+</figure>
+<div class="box summarybox">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Engineering applications</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Engineering problems render the behaviour engineers judge, report
+     their KPIs and define a target-free utility for simulated engineers.
+     </li>
+<li class="itemize">PID  tuning  against  SIMC,  PID  and  DMC  control  of  an  unstable
+     reactor, and a beer fermentation profile with knot dragging reproduce
+     and extend the examples of EASY-IEC.
+     </li>
+<li class="itemize">Fuzzy  partitions  and  robot  paths  show  the  value  of  seeing  the
+     phenotype; both are editable.
+     </li>
+<li class="itemize">The segmentation problem has a true mask, so the Dice coefficient
+     measures  how  good  a  judgement-driven  tuning  is:  a  test  bed  for
+     evaluators.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-visualizing-interactive-search.html'><small>Previous</small>Visualizing interactive search</a><a class='next' href='09-visual-and-creative-applications.html'><small>Next</small>Visual and creative applications</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-720008.1'>8.1 Why IEC in engineering</a></li><li><a href='#x10-730008.2'>8.2 PID tuning</a></li><li><a href='#x10-740008.3'>8.3 An exothermic reactor at its unstable steady state</a></li><li><a href='#x10-750008.4'>8.4 The temperature profile of a beer fermentation</a></li><li><a href='#x10-760008.5'>8.5 Interpretable fuzzy partitions and robot paths</a></li><li><a href='#x10-770008.6'>8.6 An image-segmentation pipeline with a ground truth</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿easyiec.preference.KernelBT
+===========================
+
+.. currentmodule:: easyiec.preference
+
+.. autoclass:: KernelBT
+   :members:
+   :inherited-members:
+   :exclude-members: set_fit_request, set_predict_request, set_score_request, set_transform_request, set_partial_fit_request, set_output
+
+.. include:: easyiec.preference.KernelBT.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

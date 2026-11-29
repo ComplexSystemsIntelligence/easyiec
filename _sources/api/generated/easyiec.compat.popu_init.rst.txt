@@ -1,0 +1,12 @@
+﻿easyiec.compat.popu\_init
+=========================
+
+.. currentmodule:: easyiec.compat
+
+.. autofunction:: popu_init
+
+.. include:: easyiec.compat.popu_init.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

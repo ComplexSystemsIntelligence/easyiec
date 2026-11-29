@@ -1,0 +1,12 @@
+﻿easyiec.validation.holm
+=======================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: holm
+
+.. include:: easyiec.validation.holm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

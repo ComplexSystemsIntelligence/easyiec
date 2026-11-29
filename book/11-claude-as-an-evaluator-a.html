@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>11 Claude as an evaluator: a validation study · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/11-claude-as-an-evaluator-a.html" />
+<meta property="og:title" content="11 Claude as an evaluator: a validation study · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/11-claude-as-an-evaluator-a.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li class='current'><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="claude-as-an-evaluator-a-validation-study"><span class="titlemark">Chapter 11</span><br/> <a id="x13-9700011"></a>Claude as an evaluator: a validation study</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The previous chapters used mock AI judges whose errors are known. This
+chapter applies the validation protocol of section <a href="06-validating-evaluators.html#a-protocol-for-introducing-an-ai-judge">6.8</a> to real vision–language
+models, two Claude models, on three problems with an objective ground truth:
+what the models can see (psychometric audits), whether they are consistent
+(swap test and transitivity), how they compare with simulated people on the
+same queries, how well they steer a closed-loop session, and how much a
+calibrated hybrid asks of a person. The study is reproducible with one
+script.
+</p>
+</div>
+<h3 class="sectionHead" id="design1"><span class="titlemark">11.1   </span> <a id="x13-9800011.1"></a>Design</h3>
+<!-- l. 8 --><p class="noindent">The study (<span class="ec-lmtt-10x-x-109">tools/claude_validation.py</span>) has five parts. Every request
+goes through a cached client, so a rerun repeats the results exactly and
+costs nothing; every judge uses the prompts of section <a href="05-evaluators.html#ai-judges">5.3</a> with images of
+<!-- l. 8 --><math display="inline">224 ×224</math> pixels
+in a labelled grid, and, unless stated otherwise, asks each query in both
+presentation orders. The models are Claude Haiku 5.5 and Claude Sonnet 5.5,
+called through the Anthropic Messages API with low reasoning effort and
+structured JSON output. Simulated observers serve as references wherever a
+person would.
+   
+</p>
+<!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="v-psychometric-audits"> <a id="x13-99000"></a><span class="ec-lmbx-10x-x-109">V1: psychometric audits.</span></span>
+   Three attributes with an objective measure: the brightness of Julia-set
+images (“choose the brighter image”), the happiness of Chernoff faces
+(the mouth curvature, “choose the face that looks happier”) and the
+quality of segmentations (the Dice coefficient against the true mask,
+“choose the segmentation whose red outlines match the bright cells more
+accurately”). Duels are drawn at five levels of difference, concentrated
+                                                                     
+
+                                                                     
+at small differences, and a Weibull function with a lapse rate is fitted
+(eq. (<a href="06-validating-evaluators.html#x8-56002r2">6.2</a>)). A simulated observer with noise 0.02 on the attribute serves as
+reference.
+   
+</p>
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="v-swap-test-and-transitivity"> <a id="x13-100000"></a><span class="ec-lmbx-10x-x-109">V2: swap test and transitivity.</span></span>
+   Random pairs of Julia sets are judged for beauty in both orders without
+debiasing, and a seven-image round robin counts cyclic triads (section <a href="06-validating-evaluators.html#diagnostics-of-a-judge">6.2</a>).
+   
+</p>
+<!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="v-judge-substitution"> <a id="x13-101000"></a><span class="ec-lmbx-10x-x-109">V3: judge substitution.</span></span>
+   The same duels of segmentations and of PID step responses are answered
+by both models, by a careful and a noisy simulated person, and by the
+noise-free oracle of each problem (the Dice-based and the control utility),
+giving accuracies and AUROCs of the reported uncertainty (section <a href="06-validating-evaluators.html#the-judgesubstitution-study">6.7</a>).
+Because most random PID genomes give an unusable controller, the
+duels are also split by the oracle utility difference into clear duels
+(<!-- l. 14 --><math display="inline"><mrow>|<mi mathvariant="normal">Δ</mi>u|≥0.05</mrow></math>) and
+near ties, and the PID comparison is repeated on plausible controllers, drawn at
+random among those with utility above 0.05.
+   
+</p>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="v-closed-loop"> <a id="x13-102000"></a><span class="ec-lmbx-10x-x-109">V4: closed loop.</span></span>
+   An interactive GA tunes the segmentation pipeline for eight generations,
+with each model as the evaluator, compared with a simulated user and
+with random search; the Dice-based utility of every shown pipeline is
+recorded.
+   
+</p>
+<!-- l. 18 --><p class="noindent"><span class="paragraphHead" id="v-calibrated-hybrid"> <a id="x13-103000"></a><span class="ec-lmbx-10x-x-109">V5: calibrated hybrid.</span></span>
+   For each model, a calibration session of eight DE queries (64 duels) in which both
+the model and a careful simulated person answer provides labels; a risk-controlled
+                                                                     
+
+                                                                     
+hybrid (<!-- l. 18 --><math display="inline">𝜀 = 0.3</math>,
+<!-- l. 18 --><math display="inline">δ = 0.1</math>,
+audit rate 0.15, one label per duel) then lets the model answer ten further queries
+and escalates to the person whenever the bound requires it (section <a href="05-evaluators.html#hybrid-evaluation-with-risk-control">5.6</a>).
+   
+</p>
+<h3 class="sectionHead" id="results"><span class="titlemark">11.2   </span> <a id="x13-10400011.2"></a>Results</h3>
+<!-- l. 2 --><p class="noindent">The study used claude-haiku-5-5, claude-sonnet-5-5 and made 440 API calls at
+an estimated cost of US$ 1.11 (list prices; scale 1.0).
+</p>
+<div class="table">
+<!-- l. 4 --><p class="indent"> </p><figure class="float" id="x13-104001r1"><span id="v-psychometric-audits1"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 11.1.      </span></span><span class="content"><span class="ec-lmr-10">V1:      psychometric      audits.      Accuracy      over      all
+duels,      75 %      threshold      of      the      fitted      Weibull      function      in
+units     of     the     attribute     (brightness     and     happiness     features     in</span>
+<!-- l. 4 --><math display="inline">[0,1]</math><span class="ec-lmr-10">,
+Dice coefficient) and lapse rate.</span> </span></figcaption><!-- tex4ht:label?: x13-104001r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-15"><colgroup id="TBL-15-1g"><col id="TBL-15-1"/><col id="TBL-15-2"/><col id="TBL-15-3"/><col id="TBL-15-4"/><col id="TBL-15-5"/><col id="TBL-15-6"/></colgroup><tr id="TBL-15-1-"><td class="td11" id="TBL-15-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">evaluator                 </span></td><td class="td11" id="TBL-15-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">attribute       </span></td><td class="td11" id="TBL-15-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">accuracy  </span></td><td class="td11" id="TBL-15-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">threshold  </span></td><td class="td11" id="TBL-15-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">lapse  </span></td><td class="td11" id="TBL-15-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">duels  </span></td>
+</tr><tr id="TBL-15-2-"><td class="td11" id="TBL-15-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5         </span></td><td class="td11" id="TBL-15-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">brightness      </span></td><td class="td11" id="TBL-15-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.68  </span></td><td class="td11" id="TBL-15-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.034  </span></td><td class="td11" id="TBL-15-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.01  </span></td><td class="td11" id="TBL-15-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-3-"><td class="td11" id="TBL-15-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5         </span></td><td class="td11" id="TBL-15-3-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">happiness      </span></td><td class="td11" id="TBL-15-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.69  </span></td><td class="td11" id="TBL-15-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.099  </span></td><td class="td11" id="TBL-15-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.01  </span></td><td class="td11" id="TBL-15-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-4-"><td class="td11" id="TBL-15-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5         </span></td><td class="td11" id="TBL-15-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-15-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.57  </span></td><td class="td11" id="TBL-15-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.029  </span></td><td class="td11" id="TBL-15-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.08  </span></td><td class="td11" id="TBL-15-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-5-"><td class="td11" id="TBL-15-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5        </span></td><td class="td11" id="TBL-15-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">brightness      </span></td><td class="td11" id="TBL-15-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.69  </span></td><td class="td11" id="TBL-15-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.025  </span></td><td class="td11" id="TBL-15-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.01  </span></td><td class="td11" id="TBL-15-5-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-6-"><td class="td11" id="TBL-15-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5        </span></td><td class="td11" id="TBL-15-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">happiness      </span></td><td class="td11" id="TBL-15-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.75  </span></td><td class="td11" id="TBL-15-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.128  </span></td><td class="td11" id="TBL-15-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.01  </span></td><td class="td11" id="TBL-15-6-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-7-"><td class="td11" id="TBL-15-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5        </span></td><td class="td11" id="TBL-15-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-15-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.59  </span></td><td class="td11" id="TBL-15-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.224  </span></td><td class="td11" id="TBL-15-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.01  </span></td><td class="td11" id="TBL-15-7-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-8-"><td class="td11" id="TBL-15-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated (noise 0.02)  </span></td><td class="td11" id="TBL-15-8-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">brightness      </span></td><td class="td11" id="TBL-15-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.60  </span></td><td class="td11" id="TBL-15-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.019  </span></td><td class="td11" id="TBL-15-8-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.01  </span></td><td class="td11" id="TBL-15-8-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-9-"><td class="td11" id="TBL-15-9-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated (noise 0.02)  </span></td><td class="td11" id="TBL-15-9-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">happiness      </span></td><td class="td11" id="TBL-15-9-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.88  </span></td><td class="td11" id="TBL-15-9-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.006  </span></td><td class="td11" id="TBL-15-9-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-15-9-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr><tr id="TBL-15-10-"><td class="td11" id="TBL-15-10-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated (noise 0.02)  </span></td><td class="td11" id="TBL-15-10-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-15-10-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.72  </span></td><td class="td11" id="TBL-15-10-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.008  </span></td><td class="td11" id="TBL-15-10-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.03  </span></td><td class="td11" id="TBL-15-10-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">[8, 8, 8, 8, 8]  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent" id="v-psychometric-functions-of-claude"><img alt="Figure 11.1" class="exfig" src="figures/claude/v1_psychometric.png"/><a id="x13-104002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.1. </span></span><span class="content"><span class="ec-lmr-10">V1: proportion of correct duels against the attribute difference and
+fitted Weibull functions for brightness (Julia sets), happiness (Chernoff faces) and
+segmentation quality (Dice coefficient), Claude models and a simulated reference
+observer.</span> </span></figcaption><!-- tex4ht:label?: x13-104002r1  -->
+</figure>
+<div class="table">
+<!-- l. 18 --><p class="indent"> </p><figure class="float" id="x13-104003r2"><span id="v-swap-test-and-transitivity1"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 11.2.  </span></span><span class="content"><span class="ec-lmr-10">V2:  swap  test  on  random  pairs  of  Julia  sets  (“more  beautiful”),
+without debiasing, and a seven-image round robin.</span> </span></figcaption><!-- tex4ht:label?: x13-104003r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/><col id="TBL-16-3"/><col id="TBL-16-4"/><col id="TBL-16-5"/><col id="TBL-16-6"/></colgroup><tr id="TBL-16-1-"><td class="td11" id="TBL-16-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">model                </span></td><td class="td11" id="TBL-16-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">consistency  </span></td><td class="td11" id="TBL-16-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">first wins  </span></td><td class="td11" id="TBL-16-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ties  </span></td><td class="td11" id="TBL-16-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">cyclic triads  </span></td><td class="td11" id="TBL-16-1-6" style="text-align:right; white-space:nowrap;"> <!-- l. 18 --><math display="inline">ζ</math> </td>
+</tr><tr id="TBL-16-2-"><td class="td11" id="TBL-16-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5   </span></td><td class="td11" id="TBL-16-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-16-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.50  </span></td><td class="td11" id="TBL-16-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-16-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-16-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td>
+</tr><tr id="TBL-16-3-"><td class="td11" id="TBL-16-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5  </span></td><td class="td11" id="TBL-16-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-16-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.50  </span></td><td class="td11" id="TBL-16-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-16-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0  </span></td><td class="td11" id="TBL-16-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<div class="table">
+<!-- l. 23 --><p class="indent"> </p><figure class="float" id="x13-104004r3"><span id="v-judge-substitution1"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 11.3. </span></span><span class="content"><span class="ec-lmr-10">V3: the same duels answered by Claude and by simulated people;
+agreement with the noise-free oracle and AUROC of the reported uncertainty for
+predicting errors.</span> </span></figcaption><!-- tex4ht:label?: x13-104004r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-17"><colgroup id="TBL-17-1g"><col id="TBL-17-1"/><col id="TBL-17-2"/><col id="TBL-17-3"/><col id="TBL-17-4"/></colgroup><tr id="TBL-17-1-"><td class="td11" id="TBL-17-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">problem       </span></td><td class="td11" id="TBL-17-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">evaluator                     </span></td><td class="td11" id="TBL-17-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">oracle accuracy  </span></td><td class="td11" id="TBL-17-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">AUROC  </span></td>
+</tr><tr id="TBL-17-2-"><td class="td11" id="TBL-17-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-17-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5           </span></td><td class="td11" id="TBL-17-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.63  </span></td><td class="td11" id="TBL-17-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.83  </span></td>
+</tr><tr id="TBL-17-3-"><td class="td11" id="TBL-17-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-17-3-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5          </span></td><td class="td11" id="TBL-17-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.72  </span></td><td class="td11" id="TBL-17-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.64  </span></td>
+</tr><tr id="TBL-17-4-"><td class="td11" id="TBL-17-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-17-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated careful (0.02)  </span></td><td class="td11" id="TBL-17-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.73  </span></td><td class="td11" id="TBL-17-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td>
+</tr><tr id="TBL-17-5-"><td class="td11" id="TBL-17-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation  </span></td><td class="td11" id="TBL-17-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated noisy (0.15)    </span></td><td class="td11" id="TBL-17-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.73  </span></td><td class="td11" id="TBL-17-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td>
+</tr><tr id="TBL-17-6-"><td class="td11" id="TBL-17-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">pid               </span></td><td class="td11" id="TBL-17-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5           </span></td><td class="td11" id="TBL-17-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.82  </span></td><td class="td11" id="TBL-17-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.92  </span></td>
+</tr><tr id="TBL-17-7-"><td class="td11" id="TBL-17-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">pid               </span></td><td class="td11" id="TBL-17-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5          </span></td><td class="td11" id="TBL-17-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.88  </span></td><td class="td11" id="TBL-17-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td>
+</tr><tr id="TBL-17-8-"><td class="td11" id="TBL-17-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">pid               </span></td><td class="td11" id="TBL-17-8-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated careful (0.02)  </span></td><td class="td11" id="TBL-17-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.53  </span></td><td class="td11" id="TBL-17-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td>
+</tr><tr id="TBL-17-9-"><td class="td11" id="TBL-17-9-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">pid               </span></td><td class="td11" id="TBL-17-9-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated noisy (0.15)    </span></td><td class="td11" id="TBL-17-9-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.60  </span></td><td class="td11" id="TBL-17-9-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<div class="table">
+<!-- l. 34 --><p class="indent"> </p><figure class="float" id="x13-104005r4"><span id="v-accuracy-on-clear-and-neartie-duels"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 11.4.      </span></span><span class="content"><span class="ec-lmr-10">V3      split      by      the      oracle      utility      difference</span>
+<!-- l. 34 --><math display="inline"><mrow>|<mi mathvariant="normal">Δ</mi>u|</mrow></math><span class="ec-lmr-10">:
+accuracy on all duels, on clear duels (</span><!-- l. 34 --><math display="inline"><mrow>|<mi mathvariant="normal">Δ</mi>u|≥0.05</mrow></math><span class="ec-lmr-10">)
+and on near ties (</span><!-- l. 34 --><math display="inline"><mrow>|<mi mathvariant="normal">Δ</mi>u|&lt; 0.05</mrow></math><span class="ec-lmr-10">),
+each with the share of duels answered with a tie (an explicit tie or different winners
+in the two presentation orders). “PID, plausible” repeats the PID comparison on
+controllers with utility above 0.05.</span> </span></figcaption><!-- tex4ht:label?: x13-104005r4  -->
+<div class="tabular">
+<table class="tabular" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/><col id="TBL-18-3"/><col id="TBL-18-4"/><col id="TBL-18-5"/><col id="TBL-18-6"/><col id="TBL-18-7"/></colgroup><tr id="TBL-18-1-"><td class="td11" id="TBL-18-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-18-1-2" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-18-1-3" style="text-align:right; white-space:nowrap;"> </td><td class="td11" colspan="2" id="TBL-18-1-4" style="text-align:center; white-space:nowrap;"> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">clear</span></div> </td><td class="td11" colspan="2" id="TBL-18-1-6" style="text-align:center; white-space:nowrap;"> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">near tie</span></div>
+</td></tr><tr id="TBL-18-2-"><td class="td11" colspan="3" id="TBL-18-2-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" colspan="2" id="TBL-18-2-4" style="text-align:right; white-space:nowrap;"></td><td class="td11" colspan="2" id="TBL-18-3-6" style="text-align:right; white-space:nowrap;"></td></tr><tr id="TBL-18-4-"><td class="td11" id="TBL-18-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">problem          </span></td><td class="td11" id="TBL-18-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">evaluator                     </span></td><td class="td11" id="TBL-18-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">all  </span></td><td class="td11" id="TBL-18-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">accuracy  </span></td><td class="td11" id="TBL-18-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ties  </span></td><td class="td11" id="TBL-18-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">accuracy  </span></td><td class="td11" id="TBL-18-4-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">ties  </span></td>
+</tr><tr id="TBL-18-5-"><td class="td11" id="TBL-18-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation   </span></td><td class="td11" id="TBL-18-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5           </span></td><td class="td11" id="TBL-18-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.63  </span></td><td class="td11" id="TBL-18-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.65  </span></td><td class="td11" id="TBL-18-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.24  </span></td><td class="td11" id="TBL-18-5-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.62  </span></td><td class="td11" id="TBL-18-5-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.15  </span></td>
+</tr><tr id="TBL-18-6-"><td class="td11" id="TBL-18-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation   </span></td><td class="td11" id="TBL-18-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5          </span></td><td class="td11" id="TBL-18-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.72  </span></td><td class="td11" id="TBL-18-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.85  </span></td><td class="td11" id="TBL-18-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.06  </span></td><td class="td11" id="TBL-18-6-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.54  </span></td><td class="td11" id="TBL-18-6-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.15  </span></td>
+</tr><tr id="TBL-18-7-"><td class="td11" id="TBL-18-7-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation   </span></td><td class="td11" id="TBL-18-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated careful (0.02)  </span></td><td class="td11" id="TBL-18-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.73  </span></td><td class="td11" id="TBL-18-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-18-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-7-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.38  </span></td><td class="td11" id="TBL-18-7-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr><tr id="TBL-18-8-"><td class="td11" id="TBL-18-8-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">segmentation   </span></td><td class="td11" id="TBL-18-8-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated noisy (0.15)    </span></td><td class="td11" id="TBL-18-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.73  </span></td><td class="td11" id="TBL-18-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.76  </span></td><td class="td11" id="TBL-18-8-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-8-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.69  </span></td><td class="td11" id="TBL-18-8-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr><tr id="TBL-18-9-"><td class="td11" colspan="3" id="TBL-18-9-1" style="text-align:left; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmri-9">segmentation: 17 clear and 13 near-tie duels of 30</span></div>
+</tr><tr id="TBL-18-10-"><td class="td11" id="TBL-18-10-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, random   </span></td><td class="td11" id="TBL-18-10-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5           </span></td><td class="td11" id="TBL-18-10-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.82  </span></td><td class="td11" id="TBL-18-10-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-18-10-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-10-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.79  </span></td><td class="td11" id="TBL-18-10-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.19  </span></td>
+</tr><tr id="TBL-18-11-"><td class="td11" id="TBL-18-11-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, random   </span></td><td class="td11" id="TBL-18-11-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5          </span></td><td class="td11" id="TBL-18-11-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.88  </span></td><td class="td11" id="TBL-18-11-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-18-11-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-11-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.87  </span></td><td class="td11" id="TBL-18-11-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.12  </span></td>
+</tr><tr id="TBL-18-12-"><td class="td11" id="TBL-18-12-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, random   </span></td><td class="td11" id="TBL-18-12-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated careful (0.02)  </span></td><td class="td11" id="TBL-18-12-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.53  </span></td><td class="td11" id="TBL-18-12-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-18-12-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-12-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.46  </span></td><td class="td11" id="TBL-18-12-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr><tr id="TBL-18-13-"><td class="td11" id="TBL-18-13-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, random   </span></td><td class="td11" id="TBL-18-13-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated noisy (0.15)    </span></td><td class="td11" id="TBL-18-13-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.60  </span></td><td class="td11" id="TBL-18-13-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.75  </span></td><td class="td11" id="TBL-18-13-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-13-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.58  </span></td><td class="td11" id="TBL-18-13-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr><tr id="TBL-18-14-"><td class="td11" colspan="3" id="TBL-18-14-1" style="text-align:left; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmri-9">PID, random: 4 clear and 26 near-tie duels of 30</span></div>
+</tr><tr id="TBL-18-15-"><td class="td11" id="TBL-18-15-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, plausible  </span></td><td class="td11" id="TBL-18-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5           </span></td><td class="td11" id="TBL-18-15-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.68  </span></td><td class="td11" id="TBL-18-15-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.73  </span></td><td class="td11" id="TBL-18-15-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.27  </span></td><td class="td11" id="TBL-18-15-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.56  </span></td><td class="td11" id="TBL-18-15-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.62  </span></td>
+</tr><tr id="TBL-18-16-"><td class="td11" id="TBL-18-16-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, plausible  </span></td><td class="td11" id="TBL-18-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5          </span></td><td class="td11" id="TBL-18-16-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.78  </span></td><td class="td11" id="TBL-18-16-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.91  </span></td><td class="td11" id="TBL-18-16-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.09  </span></td><td class="td11" id="TBL-18-16-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.44  </span></td><td class="td11" id="TBL-18-16-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.38  </span></td>
+</tr><tr id="TBL-18-17-"><td class="td11" id="TBL-18-17-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, plausible  </span></td><td class="td11" id="TBL-18-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated careful (0.02)  </span></td><td class="td11" id="TBL-18-17-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.97  </span></td><td class="td11" id="TBL-18-17-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00  </span></td><td class="td11" id="TBL-18-17-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-17-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.88  </span></td><td class="td11" id="TBL-18-17-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr><tr id="TBL-18-18-"><td class="td11" id="TBL-18-18-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">PID, plausible  </span></td><td class="td11" id="TBL-18-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated noisy (0.15)    </span></td><td class="td11" id="TBL-18-18-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.70  </span></td><td class="td11" id="TBL-18-18-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.86  </span></td><td class="td11" id="TBL-18-18-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td><td class="td11" id="TBL-18-18-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.25  </span></td><td class="td11" id="TBL-18-18-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.00  </span></td>
+</tr><tr id="TBL-18-19-"><td class="td11" colspan="3" id="TBL-18-19-1" style="text-align:left; white-space:nowrap;"></td> <div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmri-9">PID, plausible: 22 clear and 8 near-tie duels of 30</span></div>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 52 --><p class="noindent" id="v-segmentation-tuned-by-claude"><img alt="Figure 11.2" class="exfig" src="figures/claude/v4_closed_loop.png"/><a id="x13-104006r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.2. </span></span><span class="content"><span class="ec-lmr-10">V4: best ground-truth (Dice-based) utility of segmentation tuning
+with an interactive GA when Claude, a simulated user or random search decides.</span> </span></figcaption><!-- tex4ht:label?: x13-104006r2  -->
+</figure>
+<div class="table">
+<!-- l. 54 --><p class="indent"> </p><figure class="float" id="x13-104007r5"><span id="v-final-best-utility-of-the-closedloop-sessions"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 11.5. </span></span><span class="content"><span class="ec-lmr-10">V4: final best utility of the closed-loop sessions.</span> </span></figcaption><!-- tex4ht:label?: x13-104007r5  -->
+<div class="tabular">
+<table class="tabular" id="TBL-19"><colgroup id="TBL-19-1g"><col id="TBL-19-1"/><col id="TBL-19-2"/><col id="TBL-19-3"/></colgroup><tr id="TBL-19-1-"><td class="td11" id="TBL-19-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">evaluator                </span></td><td class="td11" id="TBL-19-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">best utility  </span></td><td class="td11" id="TBL-19-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">runs  </span></td>
+</tr><tr id="TBL-19-2-"><td class="td11" id="TBL-19-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5        </span></td><td class="td11" id="TBL-19-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.510  </span></td><td class="td11" id="TBL-19-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td>
+</tr><tr id="TBL-19-3-"><td class="td11" id="TBL-19-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5       </span></td><td class="td11" id="TBL-19-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.754  </span></td><td class="td11" id="TBL-19-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td>
+</tr><tr id="TBL-19-4-"><td class="td11" id="TBL-19-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">simulated user (0.05)  </span></td><td class="td11" id="TBL-19-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.748  </span></td><td class="td11" id="TBL-19-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td>
+</tr><tr id="TBL-19-5-"><td class="td11" id="TBL-19-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">random search          </span></td><td class="td11" id="TBL-19-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.602  </span></td><td class="td11" id="TBL-19-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<div class="table">
+<!-- l. 61 --><p class="indent"> </p><figure class="float" id="x13-104008r6"><span id="v-calibrated-hybrid1"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 11.6.      </span></span><span class="content"><span class="ec-lmr-10">V5:      calibration      labels      (queries      answered      by
+both    the    model    and    the    simulated    person)    with    their    mean
+disagreement     per     duel,     then     a     risk-controlled     session     (tolerance</span>
+<!-- l. 61 --><math display="inline">𝜀 = 0.3</math><span class="ec-lmr-10">,</span>
+<!-- l. 61 --><math display="inline">δ = 0.1</math><span class="ec-lmr-10">,
+audit rate 0.15, eight duels per query): queries, escalations, human share, final
+admissible threshold and best ground-truth utility.</span> </span></figcaption><!-- tex4ht:label?: x13-104008r6  -->
+<div class="tabular">
+<table class="tabular" id="TBL-20"><colgroup id="TBL-20-1g"><col id="TBL-20-1"/><col id="TBL-20-2"/><col id="TBL-20-3"/><col id="TBL-20-4"/><col id="TBL-20-5"/><col id="TBL-20-6"/><col id="TBL-20-7"/><col id="TBL-20-8"/></colgroup><tr id="TBL-20-1-"><td class="td11" id="TBL-20-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">AI                    </span></td><td class="td11" id="TBL-20-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">labels </span></td><td class="td11" id="TBL-20-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">disagreement </span></td><td class="td11" id="TBL-20-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">queries </span></td><td class="td11" id="TBL-20-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">to person </span></td><td class="td11" id="TBL-20-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">share </span></td><td class="td11" id="TBL-20-1-7" style="text-align:right; white-space:nowrap;"> <!-- l. 61 --><math display="inline">τ</math> </td><td class="td11" id="TBL-20-1-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">best </span></td>
+</tr><tr id="TBL-20-2-"><td class="td11" id="TBL-20-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-haiku-5-5  </span></td><td class="td11" id="TBL-20-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">8 </span></td><td class="td11" id="TBL-20-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.35 </span></td><td class="td11" id="TBL-20-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">10 </span></td><td class="td11" id="TBL-20-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">10 </span></td><td class="td11" id="TBL-20-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00 </span></td><td class="td11" id="TBL-20-2-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">none </span></td><td class="td11" id="TBL-20-2-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.878 </span></td>
+</tr><tr id="TBL-20-3-"><td class="td11" id="TBL-20-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">claude-sonnet-5-5 </span></td><td class="td11" id="TBL-20-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">8 </span></td><td class="td11" id="TBL-20-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.31 </span></td><td class="td11" id="TBL-20-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">10 </span></td><td class="td11" id="TBL-20-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">10 </span></td><td class="td11" id="TBL-20-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.00 </span></td><td class="td11" id="TBL-20-3-7" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">none </span></td><td class="td11" id="TBL-20-3-8" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.878 </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<h3 class="sectionHead" id="what-the-measurements-show"><span class="titlemark">11.3   </span> <a id="x13-10500011.3"></a>What the measurements show</h3>
+<!-- l. 26 --><p class="noindent"><span class="paragraphHead" id="perception"> <a id="x13-106000"></a><span class="ec-lmbx-10x-x-109">Perception.</span></span>
+   On brightness both models resolve differences close to those of the simulated
+reference observer: the 75 % thresholds are 0.034 (Haiku) and 0.025 (Sonnet)
+against 0.019, in units of the mean-brightness feature (table <a href="#v-psychometric-audits1">11.1</a>). Facial
+expression is harder; the models need a difference in mouth curvature sixteen and
+twenty-one times larger than the reference (0.10 and 0.13 against 0.006).
+Segmentation quality is the hardest. Sonnet’s psychometric function is shallow
+(threshold 0.22 in Dice units, slope 0.55), and Haiku’s fit is steep but
+capped by a lapse rate of 0.08: even at the largest difference, half a Dice
+unit, Haiku chose correctly in only three duels out of four, so its fitted
+threshold of 0.029 does not mean fine discrimination. At the smallest
+differences (0.001 Dice) both models fell below chance (0.19 and 0.31),
+which points to a criterion that differs from the Dice coefficient rather
+than to mere noise; the rationales of V4 point the same way, although
+eight duels cannot establish the effect on their own. With eight duels per
+level the standard error of a proportion near 0.75 is about 0.15, so the
+thresholds are estimates of order of magnitude: they separate brightness from
+expression and segmentation, but they do not rank the two models on a single
+attribute.
+   
+</p>
+<!-- l. 28 --><p class="noindent"><span class="paragraphHead" id="consistency"> <a id="x13-107000"></a><span class="ec-lmbx-10x-x-109">Consistency.</span></span>
+   Neither model changed its verdict when the order of two fractals was swapped
+(fifteen pairs each), and the seven-image round robin contained no cyclic triad
+(<!-- l. 28 --><math display="inline">ζ = 1</math>,
+table <a href="#v-swap-test-and-transitivity1">11.2</a>). With fifteen pairs, the rule of three bounds the rate of order-dependent
+verdicts at about 0.2 with 95 % confidence. On random fractals, whose differences
+are large, no position effect appeared; on harder material it did. In V3 Haiku
+                                                                     
+
+                                                                     
+answered with a tie — an explicit tie or different winners in the two orders
+— on 24 % of the clear segmentation duels and 27 % of the clear duels
+between plausible controllers, Sonnet on 6 % and 9 % (table <a href="#v-accuracy-on-clear-and-neartie-duels">11.4</a>). Asking
+each query in both orders is therefore cheap insurance rather than a
+formality.
+   
+</p>
+<!-- l. 30 --><p class="noindent"><span class="paragraphHead" id="substitution"> <a id="x13-108000"></a><span class="ec-lmbx-10x-x-109">Substitution.</span></span>
+   The raw accuracies of table <a href="#v-judge-substitution1">11.3</a> mislead on PID. About 70 % of random PID
+genomes yield an unusable controller with a utility of practically zero, so
+26 of the 30 duels are near ties. The simulated people, whose noise is
+added on the utility scale, cannot resolve them and answer at chance,
+whereas the models evidently tell an unusable step response from a slightly
+less unusable one, a difference the utility keeps only in the immediate
+vicinity of zero, and agree with the oracle on 79 % and 87 % of these duels.
+This says more about the limits of additive noise as a model of people
+than about the models. On clear duels the picture is consistent across
+problems: Sonnet is right on 85 % (segmentation) and 91 % (plausible
+controllers) of them, between the careful simulated person (100 %) and
+the noisy one (76 % and 86 %); Haiku reaches 65 % and 73 %, below the
+noisy person, largely because of its ties. The reported uncertainty, the
+disagreement between the two views, flags the errors: its AUROC on the original
+duels is 0.83 (segmentation) and 0.92 (PID) for Haiku, 0.64 and 1.00 for
+Sonnet.
+   
+</p>
+<!-- l. 32 --><p class="noindent"><span class="paragraphHead" id="closed-loop"> <a id="x13-109000"></a><span class="ec-lmbx-10x-x-109">Closed loop.</span></span>
+   With Sonnet as the evaluator, the interactive GA reached the same
+segmentation quality as with the simulated user: best utilities of 0.899 and 0.608
+against 0.890 and 0.606 in the two seeds, both above random search (0.639 and
+0.565), with a Dice coefficient of 0.88 and one miscounted cell in the better run
+(fig. <a href="#v-segmentation-tuned-by-claude">11.2</a>). With Haiku the session went nowhere: in one seed the best pipeline
+never improved on the initial population, in the other it ended at 0.382, below
+random search. Haiku’s rationales show why. It consistently preferred tight
+outlines without spurious regions, “though they miss several dimmer cells”, and
+its best pipelines were ten and nine cells off the true count (Dice 0.41 and 0.40).
+                                                                     
+
+                                                                     
+The goal named both requirements; the model weighed them differently from the
+Dice coefficient, and the GA faithfully optimized the model’s reading. A
+session of 72 images cost about US$ 0.003 with Haiku and US$ 0.07 with
+Sonnet.
+   
+</p>
+<!-- l. 34 --><p class="noindent"><span class="paragraphHead" id="hybrid"> <a id="x13-110000"></a><span class="ec-lmbx-10x-x-109">Hybrid.</span></span>
+   In the calibration sessions the model and the simulated person disagreed on
+35 % (Haiku) and 31 % (Sonnet) of the 64 duels. With a tolerance of 0.3 neither
+model qualified to answer alone, and the risk policy sent all ten queries of each
+session to the person (table <a href="#v-calibrated-hybrid1">11.6</a>). The first run of the study exposed a boundary
+case of the implementation: when no threshold was admissible, the policy set
+<!-- l. 34 --><math display="inline">τ = 0</math>,
+which still let through the queries on which the two views agreed
+completely, two of ten for Haiku. The package now escalates every query
+in this case, and the table reports the corrected run. The outcome is
+also a matter of sample size. The Hoeffding margin of 64 duels is
+<!-- l. 34 --><math display="inline"><mrow><msqrt><mrow>
+<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->10∕128</mrow></msqrt> ≈0.13</mrow></math>, so at
+<!-- l. 34 --><math display="inline">𝜀 = 0.3</math> even
+a flawless model would be admitted only if its disagreement with the
+person stayed below 0.17, while late in a search many duels are near
+ties on which two careful people disagree as well. A calibration set of
+<!-- l. 34 --><math display="inline">n</math>
+duels can admit a model with mean disagreement
+<!-- l. 34 --><math display="inline"><mover accent="true"><mrow>d</mrow><mo accent="true">¯</mo></mover></math> at
+tolerance <!-- l. 34 --><math display="inline">𝜀</math>
+only if </p><table class="equation"><tr><td>
+<!-- l. 35 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x13-110001r1"></mstyle><!-- endlabel -->n<mspace class="thickpace" width="0.28em"></mspace> ≥<mspace class="thickpace" width="0.28em"></mspace> <mfrac><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(1∕δ)</mrow>
+<mrow>2<mspace class="thinspace" width="0.17em"></mspace><msup><mrow>(𝜀 −<mover accent="true"><mrow>d</mrow><mo accent="true">¯</mo></mover>)</mrow><mrow>2</mrow></msup></mrow></mfrac>;
+</mrow></math></td><td class="eq-no">(11.1)</td></tr></table>
+<!-- l. 37 --><p class="noindent">for Sonnet’s 0.31 and <!-- l. 38 --><math display="inline">𝜀 = 0.4</math>
+this is about 150 duels, nineteen queries of eight duels. The tolerance should
+therefore be set against the disagreement between two answers of the same
+person (a test–retest measurement), and the calibration session sized with
+eq. (<a href="#x13-110001r1">11.1</a>) before the hybrid is expected to save effort.
+   
+</p>
+<!-- l. 40 --><p class="noindent"><span class="paragraphHead" id="cost-and-practical-reading"> <a id="x13-111000"></a><span class="ec-lmbx-10x-x-109">Cost and practical reading.</span></span>
+   The whole study, including the supplementary analyses of clear duels,
+plausible controllers and the corrected hybrid, made 440 API calls and cost
+US$ 1.11 at list prices, 94 % of it for Sonnet. Three practical conclusions follow.
+Sonnet 5.5 can stand in for a moderately careful evaluator on visual technical
+criteria when the candidates differ clearly, and it steers a closed-loop session as
+well as a simulated user; Haiku 5.5 is cheap, but on segmentation it is not
+reliable. Fine distinctions of the kind a late gallery presents are beyond both
+models, whose thresholds for expression and segmentation quality are an order of
+magnitude above those of a careful observer; this is exactly the region in which a
+hybrid should hand the decision to the person. Finally, the measurement against
+a ground truth exposed a difference in reading the goal (precision of the
+outlines over coverage of the cells) that no consistency check would have
+revealed.
+   
+</p>
+<h3 class="sectionHead" id="what-the-study-can-and-cannot-show"><span class="titlemark">11.4   </span> <a id="x13-11200011.4"></a>What the study can and cannot show</h3>
+<!-- l. 44 --><p class="noindent">The attributes of V1 were chosen because they have an objective measure,
+not because they are what people care about most; a model that sees
+brightness and segmentation quality well may still judge beauty differently
+from a given person, and only a comparison with that person can tell
+(step 3 of the protocol). The simulated people of V3–V5 stand in for
+real ones, so the study measures the models against the ground truth
+and against hypotheses about people, not against people. The models,
+their prices and their behaviour change between versions; the cached
+responses document the version that was measured, and the script makes the
+measurement repeatable for the next one. The samples are small: eight duels
+                                                                     
+
+                                                                     
+per level in V1, thirty duels per problem in V3 and two seeds in V4, so
+differences of a few percentage points between the models are within sampling
+error, and the conclusions above rest only on differences that are large
+compared with it. Finally, the study is small by the standards of LLM
+evaluation, but in IEC a session consists of a few dozen queries, and the
+questions it answers — can the model see the differences between the
+candidates of a late gallery, is it consistent, does its uncertainty flag its
+errors — are the ones that decide whether it can take part in such a
+session.
+</p>
+<div class="box summarybox">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Claude as an evaluator</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Five measurements — psychometric audits, swap test and transitivity,
+     judge  substitution,  closed-loop  tuning  and  a  calibrated  hybrid  —
+     characterize a vision–language judge for IEC on problems with an
+     objective ground truth.
+     </li>
+<li class="itemize">Sonnet 5.5  is  right  on  85–91 %  of  clearly  different  technical  duels,
+     between  a  careful  and  a  noisy  simulated  person,  and  steers  an
+     interactive  GA  as  well  as  a  simulated  user;  Haiku 5.5  reads  the
+     segmentation goal differently from the Dice coefficient and fails in the
+     closed loop.
+     </li>
+<li class="itemize">Both models are consistent under order swaps on easy material, but
+     their  thresholds  for  facial  expression  and  segmentation  quality  are
+     an order of magnitude above a careful observer’s; the disagreement
+     between presentation orders predicts their errors.
+     </li>
+<li class="itemize">A risk-controlled hybrid needs a calibration set sized by the Hoeffding
+     bound (eq. (<a href="#x13-110001r1">11.1</a>)); with 64 duels neither model qualified at tolerance
+     0.3.
+     </li>
+<li class="itemize">One cached script reproduces the study, which cost about one US
+     dollar.</li></ul>
+</div>
+<!-- l. 37 -->
+<!-- l. 37 --><p class="indent"> <a id="tailmain_webch11.html"></a> </p>
+<nav class='pager'><a class='prev' href='10-benchmarking-with-simulated-users.html'><small>Previous</small>Benchmarking with simulated users</a><a class='next' href='a-api-reference.html'><small>Next</small>API reference</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x13-9800011.1'>11.1 Design</a></li><li><a href='#x13-10400011.2'>11.2 Results</a></li><li><a href='#x13-10500011.3'>11.3 What the measurements show</a></li><li><a href='#x13-11200011.4'>11.4 What the study can and cannot show</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

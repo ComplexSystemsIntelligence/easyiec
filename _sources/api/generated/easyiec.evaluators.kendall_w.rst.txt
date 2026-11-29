@@ -1,0 +1,12 @@
+﻿easyiec.evaluators.kendall\_w
+=============================
+
+.. currentmodule:: easyiec.evaluators
+
+.. autofunction:: kendall_w
+
+.. include:: easyiec.evaluators.kendall_w.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

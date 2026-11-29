@@ -1,0 +1,12 @@
+﻿easyiec.preference.aggregate\_rankings
+======================================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: aggregate_rankings
+
+.. include:: easyiec.preference.aggregate_rankings.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

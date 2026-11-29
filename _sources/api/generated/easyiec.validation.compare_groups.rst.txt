@@ -1,0 +1,12 @@
+﻿easyiec.validation.compare\_groups
+==================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: compare_groups
+
+.. include:: easyiec.validation.compare_groups.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

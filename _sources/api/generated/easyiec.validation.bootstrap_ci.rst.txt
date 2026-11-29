@@ -1,0 +1,12 @@
+﻿easyiec.validation.bootstrap\_ci
+================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: bootstrap_ci
+
+.. include:: easyiec.validation.bootstrap_ci.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.evaluators.disagreement
+===============================
+
+.. currentmodule:: easyiec.evaluators
+
+.. autofunction:: disagreement
+
+.. include:: easyiec.evaluators.disagreement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

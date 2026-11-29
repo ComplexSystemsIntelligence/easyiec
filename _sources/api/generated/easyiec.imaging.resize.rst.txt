@@ -1,0 +1,12 @@
+﻿easyiec.imaging.resize
+======================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: resize
+
+.. include:: easyiec.imaging.resize.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

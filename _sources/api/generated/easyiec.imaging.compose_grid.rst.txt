@@ -1,0 +1,12 @@
+﻿easyiec.imaging.compose\_grid
+=============================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: compose_grid
+
+.. include:: easyiec.imaging.compose_grid.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

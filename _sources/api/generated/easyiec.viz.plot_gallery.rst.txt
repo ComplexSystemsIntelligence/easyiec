@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_gallery
+=========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_gallery
+
+.. include:: easyiec.viz.plot_gallery.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

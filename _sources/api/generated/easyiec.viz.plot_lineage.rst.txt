@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_lineage
+=========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_lineage
+
+.. include:: easyiec.viz.plot_lineage.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_preference\_landscape
+=======================================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_preference_landscape
+
+.. include:: easyiec.viz.plot_preference_landscape.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
