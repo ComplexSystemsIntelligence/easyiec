@@ -15,6 +15,6 @@
 * Validation and benchmarking: agreement statistics, run measures (anytime curves, effort, information bits, diversity), bootstrap, A12, Holm, Friedman–Nemenyi; factorial benchmarks with simulated users and evaluator-comparison studies.
 * About twenty visualizations, GIF animations and self-contained HTML session reports.
 * Rendered images and phenotype features are cached per problem instance (simulated users, panels and archives ask for the same genome many times).
-* Example gallery (37 scripts), Sphinx documentation, a Colab notebook for the Claude validation study, a factorial benchmark script and the companion book.
+* Example gallery (38 scripts), Sphinx documentation, a Colab notebook for the Claude validation study, a factorial benchmark script and the companion book.
 * Validation study with Claude Haiku 5.5 and Sonnet 5.5 (psychometric audits, swap test, judge substitution split into clear duels and near ties, closed-loop segmentation tuning, calibrated hybrid per model); measured results, tables and interpretation are in the book's last chapter, the cached responses make the study repeatable (about US$1.1 at list prices).
 * The risk policy of the escalation evaluator escalates every query when no threshold satisfies the risk bound (previously a threshold of zero still let queries with complete view agreement through); the benchmark seeds its mock judges, so every run repeats exactly.
