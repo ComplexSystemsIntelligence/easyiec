@@ -4,6 +4,8 @@
 
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/easyiec)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/easyiec/book.html)
+[![PyPI](https://img.shields.io/pypi/v/easyiec?color=285780)](https://pypi.org/project/easyiec/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648438.svg)](https://doi.org/10.5281/zenodo.24648438)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/easyiec/blob/main/LICENSE)
 
 **easyiec** optimizes things whose quality is judged rather than computed — a
@@ -103,7 +105,9 @@ ei.viz.plot_psychometric(psy)
 
 ## Citing
 
-If you use easyiec, please cite the software (see `CITATION.cff`) and the
+If you use easyiec, please cite the software, archived on Zenodo
+([doi:10.5281/zenodo.24648439](https://doi.org/10.5281/zenodo.24648439) for version 1.0,
+[doi:10.5281/zenodo.24648438](https://doi.org/10.5281/zenodo.24648438) for all versions; see `CITATION.cff`), and the
 original publications of the methods you use; the EASY-IEC method itself:
 
 > Madár, J., Abonyi, J., Szeifert, F. (2005). Interactive evolutionary

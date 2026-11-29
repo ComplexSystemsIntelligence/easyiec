@@ -5,6 +5,14 @@ title: "easyiec: interactive evolutionary computation with human, simulated and 
 version: "1.0"
 date-released: 2026-11-29
 license: MIT
+doi: 10.5281/zenodo.24648439
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24648439
+    description: "Version 1.0"
+  - type: doi
+    value: 10.5281/zenodo.24648438
+    description: "All versions (concept DOI)"
 repository-code: "https://github.com/ComplexSystemsIntelligence/easyiec"
 url: "https://complexsystemsintelligence.github.io/easyiec"
 authors:
