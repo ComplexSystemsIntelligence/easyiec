@@ -1,0 +1,12 @@
+﻿easyiec.validation.position\_bias
+=================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: position_bias
+
+.. include:: easyiec.validation.position_bias.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.validation.run\_benchmark
+=================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: run_benchmark
+
+.. include:: easyiec.validation.run_benchmark.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

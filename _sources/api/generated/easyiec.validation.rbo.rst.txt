@@ -1,0 +1,12 @@
+﻿easyiec.validation.rbo
+======================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: rbo
+
+.. include:: easyiec.validation.rbo.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

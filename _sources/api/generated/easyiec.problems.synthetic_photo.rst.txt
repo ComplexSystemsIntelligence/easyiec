@@ -1,0 +1,12 @@
+﻿easyiec.problems.synthetic\_photo
+=================================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: synthetic_photo
+
+.. include:: easyiec.problems.synthetic_photo.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.viz.session\_report
+===========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: session_report
+
+.. include:: easyiec.viz.session_report.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_utility\_by\_step
+===================================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_utility_by_step
+
+.. include:: easyiec.viz.plot_utility_by_step.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

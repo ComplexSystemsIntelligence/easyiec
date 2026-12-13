@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_psychometric
+==============================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_psychometric
+
+.. include:: easyiec.viz.plot_psychometric.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

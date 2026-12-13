@@ -1,0 +1,6 @@
+﻿easyiec.core.KINDS
+==================
+
+.. currentmodule:: easyiec.core
+
+.. autodata:: KINDS

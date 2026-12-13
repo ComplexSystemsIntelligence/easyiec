@@ -1,0 +1,12 @@
+﻿easyiec.problems.synthetic\_cells
+=================================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: synthetic_cells
+
+.. include:: easyiec.problems.synthetic_cells.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.preference.cyclic\_triads
+=================================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: cyclic_triads
+
+.. include:: easyiec.preference.cyclic_triads.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

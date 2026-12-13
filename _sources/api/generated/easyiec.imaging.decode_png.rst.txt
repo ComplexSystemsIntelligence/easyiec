@@ -1,0 +1,12 @@
+﻿easyiec.imaging.decode\_png
+===========================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: decode_png
+
+.. include:: easyiec.imaging.decode_png.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

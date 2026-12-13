@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_calibration
+=============================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_calibration
+
+.. include:: easyiec.viz.plot_calibration.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

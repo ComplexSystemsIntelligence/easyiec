@@ -1,0 +1,12 @@
+﻿easyiec.preference.copeland
+===========================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: copeland
+
+.. include:: easyiec.preference.copeland.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.imaging.to\_uint8
+=========================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: to_uint8
+
+.. include:: easyiec.imaging.to_uint8.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

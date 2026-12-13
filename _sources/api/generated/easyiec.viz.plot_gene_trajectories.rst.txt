@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_gene\_trajectories
+====================================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_gene_trajectories
+
+.. include:: easyiec.viz.plot_gene_trajectories.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

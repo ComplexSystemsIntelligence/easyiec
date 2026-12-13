@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C The example gallery · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/c-the-example-gallery.html" />
+<meta property="og:title" content="C The example gallery · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/c-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li class='current'><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="the-example-gallery"><span class="titlemark">Appendix C</span><br/> <a id="x16-127000C"></a>The example gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts build their own problems and evaluators, run without a network
+connection (AI judges are replaced by the offline mock model), and explain the
+method in their comments. The same scripts produce the gallery of the online
+documentation, the Jupyter notebooks, and every computed figure and code
+listing of this book; the scripts of the last folder call Claude and need an API key.
+The tables below list them by folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first figure of the
+book that each script produced.
+</p>
+</div>
+<h3 class="sectionHead" id="first-steps-sessions"><span class="titlemark">C.1   </span> <a id="x16-128000C.1"></a>First steps: sessions, protocols, spaces and logs</h3>
+<!-- l. 7 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_basics/</span>. The methods are described in chapter <a href="02-foundations.html#foundations">2</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x16-128001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/></colgroup>
+<tr id="TBL-32-1-"><td class="td01" colspan="3" id="TBL-32-1-1" style="text-align:left;"></td></tr><tr id="TBL-32-2-"><td class="td01" id="TBL-32-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-32-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-32-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-32-3-"><td class="td01" colspan="3" id="TBL-32-3-1" style="text-align:left;"></td></tr><tr id="TBL-32-5-"><td class="td01" id="TBL-32-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-32-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-32-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-32-14-"><td class="td01" id="TBL-32-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">plot_01_first_session.py</span> </p></td><td class="td11" id="TBL-32-14-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+  first
+  interactive
+  session:
+  evolving
+  a
+  Julia
+  set</span> </p></td><td class="td10" id="TBL-32-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><a href="01-introduction.html#four-galleries-of-an-interactive-ga-on-julia-sets"><span class="ec-lmr-10">1.2</span><!-- tex4ht:ref: fig:intro:history  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-15-"><td class="td01" id="TBL-32-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10">plot_02_protocols.py</span> </p></td><td class="td11" id="TBL-32-15-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">Seven
+  ways
+  to
+  answer:
+  feedback
+  protocols</span> </p></td><td class="td10" id="TBL-32-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><a href="02-foundations.html#information-effort-and-implied-pairs-per-protocol"><span class="ec-lmr-10">2.1</span><!-- tex4ht:ref: fig:found:protocols  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-16-"><td class="td01" id="TBL-32-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10">plot_03_problem_zoo.py</span> </p></td><td class="td11" id="TBL-32-16-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Search
+  spaces
+  and
+  the
+  problem
+  zoo</span> </p></td><td class="td10" id="TBL-32-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><a href="02-foundations.html#the-problem-zoo"><span class="ec-lmr-10">2.2</span><!-- tex4ht:ref: fig:found:zoo  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-17-"><td class="td01" id="TBL-32-17-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-10">plot_04_session_log.py</span> </p></td><td class="td11" id="TBL-32-17-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Everything
+  is
+  logged:
+  genealogy,
+  lineage
+  and
+  the
+  map
+  of
+  a
+  session</span> </p></td><td class="td10" id="TBL-32-17-3" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><a href="07-visualizing-interactive-search.html#the-genealogy-of-an-easyiec-session"><span class="ec-lmr-10">7.1</span><!-- tex4ht:ref: fig:viz:genealogy  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-18-"><td class="td01" id="TBL-32-18-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-10">plot_05_matlab_workflow.py</span> </p></td><td class="td11" id="TBL-32-18-2" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">From
+  the
+  MATLAB
+  toolbox:
+  the
+  </span><span class="ec-lmtt-10">popu
+ </span><span class="ec-lmr-10">workflow</span> </p></td><td class="td10" id="TBL-32-18-3" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-32-11-"><td class="td01" colspan="3" id="TBL-32-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="interactive-algorithms1"><span class="titlemark">C.2   </span> <a id="x16-129000C.2"></a>Interactive algorithms</h3>
+<!-- l. 21 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_algorithms/</span>. The methods are described in chapter <a href="03-interactive-algorithms.html#interactive-algorithms">3</a>.
+</p><!-- l. 23 --><p class="indent">
+<a id="x16-129001r2"></a></p> <!-- l. 24 --><div class="longtable"> <table class="longtable" id="TBL-33"><colgroup id="TBL-33-1g"><col id="TBL-33-1"/><col id="TBL-33-2"/><col id="TBL-33-3"/></colgroup>
+<tr id="TBL-33-1-"><td class="td01" colspan="3" id="TBL-33-1-1" style="text-align:left;"></td></tr><tr id="TBL-33-2-"><td class="td01" id="TBL-33-2-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-33-2-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-33-2-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-33-3-"><td class="td01" colspan="3" id="TBL-33-3-1" style="text-align:left;"></td></tr><tr id="TBL-33-5-"><td class="td01" id="TBL-33-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-33-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-33-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-33-14-"><td class="td01" id="TBL-33-14-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">plot_01_easyiec_es.py</span> </p></td><td class="td11" id="TBL-33-14-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">The
+  EASY-IEC
+  algorithm:
+  a
+  self-adaptive
+  evolution
+  strategy
+  driven
+  by
+  clicks</span> </p></td><td class="td10" id="TBL-33-14-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><a href="03-interactive-algorithms.html#easyiec-es-and-ga-on-an-ellipsoid-landscape"><span class="ec-lmr-10">3.2</span><!-- tex4ht:ref: fig:algo:easyiec  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-15-"><td class="td01" id="TBL-33-15-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">plot_02_cmaes_pso_de.py</span> </p></td><td class="td11" id="TBL-33-15-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">CMA-ES,
+  interactive
+  PSO
+  and
+  pairwise
+  differential
+  evolution</span> </p></td><td class="td10" id="TBL-33-15-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><a href="03-interactive-algorithms.html#inside-cmaes-and-the-interactive-pso"><span class="ec-lmr-10">3.3</span><!-- tex4ht:ref: fig:algo:states  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-16-"><td class="td01" id="TBL-33-16-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">plot_03_bayesian.py</span> </p></td><td class="td11" id="TBL-33-16-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Preferential
+  Bayesian
+  optimization,
+  line
+  search
+  and
+  gallery</span> </p></td><td class="td10" id="TBL-33-16-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><a href="04-learning-preferences.html#learned-utilities-of-pbo-line-search-and-gallery"><span class="ec-lmr-10">4.2</span><!-- tex4ht:ref: fig:pref:bo  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-17-"><td class="td01" id="TBL-33-17-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">plot_04_map_elites.py</span> </p></td><td class="td11" id="TBL-33-17-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Interactive
+  MAP-Elites:
+  a
+  diverse
+  archive
+  instead
+  of
+  one
+  winner</span> </p></td><td class="td10" id="TBL-33-17-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><a href="03-interactive-algorithms.html#a-repertoire-of-julia-sets-from-interactive-mapelites"><span class="ec-lmr-10">3.4</span><!-- tex4ht:ref: fig:algo:mapelites  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-18-"><td class="td01" id="TBL-33-18-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">plot_05_nsga2_reference.py</span> </p></td><td class="td11" id="TBL-33-18-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Many
+  objectives,
+  one
+  person:
+  reference-point
+  NSGA-II</span> </p></td><td class="td10" id="TBL-33-18-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><a href="03-interactive-algorithms.html#referencepoint-nsgaii-for-pid-tuning"><span class="ec-lmr-10">3.5</span><!-- tex4ht:ref: fig:algo:nsga  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-19-"><td class="td01" id="TBL-33-19-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">plot_06_surrogate.py</span> </p></td><td class="td11" id="TBL-33-19-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">Fighting
+  fatigue
+  with
+  a
+  surrogate
+  of
+  the
+  evaluator</span> </p></td><td class="td10" id="TBL-33-19-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><a href="04-learning-preferences.html#a-ga-with-and-without-a-surrogate"><span class="ec-lmr-10">4.3</span><!-- tex4ht:ref: fig:pref:surrogate  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-20-"><td class="td01" id="TBL-33-20-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">plot_07_watchmaker_novelty.py</span> </p> </td><td class="td11" id="TBL-33-20-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">The
+  Blind
+  Watchmaker
+  and
+  novelty-filtered
+  galleries</span> </p></td><td class="td10" id="TBL-33-20-3" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><a href="03-interactive-algorithms.html#gallery-diversity-of-the-watchmaker-ga-and-noveltyiec"><span class="ec-lmr-10">3.1</span><!-- tex4ht:ref: fig:algo:watchmaker  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-33-11-"><td class="td01" colspan="3" id="TBL-33-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="evaluators-simulated-users"><span class="titlemark">C.3   </span> <a id="x16-130000C.3"></a>Evaluators: simulated users, AI judges, panels and people</h3>
+<!-- l. 37 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_evaluators/</span>. The methods are described in chapter <a href="05-evaluators.html#evaluators">5</a>.
+</p><!-- l. 39 --><p class="indent">
+<a id="x16-130001r3"></a></p> <!-- l. 40 --><div class="longtable"> <table class="longtable" id="TBL-34"><colgroup id="TBL-34-1g"><col id="TBL-34-1"/><col id="TBL-34-2"/><col id="TBL-34-3"/></colgroup>
+<tr id="TBL-34-1-"><td class="td01" colspan="3" id="TBL-34-1-1" style="text-align:left;"></td></tr><tr id="TBL-34-2-"><td class="td01" id="TBL-34-2-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-34-2-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-34-2-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-34-3-"><td class="td01" colspan="3" id="TBL-34-3-1" style="text-align:left;"></td></tr><tr id="TBL-34-5-"><td class="td01" id="TBL-34-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-34-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-34-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-34-14-"><td class="td01" id="TBL-34-14-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10">plot_01_simulated_users.py</span> </p></td><td class="td11" id="TBL-34-14-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Simulated
+  users:
+  benchmarking
+  with
+  a
+  known
+  ground
+  truth</span> </p></td><td class="td10" id="TBL-34-14-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><a href="05-evaluators.html#choice-probabilities-of-the-simulated-user"><span class="ec-lmr-10">5.1</span><!-- tex4ht:ref: fig:eval:simulated  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-15-"><td class="td01" id="TBL-34-15-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-10">plot_02_llm_judge.py</span> </p></td><td class="td11" id="TBL-34-15-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">An
+  AI
+  judge
+  in
+  the
+  loop:
+  prompts,
+  images
+  and
+  debiasing</span> </p></td><td class="td10" id="TBL-34-15-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><a href="05-evaluators.html#what-order-reversal-does-for-a-positionbiased-judge"><span class="ec-lmr-10">5.2</span><!-- tex4ht:ref: fig:eval:debias  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-16-"><td class="td01" id="TBL-34-16-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-10">plot_03_panels.py</span> </p></td><td class="td11" id="TBL-34-16-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">Panels:
+  several
+  evaluators,
+  one
+  decision</span> </p></td><td class="td10" id="TBL-34-16-3" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><a href="05-evaluators.html#a-panel-against-a-single-member"><span class="ec-lmr-10">5.3</span><!-- tex4ht:ref: fig:eval:panel  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-17-"><td class="td01" id="TBL-34-17-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-10">plot_04_escalation.py</span> </p></td><td class="td11" id="TBL-34-17-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Hybrid
+  evaluation:
+  the
+  AI
+  answers,
+  people
+  decide
+  the
+  hard
+  cases</span> </p></td><td class="td10" id="TBL-34-17-3" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><a href="05-evaluators.html#three-escalation-policies-and-three-ai-judges"><span class="ec-lmr-10">5.5</span><!-- tex4ht:ref: fig:eval:escalation  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-18-"><td class="td01" id="TBL-34-18-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-10">plot_05_verbal_steering.py</span> </p></td><td class="td11" id="TBL-34-18-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Verbal
+  steering:
+  "much
+  brighter,
+  slightly
+  less
+  saturated"</span> </p></td><td class="td10" id="TBL-34-18-3" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><a href="05-evaluators.html#photo-enhancement-with-and-without-verbal-steering"><span class="ec-lmr-10">5.4</span><!-- tex4ht:ref: fig:eval:steering  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-19-"><td class="td01" id="TBL-34-19-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-10">plot_06_preference_models.py</span> </p></td><td class="td11" id="TBL-34-19-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">Learning
+  a
+  utility
+  from
+  comparisons</span> </p></td><td class="td10" id="TBL-34-19-3" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><a href="04-learning-preferences.html#three-preference-models-fitted-to-the-same-comparisons"><span class="ec-lmr-10">4.1</span><!-- tex4ht:ref: fig:pref:models  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-34-11-"><td class="td01" colspan="3" id="TBL-34-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="validation-and-benchmarking"><span class="titlemark">C.4   </span> <a id="x16-131000C.4"></a>Validation and benchmarking</h3>
+<!-- l. 52 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_validation/</span>. The methods are described in chapter <a href="06-validating-evaluators.html#validating-evaluators">6</a>.
+</p><!-- l. 54 --><p class="indent">
+<a id="x16-131001r4"></a></p> <!-- l. 55 --><div class="longtable"> <table class="longtable" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/><col id="TBL-35-3"/></colgroup>
+<tr id="TBL-35-1-"><td class="td01" colspan="3" id="TBL-35-1-1" style="text-align:left;"></td></tr><tr id="TBL-35-2-"><td class="td01" id="TBL-35-2-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-35-2-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-35-2-3" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-35-3-"><td class="td01" colspan="3" id="TBL-35-3-1" style="text-align:left;"></td></tr><tr id="TBL-35-5-"><td class="td01" id="TBL-35-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-35-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-35-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-35-14-"><td class="td01" id="TBL-35-14-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">plot_01_judge_audit.py</span> </p></td><td class="td11" id="TBL-35-14-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Auditing
+  a
+  judge
+  before
+  trusting
+  it</span> </p></td><td class="td10" id="TBL-35-14-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><a href="06-validating-evaluators.html#an-audit-of-four-judges"><span class="ec-lmr-10">6.1</span><!-- tex4ht:ref: fig:valid:audit  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-15-"><td class="td01" id="TBL-35-15-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">plot_02_psychometric.py</span> </p></td><td class="td11" id="TBL-35-15-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Psychometric
+  audit:
+  how
+  small
+  a
+  difference
+  can
+  the
+  judge
+  see?</span> </p></td><td class="td10" id="TBL-35-15-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><a href="06-validating-evaluators.html#psychometric-functions-of-three-judges"><span class="ec-lmr-10">6.3</span><!-- tex4ht:ref: fig:valid:psychometric  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-16-"><td class="td01" id="TBL-35-16-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">plot_03_alt_test_ppi.py</span> </p></td><td class="td11" id="TBL-35-16-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">May
+  the
+  AI
+  replace
+  the
+  annotators?
+  The
+  alt-test
+  and
+  prediction-powered
+  inference</span> </p></td><td class="td10" id="TBL-35-16-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-17-"><td class="td01" id="TBL-35-17-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">plot_04_benchmark.py</span> </p></td><td class="td11" id="TBL-35-17-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">A
+  factorial
+  benchmark
+  with
+  simulated
+  users</span> </p></td><td class="td10" id="TBL-35-17-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><a href="10-benchmarking-with-simulated-users.html#a-criticaldifference-diagram"><span class="ec-lmr-10">10.3</span><!-- tex4ht:ref: fig:bench:cd  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-18-"><td class="td01" id="TBL-35-18-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">plot_05_compare_evaluators.py</span> </p> </td><td class="td11" id="TBL-35-18-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">A
+  judge-substitution
+  study</span> </p></td><td class="td10" id="TBL-35-18-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><a href="06-validating-evaluators.html#a-judgesubstitution-study"><span class="ec-lmr-10">6.5</span><!-- tex4ht:ref: fig:valid:compare  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-19-"><td class="td01" id="TBL-35-19-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">plot_06_reports.py</span> </p></td><td class="td11" id="TBL-35-19-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Reports,
+  animations
+  and
+  the
+  burden
+  of
+  a
+  session</span> </p></td><td class="td10" id="TBL-35-19-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><a href="07-visualizing-interactive-search.html#the-burden-of-four-protocols"><span class="ec-lmr-10">7.4</span><!-- tex4ht:ref: fig:valid:burden  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-35-11-"><td class="td01" colspan="3" id="TBL-35-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="engineering-applications1"><span class="titlemark">C.5   </span> <a id="x16-132000C.5"></a>Engineering applications</h3>
+<!-- l. 67 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_engineering/</span>. The methods are described in chapter <a href="08-engineering-applications.html#engineering-applications">8</a>.
+</p><!-- l. 69 --><p class="indent">
+<a id="x16-132001r5"></a></p> <!-- l. 70 --><div class="longtable"> <table class="longtable" id="TBL-36"><colgroup id="TBL-36-1g"><col id="TBL-36-1"/><col id="TBL-36-2"/><col id="TBL-36-3"/></colgroup>
+<tr id="TBL-36-1-"><td class="td01" colspan="3" id="TBL-36-1-1" style="text-align:left;"></td></tr><tr id="TBL-36-2-"><td class="td01" id="TBL-36-2-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-36-2-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-36-2-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-36-3-"><td class="td01" colspan="3" id="TBL-36-3-1" style="text-align:left;"></td></tr><tr id="TBL-36-5-"><td class="td01" id="TBL-36-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-36-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-36-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-36-14-"><td class="td01" id="TBL-36-14-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-10">plot_01_pid_tuning.py</span> </p></td><td class="td11" id="TBL-36-14-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">PID
+  tuning
+  by
+  looking
+  at
+  step
+  responses</span> </p></td><td class="td10" id="TBL-36-14-3" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><a href="08-engineering-applications.html#pid-tuning-sluggish-simc-and-iec"><span class="ec-lmr-10">8.1</span><!-- tex4ht:ref: fig:eng:pid  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-15-"><td class="td01" id="TBL-36-15-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">plot_02_cstr_control.py</span> </p></td><td class="td11" id="TBL-36-15-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Controlling
+  an
+  exothermic
+  reactor
+  at
+  its
+  unstable
+  steady
+  state</span> </p></td><td class="td10" id="TBL-36-15-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><a href="08-engineering-applications.html#the-best-pid-and-dmc-tunings-of-the-reactor"><span class="ec-lmr-10">8.2</span><!-- tex4ht:ref: fig:eng:cstr  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-16-"><td class="td01" id="TBL-36-16-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10">plot_03_beer_fermentation.py</span> </p></td><td class="td11" id="TBL-36-16-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Designing
+  a
+  beer
+  fermentation
+  temperature
+  profile</span> </p></td><td class="td10" id="TBL-36-16-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><a href="08-engineering-applications.html#galleries-of-beer-fermentation-profiles"><span class="ec-lmr-10">8.3</span><!-- tex4ht:ref: fig:eng:beer  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-17-"><td class="td01" id="TBL-36-17-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-10">plot_04_fuzzy_and_paths.py</span> </p></td><td class="td11" id="TBL-36-17-2" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">Fuzzy
+  partitions
+  and
+  robot
+  paths:
+  geometry
+  an
+  expert
+  can
+  judge</span> </p></td><td class="td10" id="TBL-36-17-3" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><a href="08-engineering-applications.html#galleries-of-fuzzy-partitions"><span class="ec-lmr-10">8.4</span><!-- tex4ht:ref: fig:eng:fuzzy  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-36-18-"><td class="td01" id="TBL-36-18-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-10">plot_05_segmentation.py</span> </p></td><td class="td11" id="TBL-36-18-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Tuning
+  an
+  image-segmentation
+  pipeline
+  with
+  a
+  ground
+  truth</span> </p></td><td class="td10" id="TBL-36-18-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><a href="08-engineering-applications.html#the-synthetic-segmentation-scene"><span class="ec-lmr-10">8.5</span><!-- tex4ht:ref: fig:eng:seg  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-36-11-"><td class="td01" colspan="3" id="TBL-36-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visual-creative-and-design-applications"><span class="titlemark">C.6   </span> <a id="x16-133000C.6"></a>Visual, creative and design applications</h3>
+<!-- l. 81 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_visual/</span>. The methods are described in chapter <a href="09-visual-and-creative-applications.html#visual-and-creative-applications">9</a>.
+</p><!-- l. 83 --><p class="indent">
+<a id="x16-133001r6"></a></p> <!-- l. 84 --><div class="longtable"> <table class="longtable" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/><col id="TBL-37-3"/></colgroup>
+<tr id="TBL-37-1-"><td class="td01" colspan="3" id="TBL-37-1-1" style="text-align:left;"></td></tr><tr id="TBL-37-2-"><td class="td01" id="TBL-37-2-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-37-2-2" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-37-2-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-37-3-"><td class="td01" colspan="3" id="TBL-37-3-1" style="text-align:left;"></td></tr><tr id="TBL-37-5-"><td class="td01" id="TBL-37-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-37-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-37-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-37-14-"><td class="td01" id="TBL-37-14-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">plot_01_fractals.py</span> </p></td><td class="td11" id="TBL-37-14-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Fractals:
+  Julia
+  sets,
+  strange
+  attractors,
+  IFS
+  and
+  flames</span> </p></td><td class="td10" id="TBL-37-14-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><a href="09-visual-and-creative-applications.html#random-fractals-of-four-families"><span class="ec-lmr-10">9.1</span><!-- tex4ht:ref: fig:creative:fractals  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-15-"><td class="td01" id="TBL-37-15-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">plot_02_generative_art.py</span> </p></td><td class="td11" id="TBL-37-15-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Generative
+  art:
+  CPPNs,
+  harmonographs,
+  superformula
+  and
+  cellular
+  automata</span> </p></td><td class="td10" id="TBL-37-15-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><a href="09-visual-and-creative-applications.html#a-repertoire-of-cppn-images"><span class="ec-lmr-10">9.2</span><!-- tex4ht:ref: fig:creative:cppn  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-16-"><td class="td01" id="TBL-37-16-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-10">plot_03_artificial_life.py</span> </p></td><td class="td11" id="TBL-37-16-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Artificial
+  life:
+  biomorphs
+  and
+  L-system
+  plants</span> </p></td><td class="td10" id="TBL-37-16-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><a href="09-visual-and-creative-applications.html#breeding-lsystem-plants-with-comments"><span class="ec-lmr-10">9.3</span><!-- tex4ht:ref: fig:creative:plants  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-17-"><td class="td01" id="TBL-37-17-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-10">plot_04_design.py</span> </p></td><td class="td11" id="TBL-37-17-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Design:
+  palettes,
+  chart
+  styles,
+  faces
+  and
+  network
+  drawings</span> </p></td><td class="td10" id="TBL-37-17-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><a href="09-visual-and-creative-applications.html#random-designs"><span class="ec-lmr-10">9.4</span><!-- tex4ht:ref: fig:creative:design  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-18-"><td class="td01" id="TBL-37-18-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-10">plot_05_photo_enhancement.py</span> </p></td><td class="td11" id="TBL-37-18-2" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-10">Photo
+  enhancement:
+  grading
+  an
+  image
+  by
+  eye</span> </p></td><td class="td10" id="TBL-37-18-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><a href="09-visual-and-creative-applications.html#photo-grading-with-the-sequential-gallery"><span class="ec-lmr-10">9.5</span><!-- tex4ht:ref: fig:creative:photo  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-37-19-"><td class="td01" id="TBL-37-19-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-10">plot_06_music_and_text.py</span> </p></td><td class="td11" id="TBL-37-19-2" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Beyond
+  images:
+  melodies
+  and
+  slogans</span> </p></td><td class="td10" id="TBL-37-19-3" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-37-11-"><td class="td01" colspan="3" id="TBL-37-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="working-with-claude-needs-an-api-key"><span class="titlemark">C.7   </span> <a id="x16-134000C.7"></a>Working with Claude (needs an API key)</h3>
+<!-- l. 96 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_claude/</span>. The methods are described in chapter <a href="11-claude-as-an-evaluator-a.html#claude-as-an-evaluator-a-validation-study">11</a>.
+</p><!-- l. 98 --><p class="indent">
+<a id="x16-134001r7"></a></p> <!-- l. 99 --><div class="longtable"> <table class="longtable" id="TBL-38"><colgroup id="TBL-38-1g"><col id="TBL-38-1"/><col id="TBL-38-2"/><col id="TBL-38-3"/></colgroup>
+<tr id="TBL-38-1-"><td class="td01" colspan="3" id="TBL-38-1-1" style="text-align:left;"></td></tr><tr id="TBL-38-2-"><td class="td01" id="TBL-38-2-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-38-2-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-38-2-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-38-3-"><td class="td01" colspan="3" id="TBL-38-3-1" style="text-align:left;"></td></tr><tr id="TBL-38-5-"><td class="td01" id="TBL-38-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-38-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-38-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-38-14-"><td class="td01" id="TBL-38-14-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-10">claude_01_judge_session.py</span> </p></td><td class="td11" id="TBL-38-14-2" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">Claude
+  as
+  the
+  evaluator
+  of
+  a
+  session</span> </p></td><td class="td10" id="TBL-38-14-3" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-15-"><td class="td01" id="TBL-38-15-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-10">claude_02_validation_study.py</span> </p> </td><td class="td11" id="TBL-38-15-2" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Validating
+  Claude
+  as
+  a
+  judge</span> </p></td><td class="td10" id="TBL-38-15-3" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-38-16-"><td class="td01" id="TBL-38-16-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-10">claude_03_hybrid_gallery.py</span> </p></td><td class="td11" id="TBL-38-16-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">You
+  and
+  Claude
+  together
+  in
+  a
+  notebook
+  gallery</span> </p></td><td class="td10" id="TBL-38-16-3" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-38-11-"><td class="td01" colspan="3" id="TBL-38-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 41 -->
+<!-- l. 41 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-from-the-matlab-toolbox-to.html'><small>Previous</small>From the MATLAB toolbox to easyiec</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x16-128000C.1'>C.1 First steps: sessions, protocols, spaces and logs</a></li><li><a href='#x16-129000C.2'>C.2 Interactive algorithms</a></li><li><a href='#x16-130000C.3'>C.3 Evaluators: simulated users, AI judges, panels and people</a></li><li><a href='#x16-131000C.4'>C.4 Validation and benchmarking</a></li><li><a href='#x16-132000C.5'>C.5 Engineering applications</a></li><li><a href='#x16-133000C.6'>C.6 Visual, creative and design applications</a></li><li><a href='#x16-134000C.7'>C.7 Working with Claude (needs an API key)</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

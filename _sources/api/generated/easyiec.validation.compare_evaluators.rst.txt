@@ -1,0 +1,12 @@
+﻿easyiec.validation.compare\_evaluators
+======================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: compare_evaluators
+
+.. include:: easyiec.validation.compare_evaluators.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

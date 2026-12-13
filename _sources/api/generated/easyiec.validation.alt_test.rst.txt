@@ -1,0 +1,12 @@
+﻿easyiec.validation.alt\_test
+============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: alt_test
+
+.. include:: easyiec.validation.alt_test.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Interactive Evolutionary Computation in Python</title>
+<meta name="description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/easyiec/book/preface.html" />
+<meta property="og:title" content="Preface · Interactive Evolutionary Computation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/easyiec/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/easyiec/book/cover.png" />
+<meta property="og:description" content="Open-access book on interactive evolutionary computation in Python with the easyiec toolbox: feedback protocols, interactive strategies, preference learning, simulated users, AI judges, panels, verbal steering, risk-controlled hybrid evaluation, psychometric audits and benchmarks, with runnable examples from process control, fermentation, image processing, generative art and design." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Interactive Evolutionary Computation in Python</b><small>Human, simulated and AI evaluators. The easyiec toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../easyiec-book.pdf'>PDF</a><a href='../easyiec-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-interactive-algorithms.html'><span class='num'>3</span>Interactive algorithms</a></li><li><a href='04-learning-preferences.html'><span class='num'>4</span>Learning preferences</a></li><li><a href='05-evaluators.html'><span class='num'>5</span>Evaluators</a></li><li><a href='06-validating-evaluators.html'><span class='num'>6</span>Validating evaluators</a></li><li><a href='07-visualizing-interactive-search.html'><span class='num'>7</span>Visualizing interactive search</a></li><li><a href='08-engineering-applications.html'><span class='num'>8</span>Engineering applications</a></li><li><a href='09-visual-and-creative-applications.html'><span class='num'>9</span>Visual and creative applications</a></li><li><a href='10-benchmarking-with-simulated-users.html'><span class='num'>10</span>Benchmarking with simulated users</a></li><li><a href='11-claude-as-an-evaluator-a.html'><span class='num'>11</span>Claude as an evaluator: a validation study</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-matlab-toolbox-to.html'><span class='num'>B</span>From the MATLAB toolbox to easyiec</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="x2-1000doc"></a>
+<a id="Q1-2-2"></a>
+<!-- l. 4 --></p><p class="noindent">Many things are optimized by judgement rather than by a formula. A
+control engineer looks at a step response and sees at once that it rings
+too long; a brewer reads a temperature profile and knows that the beer
+will taste of butter; a designer sees that two colours fight. Writing such
+judgements down as an objective function is hard, often impossible, and
+the attempt usually yields a function that is optimized beautifully and
+wanted by nobody. Interactive evolutionary computation (IEC) takes the
+opposite route: an evolutionary algorithm proposes candidates, a person
+                                                                     
+
+                                                                     
+looks at them and chooses, and the choices replace the fitness function
+[<a id="x2-1001"></a><a id="page.6"></a><a href="#X0-takagi_2001_iec">1</a>].
+   
+</p>
+<!-- l. 6 --><p class="noindent"><span class="paragraphHead" id="the-origin-of-the-book"> <a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">The origin of the book.</span></span>
+   Twenty years ago our group at the University of Veszprém, today the
+University of Pannonia, brought IEC to process engineering. János Madár,
+János Abonyi and Ferenc Szeifert developed the EASY-IEC toolbox for
+MATLAB, an evolution strategy driven by clicks on a gallery of figures, and used
+it to tune controllers and to design fermentation temperature profiles [<a id="x2-2001"></a><a id="page.7"></a><a href="#X0-madar_2005_iec">2</a>]; an
+interactive particle swarm optimizer followed [<a id="x2-2002"></a><a href="#X0-madar_2005_ipso">3</a>]. The toolbox was small,
+practical and widely downloaded, but it shared the limitation of all IEC
+systems of its time: a person can judge only a few hundred candidates
+before tiring, and every experiment with a new algorithm needed new
+volunteers.
+   
+</p>
+<!-- l. 8 --><p class="noindent"><span class="paragraphHead" id="why-now"> <a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">Why now.</span></span>
+   Two things have changed. Vision–language models can now look at a
+gallery of images and choose among them, at a cost of fractions of a cent
+and without tiring. They are, however, imperfect judges: they prefer the
+first option more often than they should [<a id="x2-3001"></a><a href="#X0-zheng_2023_judge">4</a>, <a id="x2-3002"></a><a href="#X0-shi_2024_position">5</a>], they can be inconsistent,
+and their taste is not necessarily that of the person they replace. At the
+same time, the statistics needed to decide whether an AI judge may
+stand in for people have matured: the alternative annotator test [<a id="x2-3003"></a><a href="#X0-calderon_2025_alttest">6</a>],
+prediction-powered inference [<a id="x2-3004"></a><a href="#X0-angelopoulos_2023_ppi">7</a>] and conformal risk control [<a id="x2-3005"></a><a href="#X0-angelopoulos_2024_crc">8</a>]. This book puts
+the two together. It treats the evaluator — a person, a simulated user, a language
+model or a panel of them — as a measuring instrument whose quality
+has to be established before it is trusted, and it shows how a hybrid
+evaluator lets the AI answer the easy questions and passes the hard ones to a
+person.
+   
+</p>
+<!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="what-the-package-offers"> <a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">What the package offers.</span></span>
+<span class="ec-lmtt-10x-x-109">easyiec</span>, the Python successor of the MATLAB toolbox, contains fifteen
+                                                                     
+
+                                                                     
+interactive strategies, from the interactive genetic algorithm and the
+EASY-IEC evolution strategy to CMA-ES, interactive particle swarms,
+pairwise differential evolution, MAP-Elites, reference-point NSGA-II,
+preferential Bayesian optimization, sequential line search and the sequential
+gallery; seven feedback protocols that all reduce to weighted pairwise
+preferences; preference models and rank aggregation; simulated users
+with a known ground truth; AI judges with order debiasing for Claude,
+OpenAI-compatible, Gemini and local models; panels, verbal steering
+with fuzzy linguistic hedges and risk-controlled escalation to people;
+agreement statistics, judge audits, psychometric audits, the alternative
+annotator test and prediction-powered inference; twenty-five problems
+from process control, fermentation, image processing, generative art,
+design, music and text; and some twenty-five visualizations of interactive
+search.
+   
+</p>
+<!-- l. 12 --><p class="noindent"><span class="paragraphHead" id="who-the-book-is-for"> <a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">Who the book is for.</span></span>
+   The book is written for engineers, data scientists and designers who optimize
+things that are judged, for researchers in evolutionary computation and
+human–computer interaction, and for those who want to use language models as
+evaluators responsibly. It assumes elementary probability and statistics and
+some Python. Every method is stated in a box and illustrated by an
+example that runs on a laptop without a network connection; the AI
+judges are replaced in the examples by a mock model whose taste and
+biases are known, and the last chapter repeats the key experiments with
+Claude.
+   
+</p>
+<!-- l. 14 --><p class="noindent"><span class="paragraphHead" id="how-to-run-the-examples"> <a id="x2-6000"></a><span class="ec-lmbx-10x-x-109">How to run the examples.</span></span>
+   The package is installed with <span class="ec-lmtt-10x-x-109">pip install easyiec</span>. The scripts that
+produce the figures are in the <span class="ec-lmtt-10x-x-109">examples/ </span>directory of the repository, grouped by
+chapter, and are listed in chapter <a href="c-the-example-gallery.html#the-example-gallery">C</a>. The online documentation renders them as
+a gallery and as Jupyter notebooks. The code printed in the chapters is extracted
+from the same scripts, so it runs with the version of the package that the book
+describes. The benchmark of chapter <a href="10-benchmarking-with-simulated-users.html#benchmarking-with-simulated-users">10</a> is produced by <span class="ec-lmtt-10x-x-109">tools/benchmark.py</span>,
+the study of chapter <a href="11-claude-as-an-evaluator-a.html#claude-as-an-evaluator-a-validation-study">11</a> by <span class="ec-lmtt-10x-x-109">tools/claude_validation.py</span>.
+                                                                     
+
+                                                                     
+   
+</p>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead" id="acknowledgments"> <a id="x2-7000"></a><span class="ec-lmbx-10x-x-109">Acknowledgments.</span></span>
+   The book builds on the EASY-IEC and IPSO toolboxes of János Madár,
+János Abonyi, Balázs Balaskó and Ferenc Szeifert. I thank the authors of
+NumPy, SciPy, Matplotlib and the other open-source libraries on which the
+package builds. The research summarized in this book was supported by the
+National Research, Development and Innovation Office of Hungary (NKFIH)
+through the OTKA 143482 project.
+</p><!-- l. 19 --><p class="noindent">Veszprém, November 2026                                                     János
+Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-introduction.html'><small>Next</small>Introduction</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../easyiec-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/easyiec' target="_blank" rel="noopener">easyiec</a> (MIT) · <code>pip install easyiec</code></footer>
+</body>
+</html>

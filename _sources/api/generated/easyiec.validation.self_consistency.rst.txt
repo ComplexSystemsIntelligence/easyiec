@@ -1,0 +1,12 @@
+﻿easyiec.validation.self\_consistency
+====================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: self_consistency
+
+.. include:: easyiec.validation.self_consistency.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

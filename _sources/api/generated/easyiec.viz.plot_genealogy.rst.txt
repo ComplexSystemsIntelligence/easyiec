@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_genealogy
+===========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_genealogy
+
+.. include:: easyiec.viz.plot_genealogy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

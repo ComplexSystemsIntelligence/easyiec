@@ -1,0 +1,12 @@
+﻿easyiec.compat.popu\_from\_strategy
+===================================
+
+.. currentmodule:: easyiec.compat
+
+.. autofunction:: popu_from_strategy
+
+.. include:: easyiec.compat.popu_from_strategy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_anytime
+=========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_anytime
+
+.. include:: easyiec.viz.plot_anytime.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

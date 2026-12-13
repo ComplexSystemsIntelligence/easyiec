@@ -1,0 +1,12 @@
+﻿easyiec.preference.bt\_scores
+=============================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: bt_scores
+
+.. include:: easyiec.preference.bt_scores.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

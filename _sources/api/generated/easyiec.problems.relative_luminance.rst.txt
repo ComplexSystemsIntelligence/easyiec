@@ -1,0 +1,12 @@
+﻿easyiec.problems.relative\_luminance
+====================================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: relative_luminance
+
+.. include:: easyiec.problems.relative_luminance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

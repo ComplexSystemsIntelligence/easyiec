@@ -1,0 +1,12 @@
+﻿easyiec.validation.auroc
+========================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: auroc
+
+.. include:: easyiec.validation.auroc.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

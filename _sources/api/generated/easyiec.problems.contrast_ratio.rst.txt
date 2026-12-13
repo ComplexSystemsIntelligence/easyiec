@@ -1,0 +1,12 @@
+﻿easyiec.problems.contrast\_ratio
+================================
+
+.. currentmodule:: easyiec.problems
+
+.. autofunction:: contrast_ratio
+
+.. include:: easyiec.problems.contrast_ratio.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

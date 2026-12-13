@@ -1,0 +1,12 @@
+﻿easyiec.validation.kendall\_tau
+===============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: kendall_tau
+
+.. include:: easyiec.validation.kendall_tau.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

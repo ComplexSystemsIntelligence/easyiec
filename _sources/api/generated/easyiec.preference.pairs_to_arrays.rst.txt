@@ -1,0 +1,12 @@
+﻿easyiec.preference.pairs\_to\_arrays
+====================================
+
+.. currentmodule:: easyiec.preference
+
+.. autofunction:: pairs_to_arrays
+
+.. include:: easyiec.preference.pairs_to_arrays.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
