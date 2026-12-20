@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_agreement
+===========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_agreement
+
+.. include:: easyiec.viz.plot_agreement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

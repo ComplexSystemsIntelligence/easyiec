@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_escalation
+============================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_escalation
+
+.. include:: easyiec.viz.plot_escalation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

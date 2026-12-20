@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_04_validation:
+
+Validation and benchmarking
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before an AI judge replaces people, its answers should pass basic checks of measurement quality. audit_judge runs four of them: the swap test (does the verdict survive reversing the presentation order?), the share of wins of the first-shown option, transitivity of a full round robin (Kendall and Babington Smith&#x27;s coefficient of consistency ζ, computed from the number of cyclic triads) and self-consistency of repeated answers.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_01_judge_audit_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_01_judge_audit`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Auditing a judge before trusting it</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Psychophysics measures a sensory system by its psychometric function: the probability of a correct answer in a two-alternative forced choice as a function of the stimulus difference. easyiec applies the method to evaluators. Pairs of candidates are drawn so that a controlled attribute (here the brightness of a Julia set image) differs by graded amounts; the evaluator is asked which candidate has more of it, and a logistic function with lapse rate is fitted (Wichmann and Hill, 2001). The threshold — the difference at which the judge is right 75 % of the time — is the judge&#x27;s just-noticeable difference; the lapse rate measures its careless errors.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_02_psychometric_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_02_psychometric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Psychometric audit: how small a difference can the judge see?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two statistical tools answer the questions a reviewer asks about an AI judge. The alternative annotator test of Calderon et al. (2025) asks whether the AI aligns with a group of people at least as well as a member of the group does (with a cost–benefit margin ε): for each annotator, leave them out, and test whether the AI agrees with the others more often than the left-out person, with a Benjamini–Yekutieli correction over annotators. Prediction-powered inference (Angelopoulos et al., 2023) uses many cheap AI labels and a few human labels to estimate a population quantity — here the share of candidates people prefer to a reference design — with a valid confidence interval.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_03_alt_test_ppi_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_03_alt_test_ppi`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">May the AI replace the annotators? The alt-test and prediction-powered inference</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Claims about IEC algorithms should rest on many runs, several problems and an honest statistical comparison. run_benchmark runs every combination of problems, strategies, simulated users and seeds and returns curves and a summary table; the Friedman test with the Nemenyi critical difference (Demšar, 2006) compares the strategies over the problem–seed blocks, and Vargha and Delaney&#x27;s A12 effect size quantifies pairwise differences.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_04_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_04_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A factorial benchmark with simulated users</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before an AI judge replaces people in a session, the same queries should be answered by both, and four questions answered: How often do they agree? How often is each right (where a ground truth exists)? Does the AI&#x27;s reported uncertainty predict its errors — the property hybrid escalation relies on? What does each answer cost? compare_evaluators runs such a study.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_05_compare_evaluators_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_05_compare_evaluators`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A judge-substitution study</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A finished session can be written to a self-contained HTML report (settings, summary, galleries, curves, genealogy, map, evaluator diagnostics) and to an animated GIF of its galleries. Burden measures — images shown, elementary decisions, the information-theoretic upper bound of what the answers could convey, human answers, API cost — make sessions with different protocols comparable.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_validation/images/thumb/sphx_glr_plot_06_reports_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_validation/plot_06_reports`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reports, animations and the burden of a session</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_validation/plot_01_judge_audit
+   /auto_examples/04_validation/plot_02_psychometric
+   /auto_examples/04_validation/plot_03_alt_test_ppi
+   /auto_examples/04_validation/plot_04_benchmark
+   /auto_examples/04_validation/plot_05_compare_evaluators
+   /auto_examples/04_validation/plot_06_reports
+

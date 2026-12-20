@@ -1,0 +1,12 @@
+﻿easyiec.imaging.png\_base64
+===========================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: png_base64
+
+.. include:: easyiec.imaging.png_base64.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

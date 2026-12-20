@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_03_evaluators:
+
+Evaluators: simulated users, AI judges, panels and people
+---------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A person cannot tell us how far a gallery is from what they &quot;really&quot; want, so IEC algorithms have been compared with simulated users since the early days (Takagi, 2001; Breukelaar et al., 2006). The SimulatedUser holds a hidden target and answers every protocol through a Thurstonian (or Bradley–Terry–Luce) choice model, with optional fatigue, lapses, position bias, limited attention, drift of taste and satisficing.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_01_simulated_users_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_01_simulated_users`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Simulated users: benchmarking with a known ground truth</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="LLMJudge turns a query into a prompt for a language or vision–language model: the goal, the protocol, the candidates as labelled images (or text), and a JSON schema for the answer. Because LLM judges prefer the first or the second option more often than chance (Zheng et al., 2023; Shi et al., 2024), the judge can ask several times with the candidates in reversed or permuted order and aggregate the answers. Here the model is the offline MockJudgeClient, whose taste and biases we control; with an API key the same code runs with Claude (see the last section of the gallery).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_02_llm_judge_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_02_llm_judge`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">An AI judge in the loop: prompts, images and debiasing</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Design decisions are often taken by groups, and a single LLM can be asked to speak with several personas. A Panel asks every member and aggregates: vote shares for selections, Borda, Copeland, Kemeny or Bradley–Terry consensus for rankings. The disagreement of the members — one minus Kendall&#x27;s coefficient of concordance W for rankings, one minus the mean Jaccard overlap for selections — is reported as the panel&#x27;s uncertainty.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_03_panels_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_03_panels`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Panels: several evaluators, one decision</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An AI judge is cheap but sometimes wrong; a person is reliable but tires. The EscalationEvaluator lets the AI answer and passes a query to the person when the AI&#x27;s uncertainty (disagreement of its views, low stated confidence) exceeds a threshold τ. Three policies set τ: a fixed value; a Robbins–Monro rule that holds a target share of human answers; and a risk-control rule. The last one is calibrated, like split conformal methods (Angelopoulos et al., 2024), on labels from a short calibration session in which the person answered every query, keeps auditing a random fraction of the AI&#x27;s answers, and chooses the largest τ for which a Hoeffding upper bound on the AI–person disagreement among non-escalated queries stays below a tolerance ε.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_04_escalation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_04_escalation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hybrid evaluation: the AI answers, people decide the hard cases</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="People comment while they choose. easyiec turns comments into search directions: each problem names semantic axes (``brighter``, more contrast, warmer ...) and linguistic hedges scale the step in the manner of Zadeh&#x27;s (1972) hedges as operators on fuzzy sets — very and much concentrate (stronger move), slightly and a bit dilate, less and not negate. With a language model connected, free comments outside the vocabulary are mapped to parameter changes as well.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_05_verbal_steering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_05_verbal_steering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Verbal steering: "much brighter, slightly less saturated"</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every answer of every protocol becomes weighted pairwise preferences, and a preference model turns them into a latent utility over the search space. The package offers a linear Bradley–Terry model (Bradley and Terry, 1952) with a Laplace posterior, a kernelized one on random Fourier features (Rahimi and Recht, 2007), and Gaussian-process preference learning with the probit likelihood (Chu and Ghahramani, 2005). For merging the answers of several evaluators it offers Borda, Copeland, Kemeny, Bradley–Terry (Hunter&#x27;s MM algorithm, 2004) and Elo aggregation, and Kendall&#x27;s count of cyclic triads to detect intransitive judges.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_evaluators/images/thumb/sphx_glr_plot_06_preference_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_evaluators/plot_06_preference_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning a utility from comparisons</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_evaluators/plot_01_simulated_users
+   /auto_examples/03_evaluators/plot_02_llm_judge
+   /auto_examples/03_evaluators/plot_03_panels
+   /auto_examples/03_evaluators/plot_04_escalation
+   /auto_examples/03_evaluators/plot_05_verbal_steering
+   /auto_examples/03_evaluators/plot_06_preference_models
+

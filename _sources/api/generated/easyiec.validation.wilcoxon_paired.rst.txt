@@ -1,0 +1,12 @@
+﻿easyiec.validation.wilcoxon\_paired
+===================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: wilcoxon_paired
+
+.. include:: easyiec.validation.wilcoxon_paired.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

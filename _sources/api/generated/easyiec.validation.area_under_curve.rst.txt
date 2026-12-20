@@ -1,0 +1,12 @@
+﻿easyiec.validation.area\_under\_curve
+=====================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: area_under_curve
+
+.. include:: easyiec.validation.area_under_curve.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

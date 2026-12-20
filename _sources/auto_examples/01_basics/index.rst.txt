@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+First steps: sessions, protocols, spaces and logs
+-------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An interactive evolutionary algorithm shows a gallery of candidates, the evaluator picks the ones they like, and the algorithm breeds the next gallery from the picks. Here the evaluator is a simulated user who secretly prefers one particular Julia set; because its taste is known, we can measure how close each gallery came to it — the ground truth that a real person cannot give us.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_session_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_session`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first interactive session: evolving a Julia set</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="IEC systems ask very different questions. EASY-IEC asks the user to select the good candidates; Picbreeder-like systems ask for one favourite; Bayesian methods ask for pairwise comparisons or for the best point on a line; questionnaires ask for ratings. easyiec supports seven protocols and converts every answer into weighted pairwise preferences, so that every strategy and every preference model can learn from every kind of answer.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_protocols_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_protocols`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Seven ways to answer: feedback protocols</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An IEC problem has three parts: a search space (a Box of real, integer, log-scaled and categorical genes), a rendering that turns a genome into something a person can judge, and optionally a ground-truth utility that simulated users and benchmarks use. easyiec ships 25 problems from engineering, image processing, generative art, design, music and text.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_problem_zoo_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_problem_zoo`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Search spaces and the problem zoo</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A Session records every individual ever created (shown or not), every query and every answer with cumulative counters of items, decisions, human answers and API cost. The log is the raw material of every analysis and plot in the package and can be saved to JSON and reloaded.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_04_session_log_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_04_session_log`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Everything is logged: genealogy, lineage and the map of a session</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="EASY-IEC users wrote a user function that draws one individual into a column of subplots, created a population with popu_init and started the loop with ies_main. easyiec.compat keeps this workflow so that old MATLAB examples port line by line. Without an evaluator ies_main opens the clickable matplotlib gallery; here a metric replaces the person so that the example runs unattended.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_05_matlab_workflow_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_05_matlab_workflow`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From the MATLAB toolbox: the popu workflow</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_first_session
+   /auto_examples/01_basics/plot_02_protocols
+   /auto_examples/01_basics/plot_03_problem_zoo
+   /auto_examples/01_basics/plot_04_session_log
+   /auto_examples/01_basics/plot_05_matlab_workflow
+

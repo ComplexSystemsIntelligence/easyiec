@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_05_engineering:
+
+Engineering applications
+------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Control engineers judge a loop by its step response — rise, overshoot, oscillation, the effort of the actuator, the recovery after a load disturbance — and weigh these properties differently from plant to plant. This was the first application of EASY-IEC (Madár, Abonyi and Szeifert, 2005). The plant is a first-order process with dead time, G(s)=Ke^{-\theta s}/(\tau s+1); the controller is a two-degree-of-freedom PID with setpoint weight b and derivative filter N. The SIMC rules of Skogestad (2003) give a well-known reference tuning.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_01_pid_tuning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_01_pid_tuning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">PID tuning by looking at step responses</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A continuous stirred tank reactor with an exothermic first-order reaction has three steady states; the middle one is open-loop unstable (Seborg et al., 2016). The controller must move the reactor temperature from 350 K to 355 K and reject a 3 K rise of the feed temperature without a dangerous temperature excursion. Two controller families are tuned interactively: a PID with setpoint weighting, and a dynamic matrix controller (DMC; Cutler and Ramaker, 1980) supervising a stabilizing inner proportional loop.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_02_cstr_control_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_02_cstr_control`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Controlling an exothermic reactor at its unstable steady state</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The temperature profile of a lager fermentation trades batch time against flavour: warm fermentation is fast but produces diacetyl and esters, cold fermentation is clean but slow (de Andrés-Toro et al., 1998). The model of the Simulink library used in the EASY-IEC paper describes sugar, ethanol, biomass, diacetyl and ethyl acetate. The profile is a piecewise-linear curve through six knots between 9 and 16 °C; the evaluator sees the profile and the predicted concentrations and can drag the knots directly (the Lamarckian edit protocol of EASY-IEC).">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_03_beer_fermentation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_03_beer_fermentation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Designing a beer fermentation temperature profile</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two design problems whose quality is easy to see and hard to write down. A fuzzy partition of an input variable should be ordered, cover the domain, and not overlap too much — the interpretability criteria of fuzzy modelling (Setnes et al., 1998; Gacto et al., 2011). A robot path should be short, smooth and keep a safe distance from obstacles. Both problems are editable: a person may drag a peak of a membership function or a via point of the path.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_04_fuzzy_and_paths_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_04_fuzzy_and_paths`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fuzzy partitions and robot paths: geometry an expert can judge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Segmentation pipelines (smoothing, background removal, thresholding, morphology, size filtering) have many interacting parameters, and their quality is usually judged by looking at the outlines. The synthetic microscopy scene of ImageSegmentation comes with the true mask, so the Dice coefficient tells how good each judgment-driven tuning really is — the setting used in the Claude case study of the book.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_engineering/images/thumb/sphx_glr_plot_05_segmentation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_engineering/plot_05_segmentation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Tuning an image-segmentation pipeline with a ground truth</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_engineering/plot_01_pid_tuning
+   /auto_examples/05_engineering/plot_02_cstr_control
+   /auto_examples/05_engineering/plot_03_beer_fermentation
+   /auto_examples/05_engineering/plot_04_fuzzy_and_paths
+   /auto_examples/05_engineering/plot_05_segmentation
+

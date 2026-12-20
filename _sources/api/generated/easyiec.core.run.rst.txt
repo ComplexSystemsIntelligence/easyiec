@@ -1,0 +1,12 @@
+﻿easyiec.core.run
+================
+
+.. currentmodule:: easyiec.core
+
+.. autofunction:: run
+
+.. include:: easyiec.core.run.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

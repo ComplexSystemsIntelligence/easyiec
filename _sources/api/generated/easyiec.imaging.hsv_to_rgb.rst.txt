@@ -1,0 +1,12 @@
+﻿easyiec.imaging.hsv\_to\_rgb
+============================
+
+.. currentmodule:: easyiec.imaging
+
+.. autofunction:: hsv_to_rgb
+
+.. include:: easyiec.imaging.hsv_to_rgb.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

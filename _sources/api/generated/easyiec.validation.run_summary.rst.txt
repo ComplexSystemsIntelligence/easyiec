@@ -1,0 +1,12 @@
+﻿easyiec.validation.run\_summary
+===============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: run_summary
+
+.. include:: easyiec.validation.run_summary.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

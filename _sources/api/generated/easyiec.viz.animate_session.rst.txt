@@ -1,0 +1,12 @@
+﻿easyiec.viz.animate\_session
+============================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: animate_session
+
+.. include:: easyiec.viz.animate_session.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

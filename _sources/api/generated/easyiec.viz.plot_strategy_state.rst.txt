@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_strategy\_state
+=================================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_strategy_state
+
+.. include:: easyiec.viz.plot_strategy_state.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

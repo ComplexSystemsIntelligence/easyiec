@@ -1,0 +1,12 @@
+﻿easyiec.evaluators.make\_client
+===============================
+
+.. currentmodule:: easyiec.evaluators
+
+.. autofunction:: make_client
+
+.. include:: easyiec.evaluators.make_client.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

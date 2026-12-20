@@ -1,0 +1,12 @@
+﻿easyiec.validation.nemenyi\_cd
+==============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: nemenyi_cd
+
+.. include:: easyiec.validation.nemenyi_cd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

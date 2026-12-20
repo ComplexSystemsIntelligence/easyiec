@@ -1,0 +1,12 @@
+﻿easyiec.viz.plot\_pareto
+========================
+
+.. currentmodule:: easyiec.viz
+
+.. autofunction:: plot_pareto
+
+.. include:: easyiec.viz.plot_pareto.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

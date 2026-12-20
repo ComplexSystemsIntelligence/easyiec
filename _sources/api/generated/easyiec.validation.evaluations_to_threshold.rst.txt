@@ -1,0 +1,12 @@
+﻿easyiec.validation.evaluations\_to\_threshold
+=============================================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: evaluations_to_threshold
+
+.. include:: easyiec.validation.evaluations_to_threshold.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

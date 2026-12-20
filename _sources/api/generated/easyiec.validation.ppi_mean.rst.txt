@@ -1,0 +1,12 @@
+﻿easyiec.validation.ppi\_mean
+============================
+
+.. currentmodule:: easyiec.validation
+
+.. autofunction:: ppi_mean
+
+.. include:: easyiec.validation.ppi_mean.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
