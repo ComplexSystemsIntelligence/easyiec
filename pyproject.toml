@@ -61,6 +61,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/easyiec"
 Issues = "https://github.com/ComplexSystemsIntelligence/easyiec/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/easyiec/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/easyiec/easyiec-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/easyiec/book/"
+Citation = "https://complexsystemsintelligence.github.io/easyiec/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24648438"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/easyiec/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/easyiec"]

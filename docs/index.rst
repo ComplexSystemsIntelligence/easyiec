@@ -104,6 +104,7 @@ A first session
    llm
    api/index
    book
+   choosing
    migration
    citing
    changelog

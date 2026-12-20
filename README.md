@@ -17,6 +17,8 @@ the Python successor of the EASY-IEC MATLAB toolbox (Madár, Abonyi and Szeifert
 [Comput. Chem. Eng. 29(7), 2005](https://doi.org/10.1016/j.compchemeng.2004.12.009)),
 extended in three directions:
 
+How does easyiec compare with other packages for interactive evolutionary computation? See [choosing a package](https://complexsystemsintelligence.github.io/easyiec/choosing.html).
+
 1. **Algorithms** — interactive GA, self-adaptive ES (the EASY-IEC algorithm),
    CMA-ES, interactive PSO (Madár et al., 2005), pairwise differential evolution,
    the Blind Watchmaker, interactive MAP-Elites, novelty-filtered IEC,
@@ -106,7 +108,7 @@ ei.viz.plot_psychometric(psy)
 ## Citing
 
 If you use easyiec, please cite the software, archived on Zenodo
-([doi:10.5281/zenodo.24648439](https://doi.org/10.5281/zenodo.24648439) for version 1.0,
+([doi:10.5281/zenodo.24648438](https://doi.org/10.5281/zenodo.24648438) for version 1.0,
 [doi:10.5281/zenodo.24648438](https://doi.org/10.5281/zenodo.24648438) for all versions; see `CITATION.cff`), and the
 original publications of the methods you use; the EASY-IEC method itself:
 

@@ -5,10 +5,10 @@ title: "easyiec: interactive evolutionary computation with human, simulated and 
 version: "1.0"
 date-released: 2026-11-29
 license: MIT
-doi: 10.5281/zenodo.24648439
+doi: 10.5281/zenodo.24648438
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24648439
+    value: 10.5281/zenodo.24648438
     description: "Version 1.0"
   - type: doi
     value: 10.5281/zenodo.24648438
